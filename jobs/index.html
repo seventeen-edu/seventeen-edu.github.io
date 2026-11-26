@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#173d35">
+<meta name="referrer" content="no-referrer">
+<title>HR·PM·ODA 채용 공고</title>
+<style>
+:root{font-family:Inter,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;color:#182f2a;background:#f7f9f6;font-size:16px;font-synthesis:none}*{box-sizing:border-box}body{margin:0}header{background:#173d35;color:white}.frame{max-width:1050px;margin:0 auto;padding:0 36px}header .frame,.catalog-top,.closest .dates{display:flex;align-items:center;justify-content:space-between}header .frame{height:64px}.brand{display:inline-flex;gap:11px;align-items:center;color:white;font-weight:740;font-size:18px;text-decoration:none}.logo{display:flex;align-items:flex-end;gap:3px;height:20px}.logo i{background:#c8e6b2;width:5px;transform:skew(-13deg);height:45%}.logo i:nth-child(2){height:75%}.logo i:nth-child(3){height:100%}.timezone{font-size:14px;color:#def0e4}.intro{margin:48px 0 26px}.intro h1{font-size:clamp(2rem,4.7vw,3.4rem);letter-spacing:-.065em;line-height:1.12;margin:0}.intro p{color:#4d6059;line-height:1.6;margin:.8rem 0 0}.closest{background:#e6efdf;border-left:4px solid #337449;border-radius:2px 13px 13px 2px;padding:18px 22px}.closest[hidden]{display:none}.closest .dates{gap:20px}.closest strong{display:block;font-size:1.12rem;line-height:1.5}.closest small,.sub{display:block;color:#4a6454;font-size:14px;line-height:1.5}.closest a,.action{color:#1b5137}.catalog{margin:34px 0 60px}.catalog h2{font-size:1.45rem;margin:0;letter-spacing:-.04em}#updated,#count{color:#51625a;font-size:14px}.catalog-top{gap:14px;flex-wrap:wrap}form{display:grid;grid-template-columns:1fr 190px 157px;gap:8px;margin-top:18px}form label{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}input,select{appearance:auto;min-height:44px;width:100%;border:1px solid #c9d4c9;border-radius:7px;background:white;color:#233d33;font:inherit;padding:8px 12px}input:focus,select:focus,a:focus-visible{outline:3px solid #40916b;outline-offset:2px}#count{margin:14px 0 9px}.columns,.job{display:grid;grid-template-columns:minmax(200px,1fr) 155px 200px 70px;align-items:center;gap:14px}.columns{background:#eaf0e8;color:#496051;padding:10px 15px;font-size:13px;font-weight:650}.job{border-bottom:1px solid #d9e1d9;padding:16px 15px;background:#fff}.job h3{font-size:1rem;line-height:1.45;margin:4px 0 0}.company{color:#5c6b62;font-size:14px}.tag{font-size:14px;color:#345b45}.date{font-weight:680}.sub{font-size:13px;margin-top:3px}.action{display:inline-block;font-weight:620;text-underline-offset:3px;white-space:nowrap}.empty{background:white;border:1px solid #dbe3d9;text-align:center;padding:27px 12px;color:#50645a}.closed{color:#68756e}@media(max-width:760px){.frame{padding:0 20px}.intro{margin:32px 0 19px}.catalog{margin-top:26px}.columns{display:none}.job{border:1px solid #d9e1d9;border-radius:10px;margin-bottom:10px;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:start}.identity{grid-column:1}.job .tag{grid-row:1;grid-column:2;align-self:start}.job .action{align-self:end;justify-self:end}.job .date{grid-column:1}.catalog form{grid-template-columns:1fr 1fr}form input{grid-column:1/-1}.closest .dates{align-items:flex-start;gap:10px}.closest{padding:15px 13px}.closest a{font-size:14px;white-space:nowrap}header .frame{height:55px}}@media(max-width:390px){.frame{padding:0 14px}.job{padding:13px 12px}.job .tag{font-size:12px}.catalog-top{align-items:end}#updated{font-size:12px}}
+
+</style>
+
+</head>
+<body>
+<header><div class="frame"><a class="brand" href="#catalog-title"><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span>채용 공고</a><span class="timezone">한국 시간 KST</span></div></header>
+<main class="frame">
+<section class="intro"><h1>HR·PM·ODA 채용 공고</h1><p>회사와 기관이 게시한 공고의 마감일과 원문을 확인하세요.</p></section>
+<section id="closest" class="closest" aria-label="가장 가까운 마감" hidden></section>
+<section class="catalog" aria-labelledby="catalog-title">
+<div class="catalog-top"><h2 id="catalog-title">공고 목록</h2><span id="updated"></span></div>
+<form role="search" onsubmit="return false"><label for="query">회사·직무 검색</label><input id="query" type="search" placeholder="회사명 또는 직무명" autocomplete="off"><label for="family">분야</label><select id="family"><option>전체 분야</option><option>HRD·교육</option><option>채용·인사</option><option>조직문화</option><option>국제개발협력·PM</option></select><label for="closing">마감</label><select id="closing"><option>모든 마감</option><option>날짜 지정</option><option>채용 시 마감</option><option>미확인</option><option>마감 공고</option></select></form>
+<p id="count" role="status" aria-live="polite"></p>
+<div class="columns" aria-hidden="true"><span>회사 · 직무</span><span>분야</span><span>접수 마감</span><span>원문</span></div>
+<div id="rows" aria-busy="true"></div>
+<noscript>공고 검색과 날짜 정렬을 사용하려면 자바스크립트를 켜주세요.</noscript>
+</section>
+</main>
+<script id="public-data" type="application/json">
+{
+  "asOf": "2026-11-26",
+  "jobs": [
+    {
+      "company": "코멘토",
+      "role": "기업교육 매니저(EM) · 기업 AX 교육 기획·운영",
+      "area": "HRD·교육",
+      "deadline": "2026-11-27",
+      "time": "23:59",
+      "closing": "날짜 지정",
+      "note": "사람인 접수 기준",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/view?rec_idx=55352315"
+    },
+    {
+      "company": "안랩",
+      "role": "하반기 공개채용 · HR 신입",
+      "area": "채용·인사",
+      "deadline": "2026-11-29",
+      "time": "",
+      "closing": "날짜 지정",
+      "note": "정확한 시각 미확인",
+      "url": "https://ahnlab.recruiter.co.kr/career/Recruiting_2026"
+    },
+    {
+      "company": "MBC",
+      "role": "방송경영(인사) 신입",
+      "area": "채용·인사",
+      "deadline": "2026-11-30",
+      "time": "16:00",
+      "closing": "날짜 지정",
+      "note": "",
+      "url": "https://mbc.careerlink.kr/jobs/RC20261112039167"
+    },
+    {
+      "company": "가이아컨설트",
+      "role": "국제개발협력 환경·기후변화 컨설턴트",
+      "area": "국제개발협력·PM",
+      "deadline": "2026-11-30",
+      "time": "",
+      "closing": "날짜 지정",
+      "note": "정확한 시각 미확인",
+      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50265529"
+    },
+    {
+      "company": "무인양품",
+      "role": "인사팀 인사운영 담당자 신입",
+      "area": "채용·인사",
+      "deadline": "2026-12-02",
+      "time": "23:59",
+      "closing": "날짜 지정",
+      "note": "사람인 게재 기준",
+      "url": "https://m.saramin.co.kr/job-search/view?cn=job-industry&cns=recently-list&rec_idx=55650170&referNonce=&t_category=job_recruit&t_content=generic"
+    },
+    {
+      "company": "NC",
+      "role": "인사·근태 운영지원 담당자 (단기계약직)",
+      "area": "채용·인사",
+      "deadline": "2026-12-02",
+      "time": "",
+      "closing": "날짜 지정",
+      "note": "정확한 시각 미확인",
+      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50420523"
+    },
+    {
+      "company": "아라소프트",
+      "role": "국제개발협력 업무 담당자 · 안양",
+      "area": "국제개발협력·PM",
+      "deadline": "2026-12-07",
+      "time": "",
+      "closing": "날짜 지정",
+      "note": "채용 시 조기 마감 · 시각 미확인",
+      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50134624"
+    },
+    {
+      "company": "미래신용정보",
+      "role": "경영전략부문 인사팀 신입·경력",
+      "area": "채용·인사",
+      "deadline": "2026-12-14",
+      "time": "",
+      "closing": "날짜 지정",
+      "note": "정확한 시각 미확인",
+      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50420609"
+    },
+    {
+      "company": "이투스에듀",
+      "role": "인사팀 채용·온보딩 담당자 (계약직)",
+      "area": "채용·인사",
+      "deadline": "2026-12-24",
+      "time": "23:59",
+      "closing": "날짜 지정",
+      "note": "사람인 접수 기준",
+      "url": "https://m.saramin.co.kr/job-search/view?cn=&cns=&rec_idx=55657041&referNonce=&t_category=company-info&t_content=generic"
+    },
+    {
+      "company": "코피온",
+      "role": "국제협력팀 신입·경력",
+      "area": "국제개발협력·PM",
+      "deadline": "",
+      "time": "",
+      "closing": "채용 시 마감",
+      "note": "KOICA 게시 기준",
+      "url": "https://job.koica.go.kr/application/entrpsDetailPage.do?empmnPblancSn=&entrpsSn=2020225&menuId=MENU0098"
+    },
+    {
+      "company": "라파엘나눔",
+      "role": "KOICA·해외 저개발국 의료자립화사업 담당자",
+      "area": "국제개발협력·PM",
+      "deadline": "",
+      "time": "",
+      "closing": "채용 시 마감",
+      "note": "KOICA 게시 기준",
+      "url": "https://job.koica.go.kr/application/entrpsDetailPage.do?empmnPblancSn=&entrpsSn=2032742&menuId=MENU0098"
+    },
+    {
+      "company": "토스",
+      "role": "Culture Coordinator · 조직문화팀",
+      "area": "조직문화",
+      "deadline": "",
+      "time": "",
+      "closing": "미확인",
+      "note": "공식 공고에 마감 일시 미표기",
+      "url": "https://toss.im/career/job-detail?job_id=7852640003"
+    },
+    {
+      "company": "토스",
+      "role": "Recruiting Assistant · 토스 Recruiting Tribe",
+      "area": "채용·인사",
+      "deadline": "",
+      "time": "",
+      "closing": "미확인",
+      "note": "공고에서 ‘토스’ 선택",
+      "url": "https://toss.im/career/job-detail?job_id=6523293003"
+    },
+    {
+      "company": "LG AI연구원",
+      "role": "Talent Relations · 채용팀 체험형 인턴",
+      "area": "채용·인사",
+      "deadline": "",
+      "time": "",
+      "closing": "미확인",
+      "note": "채용 홈페이지의 최종 마감 일시 미확인",
+      "url": "https://www.lgresearch.ai/careers/view?seq=344"
+    },
+    {
+      "company": "고위드",
+      "role": "Recruiting Intern · 채용 (3개월, 전환형)",
+      "area": "채용·인사",
+      "deadline": "",
+      "time": "",
+      "closing": "미확인",
+      "note": "사람인 게재 11.30 23:59까지 · 회사 접수 기한 미확인",
+      "url": "https://m.saramin.co.kr/job-search/view?cn=job-industry&cns=recently-list&rec_idx=55551396&referNonce=&t_category=job_recruit&t_content=generic"
+    },
+    {
+      "company": "고위드",
+      "role": "HR Operations Intern · 인사·총무 (6개월, 체험형)",
+      "area": "채용·인사",
+      "deadline": "",
+      "time": "",
+      "closing": "미확인",
+      "note": "사람인 게재 11.30 23:59까지 · 회사 접수 기한 미확인",
+      "url": "https://m.saramin.co.kr/job-search/view?cn=job-industry&cns=recently-list&rec_idx=55551397&referNonce=&t_category=job_recruit&t_content=generic"
+    },
+    {
+      "company": "비에이티(BAT)",
+      "role": "HRM Intern · 정규직 전환형",
+      "area": "채용·인사",
+      "deadline": "",
+      "time": "",
+      "closing": "미확인",
+      "note": "사람인 게재 11.30 23:59까지 · 회사 접수 기한 미확인",
+      "url": "https://m.saramin.co.kr/job-search/view?cn=job-industry&cns=recently-list&rec_idx=55615282&referNonce=&t_category=job_recruit&t_content=generic"
+    }
+  ]
+}
+</script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const dates = new Intl.DateTimeFormat('sv-SE', { timeZone:'Asia/Seoul', year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', hourCycle:'h23' });
+let jobs = [];
+function elem(tag, value, cls) {
+  const node = document.createElement(tag);
+  if (value) node.textContent = value;
+  if (cls) node.className = cls;
+  return node;
+}
+function link(url, label) {
+  const a = elem('a',label,'action');
+  a.href = url;
+  a.target = '_blank';
+  a.rel = 'noopener noreferrer';
+  return a;
+}
+function isClosed(job, now) {
+  if (!job.deadline) return false;
+  if (job.time) return job.deadline+' '+job.time <= now;
+  return job.deadline < now.slice(0,10);
+}
+function displayDate(job) {
+  if (!job.deadline) return job.closing;
+  const [,month,day] = job.deadline.split('-');
+  return Number(month)+'월 '+Number(day)+'일'+(job.time?' '+job.time:'');
+}
+function render() {
+  const now = dates.format(new Date());
+  const query = $('query').value.trim().toLocaleLowerCase('ko');
+  const family = $('family').value;
+  const closing = $('closing').value;
+  const rows = $('rows');
+  const sorted = [...jobs].sort((a,b) => Number(isClosed(a,now))-Number(isClosed(b,now)) || (a.deadline||'9999').localeCompare(b.deadline||'9999') || (a.time||'99').localeCompare(b.time||'99') || a.company.localeCompare(b.company,'ko'));
+  const selected = sorted.filter(job => {
+    if (family!=='전체 분야' && job.area!==family) return false;
+    const closed = isClosed(job,now);
+    if (closing==='마감 공고' ? !closed : closed) return false;
+    if (closing!=='마감 공고' && closing!=='모든 마감' && job.closing!==closing) return false;
+    return [job.company,job.role,job.area].join(' ').toLocaleLowerCase('ko').includes(query);
+  });
+  const first = sorted.find(x => x.deadline && !isClosed(x,now));
+  const closest = $('closest');
+  closest.replaceChildren();
+  closest.hidden = !first;
+  if (first) {
+    const wrap = elem('div',null,'dates');
+    const title = elem('div');
+    title.append(elem('small','가장 가까운 마감 · '+displayDate(first)),elem('strong',first.company+' · '+first.role));
+    wrap.append(title,link(first.url,'공고 보기 ↗')); closest.append(wrap);
+  }
+  $('count').textContent = selected.length+'건';
+  rows.replaceChildren();
+  for (const job of selected) {
+    const row = elem('article',null,'job');
+    const ident = elem('div',null,'identity');
+    ident.append(elem('span',job.company,'company'),elem('h3',job.role));
+    const due = elem('div',displayDate(job),'date');
+    if (isClosed(job,now)) due.append(elem('small','접수 마감','sub'));
+    if (job.note) due.append(elem('small',job.note,'sub'));
+    row.append(ident,elem('span',job.area,'tag'),due,link(job.url,'원문 ↗'));
+    rows.append(row);
+  }
+  if (!selected.length) rows.append(elem('p','선택한 조건에 맞는 공고가 없습니다.','empty'));
+  rows.setAttribute('aria-busy','false');
+}
+async function start() {
+  try {
+    const feed = JSON.parse(document.getElementById('public-data').textContent);
+    jobs = feed.jobs;
+    $('updated').textContent = '공고 확인일 '+feed.asOf.replaceAll('-','.');
+    render();
+    $('query').addEventListener('input',render);
+    $('closing').addEventListener('change',render);
+    $('family').addEventListener('change',render);
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden)render();});
+  } catch {
+    $('rows').setAttribute('aria-busy','false');
+    $('count').textContent='공고를 불러오지 못했습니다. 페이지를 새로고침해 주세요.';
+  }
+}
+start();
+
+</script>
+</body>
+</html>
