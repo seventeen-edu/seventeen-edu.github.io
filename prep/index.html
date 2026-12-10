@@ -87,6 +87,9 @@ th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:start;verti
 th{font-size:13px;color:var(--mute);font-weight:600}
 .memo{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
 .memo label{font-size:13px;color:var(--red);font-weight:700}
+.poem{font-family:"Noto Serif KR","Nanum Myeongjo","Batang","AppleMyungjo",serif;line-height:1.9;background:light-dark(#fbf8ef,#222019);border-left:3px solid var(--line);padding:10px 14px;margin:6px 0 10px}.txt{margin-bottom:10px}
+.mle{border:1px solid var(--line);border-radius:8px;padding:6px 8px;margin:8px 0;background:light-dark(#fffdf6,#24221c)}.mle.done{opacity:.7}.mle textarea{min-height:0;border:0;background:transparent;padding:2px 0;width:100%}.mlh{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}.mlh select{font-size:12px;max-width:180px;padding:2px 4px}.atts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#1f2a26;color:#fff;padding:8px 14px;border-radius:8px;font-size:14px;z-index:99;opacity:0;transition:opacity .2s;pointer-events:none}#toast.on{opacity:1}
 .saved{font-size:12px;color:var(--mute);margin-left:6px}
 .bdgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;background:#1f2a26;color:#eef3ee;border:6px solid #6b4f34;border-radius:6px;padding:10px;font-size:14px;line-height:1.55}.bdgrid>div{padding:6px 10px;border-right:1px dashed #6f8a80}.bdgrid>div:last-child{border-right:0}@media(max-width:600px){.bdgrid{grid-template-columns:1fr}.bdgrid>div{border-right:0;border-bottom:1px dashed #6f8a80}}
 .note{background:light-dark(#fff6d8,#2b2510);border-left:4px solid var(--yel);padding:10px 12px;border-radius:0 10px 10px 0;margin:10px 0;font-size:15px}
@@ -296,7 +299,7 @@ const YC_ITEMS=[
  {c:"basic",t:"ok",h:"교지 『양정』: \"1924년부터 발행되는 중등학교 최초의 교지\"",b:"연 1회, 졸업식에 맞춰 간행. 학생·교사 문학작품 위주, <b>문예반</b>이 중심. 구성: 교가·창학이념, 연혁, 권두언, 문예마루(운문), 월계글밭(교내 수상작), 답사·국제교류 보고서, 교사 문예 작품. 뉴스레터 『양정』(191호 등)은 연 2회 따로 발간.",s:"학교알리미 양정고 공시(2026 학교 특색사업 계획서)"},
  {c:"basic",t:"ok",h:"1학년 창체 \'인성 & 학교역사\'(16차시)",b:"1학기: 1905년 양정의숙 창학, 양정의숙의 독립운동가, 양정의숙이 왜 양정고보가 되었는가, 양정고보 시절 학생 활동. 2학기: 양정응원가와 교가, 양정의 인물 21인 이야기, <b>손기정과 남승룡</b>, 양정 행사들의 기원. 학교가 역사 교육을 정규 시간에 하고 있다는 근거.",s:"학교알리미 양정고 공시(2026 학교 특색사업 계획서)"},
  {c:"basic",t:"chk",h:"설립일 표기 차이",b:"백과사전: 1905년 2월 11일 설립. 학교알리미 설립일자: <b>1905년 5월 12일</b>. 어느 쪽이 개교일·인가일인지 홈페이지 연혁으로 확인. 면접에서는 \"1905년\"까지만 말하면 안전.",s:"한국민족문화대백과 · 학교알리미 양정고 공시(기본정보)"},
- {c:"culture",t:"ok",h:"2026 특색 프로그램 26개(주요)",b:"창체 특색(1학년 인성·학교역사, 2학년 정보융합, 3학년 진로진학설계), 미래인재 5품제, HRD 아카데미·메이커 Track, 국제교류(프랑스·이탈리아·일본), 월드스쿨 포럼, 도서관 학년별 자기주도학습실, AI 중점학교, 교과별 전공 캠프, <b>논리적 사고와 표현 프로그램(인문·사회계열 대학별 고사 대비, 2학년부)</b>, 손기정 기념 마라톤, 월계축전, 1인 1특기(도자기·학급 오케스트라), 120년 학교 역사관.",s:"학교알리미 양정고 공시(2026 학교 교육과정 편성 운영 평가 계획)"},
+ {c:"culture",t:"ok",h:"2026 양정 특색 프로그램 26개(전체 표)",b:"<p>학교 설명: \"심신 수양과 전인교육을 기반으로 하여, 진로 및 진학 지도까지 아우르고 있습니다.\" 관련역량은 학교가 표시한 3가지(학업·진로·공동체).</p><table class=\"stack\"><thead><tr><th>#</th><th>프로그램</th><th>관련역량</th><th>주무부서</th><th>국어 교사 기여(해석)</th></tr></thead><tbody><tr><td>1</td><td>창체특색: 인성&학교역사(1학년), 정보융합(2학년), 진로진학설계(3학년)</td><td>학업·진로·공동체</td><td>교무기획부</td><td>1학년 인성&학교역사 수업에서 학교사·인물 글 읽기·쓰기</td></tr><tr><td>2</td><td>북토크 '책과 만나다': 유명 저자의 강의와 대화(연 4회)</td><td>학업·진로·공동체</td><td>학교법인</td><td>사전 독후감·질문지 지도</td></tr><tr><td>3</td><td>양정은 양서를 많이 읽는 학교입니다. 양정 독서 교육!</td><td>학업·진로</td><td>교무기획부</td><td>교과 연계 독서, 독서탐구 챌린지, 독서 하브루타 운영</td></tr><tr><td>4</td><td>미래인재 5품제(2·3학년)</td><td>학업·진로·공동체</td><td>교무기획부</td><td>-</td></tr><tr><td>5</td><td>HRD아카데미, 메이커 Track</td><td>학업·진로·공동체</td><td>연구기획부</td><td>탐구 보고서 쓰기 지도</td></tr><tr><td>6</td><td>프랑스·이탈리아·일본 학생과 국제교류</td><td>학업·진로·공동체</td><td>국제교류부</td><td>-</td></tr><tr><td>7</td><td>World School International Forum(국내 유일 참여 고교)</td><td>학업·진로·공동체</td><td>국제교류부</td><td>-</td></tr><tr><td>8</td><td>뉴욕 주립 제네시오 대학교 추천 입학</td><td>학업·진로</td><td>국제교류부</td><td>-</td></tr><tr><td>9</td><td>도서관 학년별 자기주도학습실</td><td>학업</td><td>1·2·3학년부</td><td>감독·학습 상담</td></tr><tr><td>10</td><td>아두이노와 코딩 캠프</td><td>학업·진로</td><td>디지털교육부</td><td>-</td></tr><tr><td>11</td><td>교과별 전공 캠프</td><td>학업·진로</td><td>디지털교육부</td><td>국어 전공 캠프(문학·언어 탐구) 기획</td></tr><tr><td>12</td><td>기초부터 차근차근 크레센도</td><td>학업·진로</td><td>1학년부</td><td>기초 문해력·최소 성취수준 보장 지도</td></tr><tr><td>13</td><td>웰컴 키트 신입생 오리엔테이션</td><td>공동체</td><td>1학년부</td><td>-</td></tr><tr><td>14</td><td>1박 2일 생활관 교육</td><td>공동체</td><td>1학년부</td><td>담임·학년 업무</td></tr><tr><td>15</td><td>과제 탐구 여행: 1학년 과제 학습 답사, 2학년 진로 체험</td><td>진로·공동체</td><td>1·2학년부</td><td>답사 보고서 쓰기, 문학기행 연계</td></tr><tr><td>16</td><td>논리적 사고와 표현 프로그램: 인문·사회계열 대학별 고사 대비</td><td>학업</td><td>2학년부</td><td>논술·글쓰기 첨삭(가장 직접적인 기여처)</td></tr><tr><td>17</td><td>수학적 사고와 창의 논리 프로그램: 자연계열 대학별 고사 대비</td><td>학업</td><td>2학년부</td><td>-</td></tr><tr><td>18</td><td>주요 대학 입학사정관 초청 설명회</td><td>학업·진로</td><td>3학년부</td><td>-</td></tr><tr><td>19</td><td>멘토링: 우수 졸업생 경험담</td><td>학업·진로</td><td>진로진학부</td><td>-</td></tr><tr><td>20</td><td>1인 1특기: 미술 도자기, 음악 학급 오케스트라</td><td>진로·공동체</td><td>예체능교육부</td><td>-</td></tr><tr><td>21</td><td>육상경기와 손기정 기념 마라톤</td><td>공동체</td><td>예체능교육부</td><td>-</td></tr><tr><td>22</td><td>양정의 축제 월계축전</td><td>진로·공동체</td><td>창의체험부</td><td>-</td></tr><tr><td>23</td><td>동문도 함께하는 40개 이상 동아리</td><td>진로·공동체</td><td>창의체험부</td><td>문예반·도서반 지도, 교지 『양정』</td></tr><tr><td>24</td><td>120년 역사를 담은 학교 역사관 프로그램</td><td>진로·공동체</td><td>연구기획부</td><td>-</td></tr><tr><td>25</td><td>진로특강 및 외국대학 설명회</td><td>학업·진로</td><td>진로진학부</td><td>-</td></tr><tr><td>26</td><td>전문가 초청 진로진학 컨설팅</td><td>학업·진로</td><td>진로진학부</td><td>-</td></tr></tbody></table><p><b>읽어 낸 것</b> <span class=\"b inf\">해석·추론</span></p><ul><li>26개 중 <b>학업</b> 표시 20개, <b>진로</b> 20개, <b>공동체</b> 14개. 학업과 진로를 함께 표시한 것이 많아, 학교가 특색사업을 <b>진학 실적과 학생부 기록</b>으로 연결해 운영한다고 볼 수 있음.</li><li>국어 교사가 직접 기여할 수 있는 곳: 독서 교육(3), 북토크(2), 크레센도 기초학력(12), <b>논리적 사고와 표현(16)</b>, 동아리·교지(23), 과제 탐구 여행 보고서(15).</li><li>면접에서 \"무엇을 맡고 싶나\"에는 독서 교육 + 논리적 사고와 표현 + 크레센도를 묶어 \"읽기 → 쓰기 → 기초 보장\"으로 답하면 학교 표와 그대로 맞음.</li></ul>",s:"학교알리미 양정고 공시(2026 학교 교육과정 편성 운영 평가 계획, 3쪽 '2026학년도 양정 특색 프로그램')"},
  {c:"culture",t:"ok",h:"동아리(2026)",b:"창체 동아리 <b>55개</b>, 참여 1,079명, 지도교사 57명. 학생 자율동아리 0개. 국어 관련: 문예반(16), 도서반(28), 고전영화감상반(14), 영화영상반(19). 그 밖에 럭비부·윈드오케스트라반(90)·인공지능프롬프트랩반 등.",s:"학교알리미 양정고 공시(동아리 활동 현황 · 동아리별 운영 현황)"},
  {c:"culture",t:"ok",h:"평가 방침(2026)",b:"<ul><li>수행평가 40% 이상</li><li>정기고사 서술형·논술형 합계 학기말 총점의 40% 이상(3학년 등은 자율)</li><li>채점 기준 사전 공개, 학업성적관리위원회 운영</li><li>교육방침상 <b>공동출제·공동검토</b></li></ul>",s:"학교알리미 양정고 공시(2026 학교 교육과정 편성 운영 평가 계획)"},
  {c:"culture",t:"ok",h:"1학년 공통국어2(2026 2학기) 수업·평가 계획",b:"<ul><li>단원: 인공지능을 보는 다양한 관점, 생각을 나누는 독서와 발표, 변화하는 국어와 매체, <b>청산별곡 / 십 년을 경영하여, 속미인곡 / 진달래꽃, 춘향전</b>, 영화 \'UP\' 비평문, 복합양식 글, 함께 쓰는 보고서, 한글 맞춤법</li><li>수업방법 표기: 강의 수업 + 탐구 활동</li><li>평가 연계: 진단·형성평가로 최소성취수준 확인, 교사관찰 기록, 자기평가</li><li>지필 60%(선택형 80 · 서답형 20), 수행 40%: <b>여행 소감 표현하기 30점, 고전시가 창작하기 10점</b>(연시조 또는 기행가사 창작)</li></ul>수업실연 범위가 정해지지 않았다면 이 단원 구성이 학교의 실제 수업 결을 보여 줌.",s:"학교알리미 양정고 공시(2026학년도 2학기 교수학습 및 평가계획)"},
@@ -347,6 +350,31 @@ const YC_Q=[
 ["서류 · 확인서의 다른 전공 표시","확인서에 경영학부 복수전공도 보이는데 지원서에는 없습니다. 어떤 공부를 했나요?","서류 꼼꼼함, 다전공 병행","사실관계를 먼저 확인하고, 해당 사항이 있다면 짧게 설명"],
 ["봉사 · 라오스·인도네시아·캄보디아 교육봉사","해외 교육봉사에서 배운 것이 국어 수업과 어떻게 연결되나요?","'세계 속 양정인'과 연결","언어가 다른 학습자와 소통한 경험, 다문화 감수성"],
 ["기간제 · 1년 계약","1년 계약직인데 지원한 이유는? 1년 뒤 계획은?","책무성, 진정성","1년 동안 맡은 학생에게 끝까지 책임지는 태도"]];
+const COMMON_Q=[
+["자기소개·지원동기","1분 동안 자기소개를 해 보세요.","첫인상, 말의 구조, 학교와의 연결","교직관(비고츠키: 다음 한 걸음을 보는 교사) → 근거 경험 1개(학원 2년, 같은 오답도 막힌 지점이 다름) → 이 학교에서 할 일 1개. 50초 안에 끝내기.","기간제 지원 후기(티처라인)","https://teacherline.net/community/detail/306"],
+["자기소개·지원동기","왜 우리 학교에 지원했습니까? 우리 학교에 대해 아는 것을 말해 보세요.","학교 이해도, 진정성","몽이양정 원뜻 → 2026 교육방침(깊이 있는 학습·공동출제·학생참여형 수업) → 독서교육·논리적 사고와 표현 프로그램에서 할 일. 숫자 1개(국어 교사 11명, 1학년 11학급 등)를 섞으면 조사한 티가 남.","기간제 지원 후기(티처라인)","https://teacherline.net/community/detail/306"],
+["교직관","어떤 학생관을 가지고 있습니까? 지향하는 교사의 역할은?","교직관의 일관성","양정고 2026 공고 자소서 문항도 '지원동기 및 지향하는 교사의 역할(교직관, 생활지도, 수업방식)'. 자소서 문장과 같은 단어로 답하기.","기간제 지원 후기(티처라인) · 양정고 2026 공고 자소서 문항","https://teacherline.net/community/detail/306"],
+["건학이념","우리 학교의 건학이념(교육 이념)은 무엇이며, 교사로서 어떻게 실천하겠습니까?","사립 면접의 단골. 학교에 맞는 사람인가","원문을 그대로 외워 말한 뒤(몽이양정·교훈·교육방침) 수업 장면 1개, 생활지도 장면 1개로 실천을 보여 주기. 사립 후기에서 반복되는 질문.","사립 중 역사 2차 공통질문 후기(박문각) · 서울 사립 특성화고 후기","http://www.pmg.co.kr/User/pto/event/event_220112m.asp"],
+["건학이념","건학이념을 실천하기 위해 필요한 교사의 자질은 무엇이고, 그것을 기르기 위해 어떤 노력을 했습니까?","자질 + 증거","자질 1개(학생의 다음 한 걸음을 보는 눈) → 노력의 증거(포트폴리오 성찰, 학원 오답 분석) → 앞으로의 계획.","서울 사립 특성화고 면접 후기","https://m.cafe.daum.net/consuling/RWGa/261?listURI=/consuling/RWGa"],
+["생활지도","학급에서 도난 사건이 생겼습니다. 담임으로서 어떻게 하겠습니까?","절차, 인권 감수성, 공동체 회복","사실 확인(공개 추궁 금지) → 피해 학생 보호 → 학년부·학교 절차 보고 → 학급 전체엔 범인 찾기가 아니라 재발 방지 약속. 학부모 연락 시점까지.","사립 2차 기출 정리(임용 상담 카페)","https://m.cafe.daum.net/echoing/dD9G/300"],
+["생활지도","친구와 다툰 학생이 있습니다. 담임으로서 대처 방안 세 가지를 말해 보세요.","구조화된 답변, 상황 판단","① 분리·안전 확인 ② 양쪽 이야기 각각 듣기(사실 → 감정) ③ 관계 회복 대화와 사후 관찰. 학교폭력 해당 여부를 먼저 판단한다는 말을 꼭 넣기.","사립 2차 기출 정리(임용 상담 카페)","https://m.cafe.daum.net/echoing/dD9G/300"],
+["학교 공동체","학생들의 공동체 의식을 기르기 위한 방안을 말해 보세요.","전인교육, 학급 운영","양정 특색(월계축전, 생활관 교육, 동아리 40개+)과 연결. 국어 수업에서는 짝 토의·하브루타로 '함께 생각하는 경험'.","사립 2차 기출 정리(임용 상담 카페)","https://m.cafe.daum.net/echoing/dD9G/300"],
+["수업","전인교육을 수업에서 어떻게 실천하겠습니까?","교과와 인성의 연결","문학 수업 = 타인의 삶을 근거로 이해하는 연습(「수라」의 연민, 「진달래꽃」의 이별). 정답보다 근거를 존중하는 수업 문화.","사립 2차 기출 정리(임용 상담 카페)","https://m.cafe.daum.net/echoing/dD9G/300"],
+["수업","교육과정(교과서)을 재구성해 본 경험이 있습니까? 어떻게 재구성하겠습니까?","교육과정 문해력","백워드 설계 포트폴리오(전이 목표 → 평가 → 활동 순). 양정 1·2학년 수행평가 40%와 연결.","사립 2차 기출 정리(임용 상담 카페)","https://m.cafe.daum.net/echoing/dD9G/300"],
+["교원의 의무","교원(공무원)으로서 지켜야 할 의무를 말해 보세요.","법령 기본 지식. 과목과 관계없이 공통으로 나왔다는 후기","성실·복종·친절공정·비밀엄수·청렴·품위유지 의무, 정치운동·집단행위 금지. 사립 교원도 국·공립 교원의 복무 규정을 준용(사립학교법) → 직접 확인 필요.","사립 합격 수기(사립학교 교원 임용 카페)","https://m.cafe.daum.net/applymate/Dh3I/37?svc=TOPRANK"],
+["근무 조건","1교시·9교시 수업, 아침 보충, 야간 심화반, 주말 보충을 맡아 줄 수 있습니까?","헌신도, 솔직함","'가능합니다'만 하지 말고 무엇을 준비해 맡을지(수능 독서 심화반 운영안 1줄)까지. 자사고는 방과후·자기주도학습실 운영(특색 9번)이 실제 업무.","사립 기간제 면접 회고(브런치)","https://brunch.co.kr/@2faec69116404f2/16"],
+["국어 전공","(필기·구술) 외우고 있는 시조를 써 보세요/말해 보세요.","국어 교사의 기본기","최소 3수를 정확히: 「십 년을 경영하여」, 「동짓달 기나긴 밤을」(황진이, 공통국어2 2단원 활동), 「이런들 어떠하리」 등. 작자·주제 한 줄씩.","사립 기간제 면접 회고(브런치)","https://brunch.co.kr/@2faec69116404f2/16"],
+["수업실연","수업실연 주제를 현장에서 받고 짧게 준비해 시연했다는 후기가 있습니다. 준비 시간 동안 무엇을 먼저 합니까?","즉흥 설계력","만능틀 ⑥ '현장 10분 준비 루틴' 그대로 말하기: 갈래 판단 → ABCD 목표 → 앵커 3개 → Q1~Q4 → 판서 3칸.","사립 심층면접·시강기(전국 기간제교사 모임)","https://m.cafe.daum.net/giganjedamoim/FCgP/3823?svc=cafeapi"],
+["수업","실연에서 보여 주지 못한 부분이 있다면 무엇이고, 실제 수업에서는 어떻게 하겠습니까?","성찰, 실연 뒤 꼬리질문","실연 직후 자주 나오는 형식. 8단계 평가 과제·하위권 지원을 못 보여 줬다면 그것을 말하기.","AI 예상",""],
+["평가","공동출제·공동검토에서 다른 교사와 의견이 다르면 어떻게 하겠습니까?","양정 교육방침(공동출제 강화)과의 연결","성취기준과 이원목적분류표를 기준으로 근거를 맞추고, 결론은 학년 협의를 따름. 신규·기간제로서 배우는 자세.","AI 예상(양정 2026 교육방침 근거)",""],
+["평가","세특(교과 세부능력 및 특기사항)은 어떻게 쓰겠습니까?","학생부 기록 역량(자사고 핵심 업무)","수업 중 관찰 기록 → 과정·변화가 보이는 문장. 교육방침의 '성장·우수성 중심 기록'. 금지 사항(부모 직업, 사교육 유발 등)은 지침 확인.","AI 예상",""],
+["수업","수능 대비와 학생참여형 수업을 어떻게 함께 하겠습니까?","자사고 현실 인식","질문 사다리 수업: 수능 지문을 근거로 판단을 말하게 하고, 질문 루틴을 학생에게 넘김. 3학년은 선지 판단 연습 비중을 높임.","AI 예상",""],
+["학부모","성적에 불만을 가진 학부모가 강하게 항의 전화를 했습니다. 어떻게 하겠습니까?","민원 대응, 침착함","경청 → 사실(채점 기준·근거) 확인 후 다시 연락 약속 → 학년부·평가 담당과 공유 → 기록. 감정적 약속 금지.","AI 예상(사립 면접 가이드에서 학부모 민원 대응을 주요 평가 요소로 꼽음)",""],
+["동료·업무","맡고 싶지 않은 업무를 배정받으면 어떻게 하겠습니까? 동료 교사와 갈등이 생기면?","조직 적응","먼저 맡아 배우고, 어려움은 정해진 경로로 상의. 협업 경험(모의면접 공통 평가표·매뉴얼)으로 증거.","AI 예상",""],
+["청렴","학부모가 감사 선물을 보냈습니다. 어떻게 하겠습니까?","청탁금지법 인식","교사는 원칙적으로 받을 수 없음 → 정중히 돌려보내고 학교에 알림.","AI 예상",""],
+["생활지도","수업 중 계속 엎드려 자는 학생이 있다면?","수업 안 생활지도","원인 먼저(건강·밤샘·학습 포기) → 수업 안에서 역할(질문 사다리 1층 질문으로 참여시키기) → 개별 상담.","AI 예상",""],
+["교직관","기간제 1년 동안 무엇을 남기고 싶습니까? 그 뒤의 계획은?","책임감, 장기 관점","맡은 학생들의 성장 기록 + 독서·글쓰기 프로그램에 남길 자료. 이후 계획은 솔직하게.","AI 예상",""],
+["마무리","마지막으로 하고 싶은 말이 있습니까?","인상 정리","30초: 이 학교에서 첫 학기에 할 일 1개 + 감사.","AI 예상",""]];
 const YC_VERIFY=["실연 조건 → 확인됨(2차 전형 안내). 1부(17:45 입실) 확인. 남은 것: 12/16 전 공지 수정 여부","학교 홈페이지: 교훈 원문, 몽이양정 공식 풀이, 교육목표·인재상","교장 인사말 핵심 키워드 3개","학교알리미: 학급 수, 학생 수, 교원 수, 국어 교사 수 → 확인됨(12.10, 아카이브 '학교 유형·현황')","2026학년도 교육과정 편성표: 국어 선택과목 → 확인됨(12.10, 아카이브 '프로그램·학교 문화')","자사고 지정 연도, 다음 운영성과 평가 시기(남학교는 확인됨)","서울시교육청 보도자료: 일반고 전환 관련 여부","교우지 『양정』 실물 또는 소개 자료 확인(자소서에 쓴 내용)","법인 산하 학교(양정중 포함 여부)와 이사회","현재 동아리·독서 프로그램 운영 여부 → 확인됨(12.10, 2026 특색사업 계획서·동아리 현황)","홈페이지 연혁: 설립일 1905.2.11(백과)과 1905.5.12(학교알리미) 중 무엇이 맞는지","양정 100년사 또는 역사관 자료: 설립 정신 원문 표현"];
 const YC_TODO=["실연 조건·1부(17:45 입실) 확인 완료 → 12/16 전 공지 재확인, 17:15 전 도착 목표","학교 홈페이지에서 몽이양정·교육목표 원문 확인","자소서 예상질문 16개 소리 내어 읽고 막히는 질문 표시","몽이양정 30초 설명 연습(원뜻 → 비고츠키 → 수업 장면)","교직관 2단계용: 비고츠키 『생각과 말』 해당 장 표시"];
 const YC_SRC=[["한국민족문화대백과사전 「양정고등학교」","https://encykorea.aks.ac.kr/Article/E0035731"],["Wikipedia, Yangchung High School","https://en.wikipedia.org/wiki/Yangchung_High_School"],["내일신문 지역내일, 양정고 교육과정 기사(2020)","https://www.localnaeil.com/News/View/644121"],["인크루트, 학교법인 양정의숙 정교사 채용 공고","https://m.incruit.com/jobdb_info/jobpost.asp?job=2610300003649"],["머니투데이 2026.2.19, 자사고 이탈 기사","https://www.mt.co.kr/policy/2026/02/19/2026021819504588394"],["메트로서울 2025.12.5, 서울 고교 체제 기사","https://www.metroseoul.co.kr/article/20251205500316"],["2027학년도 양정고 기간제교사 및 강사 채용 공고문(제2026-24호)","#doc-notice"],["제출한 지원서·자기소개서(2026.12.2)","#doc-essay"],["학교알리미 양정고등학교 공시정보(기본정보 · 2026 공시). 첨부 PDF는 '공시정보'에서 항목을 눌러 내려받기: 학교 교육과정 편성 운영 평가 계획, 학교 특색사업 계획서, 2학기 교수학습 및 평가계획, 동아리 운영 현황","https://www.schoolinfo.go.kr/ei/ss/Pneiss_b01_s0.do?SHL_IDF_CD=9b86b9ba-22e7-4f0b-bfd0-ceee848f1a0a"]];
@@ -481,7 +509,7 @@ try{S=JSON.parse(localStorage.getItem(LK)||"{}")||{}}catch(e){S={}}
 const get=(k,d)=>S[k]?S[k].v:d;
 let col=null,pending=false;const timers={};
 function persist(){try{localStorage.setItem(LK,JSON.stringify(S))}catch(e){}}
-function put(k,v,quiet){S[k]={v,t:Date.now()};persist();G.schedule();
+function put(k,v,quiet){S[k]={v,t:Date.now()};persist();G.schedule();if(/^(ml:|items:)/.test(k)&&typeof R!=="undefined")R.schedule();
   if(col){clearTimeout(timers[k]);timers[k]=setTimeout(()=>{col.doc(k).set({v:JSON.stringify(v),t:S[k].t}).catch(()=>{})},700)}
   if(!quiet)render()}
 if(!S.steps)S.steps={v:{0:2,2:1},t:0};
@@ -508,7 +536,14 @@ const go=h=>{if(location.hash==="#"+h)render();else location.hash=h};
 
 /* ================= 공통 조각 ================= */
 const badge=t=>`<span class="b ${t}">${TAGS[t]}</span>`;
-function memoBox(k,label){return `<div class="memo"><label for="m-${esc(k)}">${esc(label||"내 메모")}</label><span class="saved" id="ms-${esc(k)}"></span><textarea id="m-${esc(k)}" data-mk="${esc(k)}" placeholder="생각, 확인한 내용, 답변 초안">${esc(get("m:"+k,""))}</textarea></div>`}
+const ML=k=>get("ml:"+k,[]);
+function memoTxt(k){const L=ML(k).map(x=>x.text).filter(Boolean);const o=String(get("m:"+k,"")||"").trim();if(o)L.unshift(o);return L.join("\n\n")}
+function memoDests(){const sid=cur();return memoLabels(sid).concat(COMMON.map(c=>[c.m,"공통 · "+c.h]),sid==="yc"?YC_DEMO.map(x=>["yc:demo:"+x.id,"실연 세트 · "+x.h]):[],[["free","빠른 메모(모든 학교 공통)"]])}
+function memoLabelOf(k){const d=memoDests().find(x=>x[0]===k);return d?d[1]:k}
+function memoEntry(k,x){const r=(R.refl||{})[x.id];return `<div class="mle${r?" done":""}" id="mle-${esc(x.id)}"><div class="mlh"><span class="src">${fmtT(x.t)}${r?` · <span class="b ok">반영됨</span> ${esc(r)}`:""}</span><span class="row"><select data-mmove="${esc(k)}|${esc(x.id)}" aria-label="이 메모를 다른 곳으로 옮기기"><option value="">옮기기…</option>${memoDests().filter(d=>d[0]!==k).map(d=>`<option value="m|${esc(d[0])}">${esc(d[1])}</option>`).join("")}${CATS.map(c=>`<option value="a|${c[0]}">아카이브 자료로 · ${esc(c[1])}</option>`).join("")}</select><button class="btn sm del" data-mdel="${esc(k)}|${esc(x.id)}">삭제</button></span></div><textarea data-ml="${esc(k)}|${esc(x.id)}" rows="${Math.min(8,Math.max(2,Math.ceil((x.text||"").length/36)))}" aria-label="메모 고치기">${esc(x.text)}</textarea></div>`}
+function memoBox(k,label){const L=ML(k);return `<div class="memo" id="mb-${esc(k)}" data-label="${esc(label||"내 메모")}"><label for="m-${esc(k)}">${esc(label||"내 메모")}${L.length?` <span class="src">${L.length}개</span>`:""}</label>${L.map(x=>memoEntry(k,x)).join("")}<textarea id="m-${esc(k)}" data-mnew="${esc(k)}" placeholder="새 메모를 쓰고 '메모 추가'(Ctrl+Enter)를 누르면 위에 쌓이고 이 칸은 비워집니다">${esc(get("md:"+k,""))}</textarea><div class="row" style="margin-top:6px"><button class="btn sm pri" data-madd="${esc(k)}">메모 추가</button><span class="saved" id="ms-${esc(k)}"></span></div></div>`}
+function memoRefresh(k){const b=document.getElementById("mb-"+k);if(b)b.outerHTML=memoBox(k,b.dataset.label)}
+function memoAdd(k){const ta=document.getElementById("m-"+k);const text=(ta?.value||"").trim();if(!text)return;put("ml:"+k,[...ML(k),{id:uid(),text,t:Date.now()}],true);put("md:"+k,"",true);memoRefresh(k);document.getElementById("m-"+k)?.focus()}
 function fixedList(key,items,tag){const c=get(key,{});return items.map((t,i)=>`<label class="ck${c[i]?" done":""}"><input type="checkbox" data-fk="${key}" data-i="${i}"${c[i]?" checked":""}><span class="t">${tag?badge(tag)+" ":""}${esc(t)}</span></label>`).join("")}
 function userList(key,ph){const L=get(key,[]);return L.map(x=>`<label class="ck${x.done?" done":""}"><input type="checkbox" data-uk="${esc(key)}" data-id="${esc(x.id)}"${x.done?" checked":""}><span class="t">${esc(x.text)}</span><button type="button" class="btn sm x" data-uldel="${esc(key)}" data-id="${esc(x.id)}">삭제</button></label>`).join("")+`<form class="row" data-form="ul" data-k="${esc(key)}" style="margin-top:6px"><input name="t" placeholder="${esc(ph)}" aria-label="${esc(ph)}"><button class="btn">추가</button></form>`}
 const STEP_ACT=[
@@ -532,7 +567,7 @@ function schoolForm(s){const o=(a,v)=>a.map(x=>`<option${x===v?" selected":""}>$
  <div><label class="l" for="${p}-t">시간</label><input id="${p}-t" type="time" name="time" value="${esc(s?.time||"")}"></div>
  <div class="w"><label class="l" for="${p}-n">전형 메모(장소, 실연 조건 등)</label><textarea id="${p}-n" name="note">${esc(s?.note||"")}</textarea></div>
  <div class="w row"><button class="btn pri">${s?"저장":"학교 추가"}</button>${s&&!s.builtin?`<button type="button" class="btn warn" data-delschool="${esc(s.id)}">학교 삭제</button>`:""}</div></form>`}
-const commonLinks=g=>`<ul>${COMMON.filter(c=>c.g===g).map(c=>`<li><a href="#common" data-jump="c-${c.id}">${c.h}</a>${get("m:"+c.m,"").trim()?' <span class="src">· 메모 있음</span>':""}</li>`).join("")}</ul>`;
+const commonLinks=g=>`<ul>${COMMON.filter(c=>c.g===g).map(c=>`<li><a href="#common" data-jump="c-${c.id}">${c.h}</a>${memoTxt(c.m)?' <span class="src">· 메모 있음</span>':""}</li>`).join("")}</ul>`;
 
 /* ================= 화면: 허브 ================= */
 let showAdd=false;
@@ -552,15 +587,15 @@ function vOverview(s){const yc=s.id==="yc";return `<div class="g2">
  <div class="card"><h3>학교 메모</h3><p class="src" style="margin:0">이 학교 전체에 대한 생각, 면접 후기 등.</p>${memoBox(yc?"i-1":s.id+":ov","학교 메모")}</div></div>`}
 
 let A={q:"",tag:"all",view:"cat",add:false};
-function allItems(sid){const base=sid==="yc"?YC_ITEMS.map((x,i)=>({...x,id:"f"+i,fixed:true})):[];return base.concat(get("items:"+sid,[]).map(x=>({c:x.c,t:TAGS[x.t]?x.t:"inf",h:esc(x.h),b:esc(x.b).replace(/\n/g,"<br>"),s:/^https:\/\/\S+$/.test(x.s||"")?`<a href="${esc(x.s)}" target="_blank" rel="noopener">${esc(x.s)}</a>`:esc(x.s),id:x.id})))}
+function allItems(sid){const base=sid==="yc"?YC_ITEMS.map((x,i)=>({...x,id:"f"+i,fixed:true})):[];return base.concat(get("items:"+sid,[]).map(x=>({c:x.c,t:TAGS[x.t]?x.t:"inf",h:esc(x.h),b:esc(x.b).replace(/\n/g,"<br>"),s:/^https:\/\/\S+$/.test(x.s||"")?`<a href="${esc(x.s)}" target="_blank" rel="noopener">${esc(x.s)}</a>`:esc(x.s),id:x.id,att:x.att||[]})))}
 function matches(x){if(A.tag!=="all"&&x.t!==A.tag)return false;if(!A.q)return true;return (strip(x.h)+" "+strip(x.b)+" "+strip(x.s)).toLowerCase().includes(A.q.toLowerCase())}
 const catName=c=>(CATS.find(x=>x[0]===c)||[,"기타"])[1];
-function item(x,sid,showCat){return `<div class="it" id="it-${esc(x.id)}">${x.fixed?"":`<button class="btn sm del" data-delitem="${esc(x.id)}" data-sid="${esc(sid)}">삭제</button>`}${badge(x.t)}${pinBtn(sid,"i:"+x.id)}${showCat?` <span class="src">${catName(x.c)}</span>`:""}<h4>${x.h}</h4><div class="tx">${x.b}</div>${x.s?`<p class="src" style="margin:4px 0 0">출처: ${x.fixed?srcHtml(x.s):x.s}</p>`:""}</div>`}
+function item(x,sid,showCat){return `<div class="it" id="it-${esc(x.id)}">${x.fixed?"":`<button class="btn sm del" data-delitem="${esc(x.id)}" data-sid="${esc(sid)}">삭제</button>`}${badge(x.t)}${pinBtn(sid,"i:"+x.id)}${showCat?` <span class="src">${catName(x.c)}</span>`:""}<h4>${x.h}</h4><div class="tx">${x.b}</div>${x.s?`<p class="src" style="margin:4px 0 0">출처: ${x.fixed?srcHtml(x.s):x.s}</p>`:""}${x.fixed?"":`<div class="atts">${(x.att||[]).map(a=>`<button class="btn sm" data-att="${esc(a.id)}" data-aname="${esc(a.name)}">첨부 · ${esc(a.name)} <span class="src">${fmtSize(a.size)}</span></button>`).join("")}<button class="btn sm" data-attadd="${esc(x.id)}">파일 추가</button><input type="file" multiple hidden id="af-${esc(x.id)}" data-attfor="${esc(sid)}|${esc(x.id)}"></div>`}</div>`}
 function vArchive(s){const L=allItems(s.id);const n=t=>L.filter(x=>t==="all"||x.t===t).length;
  return `<div class="bar mob-only"><input class="q" id="aq" type="search" placeholder="아카이브 검색 (예: 몽이양정, 동아리, 18시)" value="${esc(A.q)}" aria-label="아카이브 검색">
  ${[["all","전체"],["ok",TAGS.ok],["inf",TAGS.inf],["chk",TAGS.chk]].map(([t,l])=>`<button class="btn sm" data-tag="${t}" aria-pressed="${A.tag===t}">${l} ${n(t)}</button>`).join("")}</div>
  <div class="bar"><button class="btn sm" data-view="cat" aria-pressed="${A.view==="cat"}">분류별 보기</button><button class="btn sm" data-view="cmp" aria-pressed="${A.view==="cmp"}">근거·해석·확인 나란히</button><button class="btn sm" data-openall>모두 펴기</button><button class="btn sm" data-closeall>모두 접기</button><button class="btn sm pri" data-additem>＋ 자료 추가</button></div>
- ${A.add?`<div class="card" style="margin-bottom:14px"><h3>자료 추가</h3><form class="f" data-form="item" data-sid="${esc(s.id)}"><div><label class="l" for="ai-c">분류</label><select id="ai-c" name="c">${CATS.map(c=>`<option value="${c[0]}">${c[1]}</option>`).join("")}</select></div><div><label class="l" for="ai-t">표시</label><select id="ai-t" name="t">${Object.entries(TAGS).map(([k,v])=>`<option value="${k}">${v}</option>`).join("")}</select></div><div class="w"><label class="l" for="ai-h">제목</label><input id="ai-h" name="h" required></div><div class="w"><label class="l" for="ai-b">내용</label><textarea id="ai-b" name="b"></textarea></div><div class="w"><label class="l" for="ai-s">출처(링크·자료명)</label><input id="ai-s" name="s"></div><div class="w row"><button class="btn pri">추가</button><button type="button" class="btn" data-additem>닫기</button></div></form></div>`:""}
+ ${A.add?`<div class="card" style="margin-bottom:14px"><h3>자료 추가</h3><form class="f" data-form="item" data-sid="${esc(s.id)}"><div><label class="l" for="ai-c">분류</label><select id="ai-c" name="c">${CATS.map(c=>`<option value="${c[0]}">${c[1]}</option>`).join("")}</select></div><div><label class="l" for="ai-t">표시</label><select id="ai-t" name="t">${Object.entries(TAGS).map(([k,v])=>`<option value="${k}">${v}</option>`).join("")}</select></div><div class="w"><label class="l" for="ai-h">제목</label><input id="ai-h" name="h" required></div><div class="w"><label class="l" for="ai-b">내용</label><textarea id="ai-b" name="b"></textarea></div><div class="w"><label class="l" for="ai-s">출처(링크·자료명)</label><input id="ai-s" name="s"></div><div class="w"><label class="l" for="ai-f">첨부파일(여러 개 가능, 파일당 25MB까지)</label><input id="ai-f" type="file" multiple><p class="src" style="margin:4px 0 0">${R.on()?"이 기기에 저장되고 비공개 저장소에도 올라가 다른 기기·Claude가 열 수 있습니다.":"지금은 이 기기에만 저장됩니다. 백업 화면에서 비공개 저장소를 연결하면 다른 기기·Claude도 열 수 있습니다."}</p></div><div class="w row"><button class="btn pri">추가</button><button type="button" class="btn" data-additem>닫기</button></div></form></div>`:""}
  <div id="alist">${archList(s)}</div>
  ${s.id==="yc"?`<details class="c" style="margin-top:14px"><summary>출처 <span class="n">${YC_SRC.length}</span></summary><div class="bd"><ul class="src">${YC_SRC.map(([t,u])=>`<li>${srcLink(t,u)}</li>`).join("")}</ul><p class="src">학교 홈페이지와 백과사전 본문은 조사 환경에서 열리지 않아 검색 요약을 근거로 했습니다. '직접 확인 필요' 항목으로 보완하세요.</p></div></details>`:""}`}
 function archList(s){const L=allItems(s.id).filter(matches);const filtering=A.q||A.tag!=="all";
@@ -573,7 +608,7 @@ const pinKey=sid=>"pins:"+sid;
 const getPins=sid=>get(pinKey(sid),sid==="yc"?["q:yc:essay:4","q:yc:essay:6","i:f8"]:[]);
 const isPinned=(sid,p)=>getPins(sid).includes(p);
 function pinBtn(sid,p){const on=isPinned(sid,p);return `<button type="button" class="btn sm pin" data-pin="${esc(p)}" data-sid="${esc(sid)}" aria-pressed="${on}">${on?"고정됨":"오른쪽에 고정"}</button>`}
-function qText(k){let m;if(m=k.match(/^yc:essay:(\d+)$/))return YC_Q[+m[1]]?.[1];if(m=k.match(/^yc:qs:(\d+)$/))return YC_ITEMS.filter(x=>x.c==="qs")[+m[1]]?.h;
+function qText(k){let m;if(m=k.match(/^common:bq:(\d+)$/))return COMMON_Q[+m[1]]?.[1];if(m=k.match(/^yc:essay:(\d+)$/))return YC_Q[+m[1]]?.[1];if(m=k.match(/^yc:qs:(\d+)$/))return YC_ITEMS.filter(x=>x.c==="qs")[+m[1]]?.h;
  if(m=k.match(/^(.+):uq:(.+)$/)){const L=get(m[1]==="common"?"ul:common:q":"ul:"+m[1]+":q",[]);return L.find(x=>x.id===m[2])?.text}return null}
 function qHref(k){if(k.startsWith("common:"))return "common";const sid=k.split(":")[0];return sid+"-interview"}
 /* ---- 질문·답변·면접관 피드백 ---- */
@@ -587,7 +622,7 @@ function fbHtml(k){const F=get("fb:"+k,[]);let h="";
  if(F.length){const f=F[0];const ch=f.ans!==get("a:"+k,"");h+=`<div class="fbc"><div class="fh">면접관 피드백 · ${fmtT(f.t)}${ch?' <span class="src">· 이 피드백 뒤에 답변을 고쳤습니다</span>':""}<button class="btn sm" data-fbdel="${esc(k)}" data-id="${esc(f.id)}" style="margin-left:auto">피드백 지우기</button></div>${esc(f.text)}</div>`;
   if(F.length>1)h+=`<details class="hint"><summary>이전 피드백 ${F.length-1}개</summary>${F.slice(1).map(x=>`<div class="fbc"><div class="fh">${fmtT(x.t)} · 그때 답변: ${esc(String(x.ans).slice(0,36))}…</div>${esc(x.text)}</div>`).join("")}</details>`}
  return h}
-function qa(k,q,o){QREG[k]={q:strip(q),...o};const a=get("a:"+k,"");return `<article class="qa ${o.mine?"mine":"ai"}" id="qa-${esc(k)}"><div class="qh">${o.mine?'<span class="b me">내가 등록</span>':'<span class="b ai">AI 예상</span>'} ${o.tag?`<span class="src">${esc(o.tag)}</span>`:""}<h4>${q}</h4>${o.why||o.hint?`<details class="hint"><summary>평가 의도 · 답변 재료</summary><p class="src" style="margin:0 0 6px">${o.why?"평가 의도: "+esc(o.why)+"<br>":""}${o.hint?"답변 재료: "+esc(o.hint):""}</p></details>`:""}${pinBtn(o.sid||cur(),"q:"+k)}${o.del?`<button type="button" class="btn sm" data-uqedit="${esc(o.del)}" data-id="${esc(o.id)}">질문 수정</button> <button type="button" class="btn sm" data-uldel="${esc(o.del)}" data-id="${esc(o.id)}">질문 삭제</button>`:""}</div>
+function qa(k,q,o){QREG[k]={q:strip(q),...o};const a=get("a:"+k,"");return `<article class="qa ${o.mine?"mine":"ai"}" id="qa-${esc(k)}"><div class="qh">${o.mine?'<span class="b me">내가 등록</span>':o.rev?'<span class="b ok">후기·기출</span>':'<span class="b ai">AI 예상</span>'} ${o.tag?`<span class="src">${esc(o.tag)}</span>`:""}${o.src?` <span class="src">· ${o.link?`<a href="${esc(o.link)}" target="_blank" rel="noopener">${esc(o.src)}</a>`:esc(o.src)}</span>`:""}<h4>${q}</h4>${o.why||o.hint?`<details class="hint"><summary>평가 의도 · 답변 재료</summary><p class="src" style="margin:0 0 6px">${o.why?"평가 의도: "+esc(o.why)+"<br>":""}${o.hint?"답변 재료: "+esc(o.hint):""}</p></details>`:""}${pinBtn(o.sid||cur(),"q:"+k)}${o.del?`<button type="button" class="btn sm" data-uqedit="${esc(o.del)}" data-id="${esc(o.id)}">질문 수정</button> <button type="button" class="btn sm" data-uldel="${esc(o.del)}" data-id="${esc(o.id)}">질문 삭제</button>`:""}</div>
  <div class="ans"><div id="fbw-${esc(k)}">${fbHtml(k)}</div><label class="al" for="a-${esc(k)}">나의 답변</label><textarea id="a-${esc(k)}" data-ak="${esc(k)}" placeholder="결론 → 근거·사례 → 다짐 순서로, 1분 분량(약 250~350자)">${esc(a)}</textarea><div class="qbar"><span class="cnt" id="cnt-${esc(k)}">${cnt(a)}</span>${fbBtn(k)}</div></div></article>`}
 function schoolCtx(s){if(s.id==="yc")return "학교법인 양정의숙 자율형사립고 양정고등학교(서울 목동). 1905년 엄주익이 교육구국 정신으로 양정의숙 설립. 창학정신 몽이양정(『주역』 몽괘 '蒙以養正 聖功也': 어리고 깨이지 않았을 때 바름을 기름). 손기정 등 동문, 예절 기반 인성교육. 2026학년도 신입생 모집 미달(0.86:1) 보도. 공고 인재상: 명문 사학 발전에 기여할 수업지도 능력, 학생지도 열정, 책무성. 응시자격 첫 줄: 건학이념을 실현하기에 적합한 자. 채용: 2027학년도 기간제교사 국어(1년 계약), 7배수 2차 수업실연·면접. 지원자: 교육학 주전공·국어교육 복수전공 졸업 예정 신규, 학원 국어 강사 경력 약 2년, 자소서에서 비고츠키 근접발달영역을 교직관으로 제시.";
  return `${s.name}(${s.kind}) ${s.role} ${s.subject||""} 채용. 상태: ${s.status}. 메모: ${s.note||"없음"}`}
@@ -636,6 +671,7 @@ function updStat(){const el=$("#qstat");if(el)el.textContent=qStat(Object.keys(Q
 let QF="all";
 const GRP={essay:"자소서 예상질문",school:"학교 맞춤 질문",common:"공통 질문(모든 학교)"};
 const uqKey=(sid,g)=>g==="common"?"ul:common:q":"ul:"+sid+":q";
+function commonQs(sid){return COMMON_Q.map((r,i)=>qa("common:bq:"+i,esc(r[1]),{tag:r[0],why:r[2],hint:r[3],sid,rev:!!r[5],src:r[4],link:r[5]}))}
 function uqList(sid,g){const k=uqKey(sid,g);return get(k,[]).filter(x=>g==="common"||(x.grp||"school")===g).map(x=>qa((g==="common"?"common":sid)+":uq:"+x.id,esc(x.text),{mine:true,tag:x.src?"근거: "+x.src:"",why:x.why||"",sid,del:k,id:x.id}))}
 function qForm(sid,def){return `<form class="f" data-form="uq" data-sid="${esc(sid)}"><div class="w"><label class="l" for="uq-t">예상 질문</label><textarea id="uq-t" name="t" required style="min-height:64px" placeholder="예: 수업 중 계속 휴대폰을 보는 학생이 있다면 어떻게 하겠습니까?"></textarea></div>
  <div><label class="l" for="uq-g">넣을 곳</label><select id="uq-g" name="g">${Object.entries(GRP).map(([k,v])=>`<option value="${k}"${k===def?" selected":""}>${v}</option>`).join("")}</select></div>
@@ -646,7 +682,7 @@ const qSec=(id,title,list,empty)=>`<details class="c" id="${id}" open style="mar
 function vInterview(s){const yc=s.id==="yc";for(const k in QREG)delete QREG[k];
  const essay=(yc?YC_Q.map((r,i)=>qa("yc:essay:"+i,esc(r[1]),{tag:r[0],why:r[2],hint:r[3],sid:s.id})):[]).concat(uqList(s.id,"essay"));
  const custom=(yc?YC_ITEMS.filter(x=>x.c==="qs"):[]).map((x,i)=>qa("yc:qs:"+i,x.h,{tag:"학교 맞춤",hint:strip(x.b),sid:s.id})).concat(uqList(s.id,"school"));
- const com=uqList(s.id,"common");
+ const com=commonQs(s.id).concat(uqList(s.id,"common"));
  const keys=Object.keys(QREG),mine=keys.filter(k=>QREG[k].mine).length;
  return `<div class="card" id="q-add"><h3>예상질문 등록</h3>${qForm(s.id,"school")}</div>
  <div class="note">질문 아래에 <b>나의 답변</b>을 쓰고 <b>면접관 피드백 받기</b>를 누르세요. 답변은 그대로 남고 피드백은 답변 위에 쌓입니다. <span id="qstat">${qStat(keys)}</span></div>
@@ -660,7 +696,7 @@ function vInterview(s){const yc=s.id==="yc";for(const k in QREG)delete QREG[k];
 
 /* ================= 양정고 실연 세트 (공통국어2 고전 단원) ================= */
 const YC_DEMO=[
-{id:"cs",h:"① 청산별곡",sub:"고려가요 · 공통국어2 2-1",
+{id:"cs",text:"<p class=\"src\"><span class=\"b chk\">직접 확인 필요</span> 저작권이 끝난 작품이라 통용되는 원문을 실었습니다. Claude가 옮긴 것이라 교과서(비상교육, 강호영)의 표기·띄어쓰기·행 구분과 다를 수 있으니 교과서와 한 번 대조하세요. 옛한글이 깨져 보이면 기기 글꼴 문제입니다.</p><p><b>원문</b>(『악장가사』 수록 8연)</p><div class=\"poem\">살어리 살어리랏다 쳥산(靑山)애 살어리랏다<br>멀위랑 ᄃᆞ래랑 먹고 쳥산(靑山)애 살어리랏다<br>얄리얄리 얄랑셩 얄라리 얄라<br><br>우러라 우러라 새여 자고 니러 우러라 새여<br>널라와 시름 한 나도 자고 니러 우니로라<br>얄리얄리 얄라셩 얄라리 얄라<br><br>가던 새 가던 새 본다 믈 아래 가던 새 본다<br>잉 무든 장글란 가지고 믈 아래 가던 새 본다<br>얄리얄리 얄라셩 얄라리 얄라<br><br>이링공 뎌링공 ᄒᆞ야 나즈란 디내와손뎌<br>오리도 가리도 업슨 바ᄆᆞ란 ᄯᅩ 엇디 호리라<br>얄리얄리 얄라셩 얄라리 얄라<br><br>어듸라 더디던 돌코 누리라 마치던 돌코<br>믜리도 괴리도 업시 마자셔 우니노라<br>얄리얄리 얄라셩 얄라리 얄라<br><br>살어리 살어리랏다 바ᄅᆞ래 살어리랏다<br>ᄂᆞᄆᆞ자기 구조개랑 먹고 바ᄅᆞ래 살어리랏다<br>얄리얄리 얄라셩 얄라리 얄라<br><br>가다가 가다가 드로라 에졍지 가다가 드로라<br>사ᄉᆞ미 짐ㅅ대예 올아셔 ᄒᆡ금(奚琴)을 혀거를 드로라<br>얄리얄리 얄라셩 얄라리 얄라<br><br>가다니 ᄇᆡ브른 도긔 설진 강수를 비조라<br>조롱곳 누로기 ᄆᆡ와 잡ᄉᆞ와니 내 엇디 ᄒᆞ리잇고<br>얄리얄리 얄라셩 얄라리 얄라</div><p><b>현대어 풀이</b> <span class=\"b inf\">해석·추론</span> 풀이는 학자마다 조금씩 다릅니다(3연 '잉 무든 장글', 7연 '에졍지', 8연 '조롱곳 누로기'는 해석이 갈림).</p><ol><li>살겠노라 살겠노라 청산에 살겠노라 / 머루랑 다래랑 먹고 청산에 살겠노라</li><li>울어라 울어라 새야 자고 일어나 울어라 새야 / 너보다 시름 많은 나도 자고 일어나 우노라</li><li>가던 새 가던 새 본다 물 아래 가던 새 본다 / 이끼 묻은 쟁기를 가지고 물 아래 가던 새 본다</li><li>이럭저럭 하여 낮은 지내 왔건만 / 올 사람도 갈 사람도 없는 밤은 또 어찌하리오</li><li>어디에 던지던 돌인가 누구를 맞히려던 돌인가 / 미워할 사람도 사랑할 사람도 없이 맞아서 우노라</li><li>살겠노라 살겠노라 바다에 살겠노라 / 나문재·굴·조개를 먹고 바다에 살겠노라</li><li>가다가 가다가 듣노라 외딴 부엌을 가다가 듣노라 / 사슴이 장대에 올라서 해금을 켜는 것을 듣노라</li><li>가더니 불룩한 독에 독한 술을 빚는구나 / 조롱박꽃 같은 누룩이 매워 붙잡으니 내 어찌하리오</li></ol>",h:"① 청산별곡",sub:"고려가요 · 공통국어2 2-1",
  info:"고려가요, 작자·연대 미상. 『악장가사』에 전편 8연. 3·3·2조 3음보, 각 연 끝 후렴구 \"얄리얄리 얄랑셩 얄라리 얄라\". 화자는 삶의 시름과 고독 속에서 청산·바다로 떠나고 싶어 함. 화자를 유랑민, 실연한 사람, 좌절한 지식인 등으로 보는 해석이 갈림.",
  goal:"화자의 처지와 정서를 시어를 근거로 파악하고, 후렴구·반복이 정서 표현에 주는 효과를 설명할 수 있다.",
  flow:[["도입 1분","\"다 내려놓고 산에 들어가 살고 싶다\"는 말, 언제 해 봤나요? → 고려가요 하면 떠오르는 형식(후렴구) 확인(진단)","청산 = 떠나고 싶은 곳"],
@@ -670,7 +706,7 @@ const YC_DEMO=[
  scaf:"교사가 1연을 <b>시어 → 처지 → 정서</b> 세 칸으로 소리 내어 분석(모델링) → 2연은 함께 → 5연은 짝과 혼자. 해석이 갈리는 작품이라 \"정답\"보다 <b>근거의 충실함</b>을 평가 기준으로 제시.",
  board:["학습목표<br>고려가요: 3음보 · 분연체 · 후렴구","청산(1연) → 바다(6연) → 에정지(7연) → 술(8연)<br>정서: 시름 · 고독 · 체념?","학생 해석<br>도피 ↔ 체념<br>근거 시어"],
  tail:"해석이 갈리는 작품을 수행평가에서는 어떻게 채점하겠습니까? → 시어 근거의 수와 적절성, 작품 전체와의 일관성을 기준으로."},
-{id:"sj",h:"② 십 년을 경영하여",sub:"평시조 · 공통국어2 2-1",
+{id:"sj",text:"<p class=\"src\"><span class=\"b chk\">직접 확인 필요</span> 저작권이 끝난 작품이라 통용되는 원문을 실었습니다. Claude가 옮긴 것이라 교과서(비상교육, 강호영)의 표기·띄어쓰기·행 구분과 다를 수 있으니 교과서와 한 번 대조하세요. 옛한글이 깨져 보이면 기기 글꼴 문제입니다.</p><div class=\"poem\">십 년을 경영(經營)하여 초려삼간(草廬三間) 지어 내니<br>나 한 칸 달 한 칸에 청풍(淸風) 한 칸 맡겨 두고<br>강산(江山)은 들일 데 없으니 둘러 두고 보리라</div><p class=\"src\">작자는 송순으로 알려짐(김장생 작이라는 기록도 있음). 원래 표기: 十年을 經營ᄒᆞ여 草廬三間 지여 내니 / 나 ᄒᆞᆫ 간 ᄃᆞᆯ ᄒᆞᆫ 간에 淸風 ᄒᆞᆫ 간 맛져 두고 / 江山은 드릴 듸 업스니 둘러 두고 보리라</p>",h:"② 십 년을 경영하여",sub:"평시조 · 공통국어2 2-1",
  info:"평시조(송순 작으로 알려짐). 초장 \"십 년을 경영하여 초려삼간 지어 내니\" / 중장 \"나 한 칸 달 한 칸에 청풍 한 칸 맡겨 두고\" / 종장 \"강산은 들일 데 없으니 둘러 두고 보리라\". 주제: 안빈낙도, 자연 친화(강호가도). 표현: 달·청풍 의인화, 강산을 병풍처럼 둘러 두는 발상의 전환.",
  goal:"화자가 공간을 나누는 방식에서 드러나는 삶의 태도를 설명하고, 「청산별곡」의 자연과 비교할 수 있다.",
  flow:[["도입 1분","방 세 칸을 나눠 준다면 누구에게 주겠어요? → 화자는 누구에게 줬을까?","초가 세 칸 그림"],
@@ -680,7 +716,7 @@ const YC_DEMO=[
  scaf:"그림 비계: 교사가 칠판에 초가 세 칸을 그리고 한 칸을 채움(모델링) → 학생이 나머지 두 칸 → 강산을 어디에 둘지 학생이 판서로 완성. 바꿔 쓰기에서 시조 형식(종장 첫 음보 3음절)을 기준표로 제시.",
  board:["학습목표<br>평시조 3장 6구 · 3·4조 4음보","[ 나 | 달 | 청풍 ]<br>둘레 = 강산 (병풍처럼)<br>소유 → 누림","청산별곡 ↔ 십 년을<br>도피 · 비애 ↔ 벗 · 만족"],
  tail:"고전시가 창작 수행평가에서 형식을 못 맞추는 학생은? → 형식 체크리스트 + 모범 예시 변형부터, 단계별로 비계를 걷기."},
-{id:"sm",h:"③ 속미인곡 · 진달래꽃 (비교)",sub:"가사 · 현대시 · 공통국어2 2-2",
+{id:"sm",text:"<p class=\"src\"><span class=\"b chk\">직접 확인 필요</span> 저작권이 끝난 작품이라 통용되는 원문을 실었습니다. Claude가 옮긴 것이라 교과서(비상교육, 강호영)의 표기·띄어쓰기·행 구분과 다를 수 있으니 교과서와 한 번 대조하세요. 옛한글이 깨져 보이면 기기 글꼴 문제입니다.</p><p><b>진달래꽃</b>(김소월, 시집 『진달래꽃』 1925)</p><div class=\"poem\">나 보기가 역겨워<br>가실 때에는<br>말없이 고이 보내 드리우리다<br><br>영변(寧邊)에 약산(藥山)<br>진달래꽃<br>아름 따다 가실 길에 뿌리우리다<br><br>가시는 걸음걸음<br>놓인 그 꽃을<br>사뿐히 즈려밟고 가시옵소서<br><br>나 보기가 역겨워<br>가실 때에는<br>죽어도 아니 눈물 흘리우리다</div><p><b>속미인곡</b>(정철) <span class=\"b chk\">교과서 사진 필요</span> 40행이 넘는 가사라 기억으로 옮기면 틀릴 위험이 커서 비워 두었습니다. 교과서 해당 쪽을 사진으로 찍어 아카이브 '자료 추가'의 첨부파일로 올리고 채팅에 \"원문 반영\"이라고 하면 그대로 옮겨 넣겠습니다. 결말 대목만 먼저: 을녀 \"ᄎᆞᆯ하리 싀여디여 낙월(落月)이나 되야 이셔 / 님 겨신 창(窓) 안히 번드시 비최리라\" / 갑녀 \"각시님 ᄃᆞᆯ이야ᄏᆞ니와 구즌 비나 되쇼셔\"</p>",h:"③ 속미인곡 · 진달래꽃 (비교)",sub:"가사 · 현대시 · 공통국어2 2-2",
  info:"「속미인곡」: 정철, 가사. 창평 은거 시기에 「사미인곡」의 속편으로 지음. 두 여인(갑녀·을녀)의 <b>대화체</b>. 임금을 향한 마음(연군지정)을 임을 그리는 여인의 목소리로 표현. 결말: 을녀 \"차라리 사라져 낙월이나 되어 임 계신 창 안에 번듯이 비추리라\" / 갑녀 \"각시님 달은커녕 궂은비나 되소서\". 김만중이 『서포만필』에서 순우리말 표현을 높이 평가.<br>「진달래꽃」: 김소월, 1922년 『개벽』 발표, 1925년 시집 『진달래꽃』. 7·5조 3음보, 수미상관, 반어(\"죽어도 아니 눈물 흘리우리다\"), 이별의 정한, 여성 화자.",
  goal:"두 작품 화자의 태도를 비교하여 임과의 이별·그리움의 정서가 문학사 속에서 어떻게 이어지고 달라지는지 설명할 수 있다.",
  flow:[["도입 1분","떠나는 사람에게 할 수 있는 것: 붙잡는다 / 보내 준다 / 멀리서 지켜본다. 두 작품의 화자는 어느 쪽일까?","세 갈래 선택지"],
@@ -690,7 +726,7 @@ const YC_DEMO=[
  scaf:"비교표(화자 / 임과의 관계 / 태도·표현)의 첫 행을 교사가 채우고 나머지를 학생이 채움. 중세어 어휘(낙월, 궂은비)는 현대어 풀이를 먼저 주어 해석에만 집중하게 함.",
  board:["학습목표<br>이별의 정한 · 문학사의 흐름","비교표<br>속미인곡: 대화체 · 낙월 ↔ 궂은비<br>진달래꽃: 반어 · 수미상관","가시리 → 속미인곡 → 진달래꽃"],
  tail:"연군가사를 오늘 고등학생에게 왜 가르쳐야 합니까? → 관계 속 감정을 표현하는 방식의 전통, 현대 노래 가사와의 연결."},
-{id:"ch",h:"④ 춘향전 (어사출두 대목)",sub:"판소리계 소설 · 공통국어2 2-3",
+{id:"ch",text:"<p class=\"src\"><span class=\"b chk\">직접 확인 필요</span> 저작권이 끝난 작품이라 통용되는 원문을 실었습니다. Claude가 옮긴 것이라 교과서(비상교육, 강호영)의 표기·띄어쓰기·행 구분과 다를 수 있으니 교과서와 한 번 대조하세요. 옛한글이 깨져 보이면 기기 글꼴 문제입니다.</p><p><b>어사출두 대목의 한시</b>(이몽룡이 변 사또 생일 잔치에서 지은 시)</p><div class=\"poem\">金樽美酒 千人血 (금준미주 천인혈)<br>玉盤佳肴 萬姓膏 (옥반가효 만성고)<br>燭淚落時 民淚落 (촉루락시 민루락)<br>歌聲高處 怨聲高 (가성고처 원성고)</div><p>풀이: 금 술동이의 좋은 술은 천 사람의 피요, 옥 쟁반의 좋은 안주는 만백성의 기름이라. 촛농 떨어질 때 백성의 눈물 떨어지고, 노랫소리 높은 곳에 원망 소리 높도다.</p><p><span class=\"b chk\">교과서 사진 필요</span> 교과서 발췌 본문(어느 이본을 어디부터 어디까지 실었는지)은 교과서마다 달라 기억으로 옮기지 않았습니다. 해당 쪽 사진을 첨부로 올려 주시면 그대로 넣겠습니다.</p>",h:"④ 춘향전 (어사출두 대목)",sub:"판소리계 소설 · 공통국어2 2-3",
  info:"판소리계 소설, 작자 미상. 판소리 「춘향가」가 소설로 정착. 이본이 많음(대표: 완판 84장본 『열녀춘향수절가』). 특징: 서술자의 편집자적 논평, 운문·산문 혼합, 양반의 한문투와 서민의 구어 공존, 해학과 풍자, 장면 극대화. 주제: 표면은 춘향의 정절, 이면은 신분 상승 욕구와 탐관오리 비판.<br>이몽룡 한시: \"금준미주는 천인혈이요 옥반가효는 만성고라 촉루락시 민루락이요 가성고처 원성고라\"(금동이 술은 천 사람의 피, 옥쟁반 안주는 만 백성의 기름, 촛농 떨어질 때 백성 눈물 떨어지고, 노랫소리 높은 곳에 원망 소리 높다).",
  goal:"어사출두 대목의 풍자와 판소리계 소설의 표현 특징을 근거를 들어 설명할 수 있다.",
  flow:[["도입 1분","잔치가 성대할수록 누가 힘들까요? → 변학도 생일잔치에 거지 차림 이몽룡 등장, 장면 상황 확인","잔치 ↔ 백성"],
@@ -725,7 +761,7 @@ const YC_DEMO=[
  scaf:"<b>생각 소리 내기(think-aloud)</b>가 비고츠키의 핵심과 맞닿음: 능숙한 독자의 머릿속 말(내적 언어)을 밖으로 꺼내 보여 주고(모델링) → 함께 → 혼자로 넘김. 신호어 찾기 → 핵심어 → 근거 → 요약의 4단계를 문단마다 같은 순서로 반복해 학생이 절차를 익히게 함.",
  board:["학습목표<br>구조: 관점 대립 → 절충<br>신호어: 한쪽은 / 다른 쪽은 / 두 관점을 잇는","(1) 물음<br>(2) 결과·경험 ↔ (3) 과정·의도<br>(4) 선택의 정도","〈보기〉 적용<br>(2) 작품 O / (3) 약함 / (4) 고친 정도로"],
  tail:"문해력이 낮은 학생이 수능형 긴 지문을 포기한다면? → 문단 하나 신호어 찾기부터, 요약 문장 틀 제공, 성공 경험 뒤 지문 길이를 늘림. 양정 독서교육(독서 산책·다독다독)과 연결해 수업 밖 읽기량도 함께 관리."},
-{id:"sr",h:"⑥ 수라 (백석)",sub:"현대시 · 공통국어1 2-1 · 2027 1학기 후보",
+{id:"sr",text:"<p><span class=\"b chk\">원문 비공개 보관 예정</span> 「수라」는 저작권 보호 기간(백석 1996년 사망 → 2066년까지)이라 공개 사이트에 전문을 실을 수 없습니다. 교과서 쪽 사진을 아카이브 '자료 추가' 첨부로 올려 주시면, 비공개 저장소(prep-memo)에만 원문을 두고 이 칸은 그 저장소를 연결한 기기에서만 보이게 하겠습니다.</p>",h:"⑥ 수라 (백석)",sub:"현대시 · 공통국어1 2-1 · 2027 1학기 후보",
  note:"작품 정보는 Claude가 정리한 일반 지식입니다. 백석 작품은 저작권 보호 기간이라 전문을 싣지 않고 짧은 구절만 인용했습니다. 방언 표기·행 구분은 비상교육(강호영) 공통국어1 교과서 원문과 대조하세요(직접 확인 필요).",
  std:"[10공국1-05-02] 갈래에 따른 형상화 방법의 특성을 고려하며 작품을 수용한다. [10공국1-05-03] 작품 구성 요소의 유기적 관계와 맥락에 유의하여 작품을 수용하고 생산한다. (양정고 1학기 평가계획 2-1)",
  info:"백석, 시집 『사슴』(1936) 수록. 제목 '수라(修羅)'는 아수라, 다툼과 고통이 그치지 않는 세계. 차디찬 밤, 화자는 방바닥의 거미 새끼를 \"아모 생각 없이\" 문밖으로 쓸어 버린다. 그 자리에 큰거미가 오자 \"가슴이 짜릿\"해지고, 큰거미도 내보내며 \"서러워한다\". 이어 아주 작은 거미 새끼가 나타나자 조심스럽게 받아 내보내며 거미 가족이 다시 만나기를 바라고 \"슬퍼한다\". <b>특징</b>: 시간 순서의 사건 전개(서사성), 산문적 진술, 평안도 방언, 정서의 점층(무심 → 짜릿 → 서러움 → 슬픔). <b>맥락 해석</b>: 흩어진 거미 가족에 일제강점기 가족 공동체의 해체·유랑을 겹쳐 읽음, 자기 행위에 대한 반성.",
@@ -742,7 +778,7 @@ const YC_DEMO=[
  tail:"학생이 '거미 버린 게 뭐가 그렇게 슬퍼요?'라고 하면? → 먼저 인정하고, 화자도 처음엔 아무 생각이 없었다는 점을 짚은 뒤 무엇이 마음을 바꿨는지 Q2로 되묻기. 하위권 학생에게는 정서어 보기(무심 · 짜릿 · 서러움 · 슬픔)를 주고 순서만 배열하게 함."}];
 function demoSet(x,i){const tr=x.flow.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("");
  return `<details class="c" id="dm-${x.id}"${i===0?" open":""}><summary>${x.h} <span class="src" style="font-weight:400">${x.sub}</span></summary><div class="bd">
- <div class="note">${badge("inf")} ${x.note||"작품 정보는 Claude가 정리한 일반 지식입니다. 양정고 교과서(비상교육, 대표저자 강호영)의 원문·풀이와 대조하세요."}</div>
+ ${x.text?`<details class="c txt"><summary>작품 원문</summary><div class="bd">${x.text}</div></details>`:""}<div class="note">${badge("inf")} ${x.note||"작품 정보는 Claude가 정리한 일반 지식입니다. 양정고 교과서(비상교육, 대표저자 강호영)의 원문·풀이와 대조하세요."}</div>
  <p><b>작품 핵심</b><br>${x.info}</p><p><b>학습목표</b> ${x.goal}<br><span class="src">성취기준 ${x.std||"[10공국2-05-01] 한국 문학사의 흐름을 고려하여 작품을 수용한다. [10공국2-05-02] 주체적인 관점에서 작품을 해석하고 평가하며 문학을 생활화하는 태도를 지닌다."}</span></p>
  <table class="stack"><thead><tr><th>단계</th><th>교사 발문·활동</th><th>판서</th></tr></thead><tbody>${tr}</tbody></table>
  <p><b>수능형 선지로 확인</b></p><ul>${x.csat.map(c=>`<li>${c}</li>`).join("")}</ul>
@@ -760,14 +796,14 @@ function vDemo(s){const yc=s.id==="yc";const n=get("logs",[]).filter(l=>(l.schoo
  <div class="card"><h3>공통 트랙과 연결</h3>${commonLinks("실연")}</div></div>${yc?`<div class="card" style="margin-top:14px"><h3>실전 타이머</h3><p class="src" style="margin-top:0">현장과 똑같이: 준비 10분 → 실연 8분. 끝나면 휴대폰이 진동합니다(지원 기기).</p><p id="tm-show" style="font-size:28px;font-weight:700;margin:6px 0">타이머 대기</p><div class="bar"><button class="btn pri" data-timer="600" data-tl="준비">준비 10분</button><button class="btn pri" data-timer="480" data-tl="실연">실연 8분</button><button class="btn" data-timer="0">멈춤</button></div></div><h2 style="font-size:18px;margin:22px 0 6px">양정고 실연 세트: 고전 문학 4 + 독서 1 + 현대시 1(수라)</h2><p class="note" style="margin:6px 0">세트 공통 진행 틀과 ABCD 목표 고쳐 쓰기: <a href="#common" data-jump="c-tpl">나의 만능틀(질문 사다리 수업)</a></p><p class="src" style="margin-top:0">①~④는 학교가 공시한 2026 2학기 공통국어2 단원(2-1 청산별곡 / 십 년을 경영하여, 2-2 속미인곡 / 진달래꽃, 2-3 춘향전), ⑤는 독서 지문 대비(공통국어1 1-2, 공통국어2 1-1의 주제 통합적 읽기)로 만든 7~8분 실연 세트입니다. 실제 주제는 현장에서 공개되므로 <b>틀(진단 → 모델링 → 함께 → 혼자 → 판단 확인)</b>을 익히는 연습용입니다.</p><div class="note"><b>준비 10분 순서</b> 0~2분 목표 한 문장 · 2~6분 발문 3개(사실→해석→평가)와 판서 3구획 · 6~9분 첫 문장·정리 문장 입으로 · 9~10분 시간 배분 1/6/1 표시</div>${YC_DEMO.map(demoSet).join("")}`:""}`}
 
 /* ================= 화면: 공통·백업 ================= */
-function vCommon(){for(const k in QREG)delete QREG[k];const cq=uqList(cur(),"common").join("");return `<p class="crumb"><a href="#hub">학교 허브</a> › 공통 트랙</p><div class="head"><h1 class="ttl">공통 트랙</h1><p class="lead">어느 학교 면접·실연에도 쓰는 교직관, 공통 질문, 수업 설계를 쌓는 곳입니다.</p></div>
- ${["면접","실연"].map(g=>`<h2 style="font-size:18px;margin:20px 0 10px">${g==="면접"?"면접 공통":"수업실연 공통"}</h2><div class="g2">${COMMON.filter(c=>c.g===g).map(c=>`<details class="c" id="c-${c.id}"${get("m:"+c.m,"").trim()||c.id==="vyg"||c.id==="flow"||c.id==="tpl"?" open":""}><summary>${c.h}</summary><div class="bd">${c.x}${c.id==="cq"?`<div class="qas">${cq}</div><div class="card" style="margin-top:12px"><h3>공통 질문 등록</h3>${qForm(cur(),"common")}</div>`:""}${memoBox(c.m)}</div></details>`).join("")}</div>`).join("")}`}
+function vCommon(){for(const k in QREG)delete QREG[k];const cq=commonQs(cur()).concat(uqList(cur(),"common")).join("");return `<p class="crumb"><a href="#hub">학교 허브</a> › 공통 트랙</p><div class="head"><h1 class="ttl">공통 트랙</h1><p class="lead">어느 학교 면접·실연에도 쓰는 교직관, 공통 질문, 수업 설계를 쌓는 곳입니다.</p></div>
+ ${["면접","실연"].map(g=>`<h2 style="font-size:18px;margin:20px 0 10px">${g==="면접"?"면접 공통":"수업실연 공통"}</h2><div class="g2">${COMMON.filter(c=>c.g===g).map(c=>`<details class="c" id="c-${c.id}"${memoTxt(c.m)||c.id==="vyg"||c.id==="flow"||c.id==="tpl"?" open":""}><summary>${c.h}</summary><div class="bd">${c.x}${c.id==="cq"?`<div class="qas">${cq}</div><div class="card" style="margin-top:12px"><h3>공통 질문 등록</h3>${qForm(cur(),"common")}</div>`:""}${memoBox(c.m)}</div></details>`).join("")}</div>`).join("")}`}
 function vSources(){return `<p class="crumb"><a href="#hub">학교 허브</a> › 원문 자료</p><div class="head"><h1 class="ttl">원문 자료</h1><p class="lead">아카이브의 출처를 누르면 이곳의 원문이나 외부 원문으로 이동합니다.</p></div>
  <div class="g2"><div class="card span"><h3>외부 원문</h3><ul class="src">${YC_SRC.filter(x=>!x[1].startsWith("#")).map(([t,u])=>`<li>${srcLink(t,u)}</li>`).concat([`<li>${srcLink("학교알리미","https://www.schoolinfo.go.kr")} · ${srcLink("서울특별시교육청","https://www.sen.go.kr")} · ${srcLink("양정고 홈페이지 검색",GSEARCH)}</li>`]).join("")}</ul><p class="src" style="margin:0">백과사전·위키백과·인크루트는 조사 환경에서 열리지 않아 검색 요약을 근거로 했습니다. 링크로 원문을 직접 확인하세요.</p></div>
  <details class="c span" id="doc-notice" open><summary>채용 공고 원문 · 양정고 제2026-24호</summary><div class="bd"><p class="src" style="margin-top:0">받은 HWP 파일에서 본문을 옮겼습니다(지원서 양식 부분 제외).</p><p class="doc">${esc(NOTICE)}</p></div></details>
  <details class="c span" id="doc-essay"><summary>제출한 지원서 요약 · 자기소개서 (2026.12.2)</summary><div class="bd"><p class="src" style="margin-top:0">PDF에서 옮겼습니다. 연락처·주소·생년월일은 넣지 않았습니다. 이 페이지를 다른 사람과 공유할 때는 이 부분이 함께 보인다는 점에 유의하세요.</p><p class="doc">${esc(ESSAY)}</p></div></details></div>`}
 function vBackup(){return `<p class="crumb"><a href="#hub">학교 허브</a> › 백업·복원</p><div class="head"><h1 class="ttl">백업과 복원</h1><p class="lead">메모, 체크리스트, 실연 기록, 학교 정보가 모두 한 덩어리(JSON)로 저장됩니다. 다른 기기로 옮기거나 보관할 때 쓰세요.</p></div>
- <div class="g2">${gistCard()}<div class="card"><h3>내보내기</h3><div class="bar"><button class="btn pri" id="bk-copy">백업 내용 복사</button><button class="btn" id="bk-file">파일로 저장</button></div><p class="src" style="margin:0">파일 저장이 막힌 화면에서는 복사한 내용을 메모 앱이나 메일에 붙여 두세요.</p></div>
+ <div class="g2">${gistCard()}${repoCard()}<div class="card"><h3>내보내기</h3><div class="bar"><button class="btn pri" id="bk-copy">백업 내용 복사</button><button class="btn" id="bk-file">파일로 저장</button></div><p class="src" style="margin:0">파일 저장이 막힌 화면에서는 복사한 내용을 메모 앱이나 메일에 붙여 두세요.</p></div>
  <div class="card"><h3>불러오기</h3><div class="bar"><button class="btn" id="bk-load">붙여 넣은 내용으로 복원</button><label class="btn" for="bk-in">파일에서 불러오기</label><input type="file" id="bk-in" accept="application/json,.json,.txt" hidden></div><p class="src" style="margin:0">같은 항목은 더 최근에 저장한 쪽이 남습니다.</p></div>
  <div class="card span"><textarea id="bk" style="min-height:160px" placeholder="백업 내용이 여기 표시되거나, 복원할 내용을 붙여 넣습니다." aria-label="백업 내용"></textarea><p class="src" id="bk-msg" role="status"></p><p class="src" style="margin:0">저장 항목 ${Object.keys(S).length}개 · 저장 위치: ${col?"이 기기 + 내 계정":G.on()?"이 기기 + GitHub Gist":"이 기기(브라우저)"}</p></div></div>`}
 
@@ -783,8 +819,8 @@ function vTools(){const sid=cur(),s=sch(sid),yc=sid==="yc";const logs=get("logs"
   <h4 style="margin:16px 0 4px">고정한 자료</h4>${its.length?its.map(id=>{const x=IT.find(y=>y.id===id);if(!x)return "";return `<div class="pinc">${badge(x.t)}<h5 style="margin-top:4px">${x.h}</h5><div class="pa">${strip(x.b).slice(0,120)}</div><div class="row"><a class="btn sm" href="#${esc(sid)}-archive" data-jump="it-${esc(id)}" data-reset>자료로 가기</a><button type="button" class="btn sm" data-pin="i:${esc(id)}" data-sid="${esc(sid)}">고정 해제</button></div></div>`}).join(""):`<p class="empty">아카이브 자료의 '오른쪽에 고정'을 누르면 여기 모입니다.</p>`}
   <h4 style="margin:16px 0 0">내 메모</h4>${memoBox(yc?"i-1":sid+":ov",s.name+" 메모")}${memoBox("free","빠른 메모(모든 학교 공통)")}`}
  if(T.tab==="todo")b=`${yc?fixedList("todo2",YC_TODO):""}${userList("ul:"+sid+":todo","할 일 추가")}`;
- if(T.tab==="memo"){const M=memoLabels(sid).filter(([k])=>get("m:"+k,"").trim());const C=COMMON.filter(c=>get("m:"+c.m,"").trim());
-  b=`<h4 style="margin:0 0 6px">${esc(s.name)} 메모 모아보기</h4>${M.length?M.map(([k,l])=>`<div class="log"><b>${esc(l)}</b>${nl(get("m:"+k,""))}</div>`).join(""):`<p class="empty">아직 없습니다. 각 화면의 '내 메모' 칸에 적으면 여기 모입니다.</p>`}<h4 style="margin:18px 0 6px">공통 트랙 메모</h4>${C.length?C.map(c=>`<div class="log"><b>${esc(c.h)}</b>${nl(get("m:"+c.m,""))}</div>`).join(""):`<p class="empty">아직 없습니다.</p>`}`}
+ if(T.tab==="memo"){const M=memoLabels(sid).filter(([k])=>memoTxt(k));const C=COMMON.filter(c=>memoTxt(c.m));
+  b=`<h4 style="margin:0 0 6px">${esc(s.name)} 메모 모아보기</h4>${M.length?M.map(([k,l])=>`<div class="log"><b>${esc(l)}</b>${nl(memoTxt(k))}</div>`).join(""):`<p class="empty">아직 없습니다. 각 화면의 '내 메모' 칸에 적으면 여기 모입니다.</p>`}<h4 style="margin:18px 0 6px">공통 트랙 메모</h4>${C.length?C.map(c=>`<div class="log"><b>${esc(c.h)}</b>${nl(memoTxt(c.m))}</div>`).join(""):`<p class="empty">아직 없습니다.</p>`}`}
  if(T.tab==="logs")b=`<form class="f" data-form="log"><input type="date" name="date" value="${today}" aria-label="날짜"><input name="work" placeholder="작품·단원" aria-label="작품·단원"><select name="board" aria-label="판서"><option>판서 있음</option><option>판서 없음</option></select><input name="min" inputmode="numeric" placeholder="시간(분)" aria-label="시간(분)"><textarea class="w" name="fb" placeholder="잘된 점 / 고칠 점 / 촬영 영상 위치" aria-label="피드백"></textarea><button class="btn pri w">기록 추가</button></form>${logs.length?logs.slice().reverse().map(l=>`<div class="log"><b>${esc(l.date)} · ${esc(l.work||"작품 미입력")} · ${esc(l.board)}${l.min?" · "+esc(l.min)+"분":""}</b>${nl(l.fb)}<div><button class="btn sm" data-dellog="${esc(l.id)}" style="margin-top:6px">삭제</button></div></div>`).join(""):`<p class="empty">아직 기록이 없습니다. 실연 후 첫 기록을 남겨 보세요.</p>`}`;
  return `<div class="th"><div class="src"><b style="color:var(--ink);font-size:16px">내 메모 · 고정</b><br>${esc(s.name)} 기준</div><button class="btn sm close" data-closetools>닫기</button></div><div class="tt" role="tablist">${[["pin","고정"],["memo","메모"],["todo","할 일"],["logs","실연"]].map(([k,l])=>`<button role="tab" data-tt="${k}" aria-selected="${T.tab===k}">${l}</button>`).join("")}</div><div class="tb">${b}</div>`}
 
@@ -820,6 +856,13 @@ addEventListener("hashchange",()=>{const j=jumpTo;T.open=false;render();if(!j)wi
 
 /* ================= 이벤트 ================= */
 document.addEventListener("click",e=>{const t=e.target.closest("button,a");if(!t)return;const d=t.dataset;
+ if(d.madd){memoAdd(d.madd);return}
+ if(d.mdel){const [k,id]=d.mdel.split("|");if(!confirm("이 메모를 지울까요?"))return;put("ml:"+k,ML(k).filter(x=>x.id!==id),true);memoRefresh(k);return}
+ if(d.att){openAtt(d.att,d.aname||"");return}
+ if(d.attadd){const inp=document.getElementById("af-"+d.attadd);if(inp)inp.click();return}
+ if(t.id==="rp-connect"){R.connect($("#rp-token").value.trim(),($("#rp-repo").value||"").trim());return}
+ if(t.id==="rp-push"){R.push(true);return}
+ if(t.id==="rp-off"){R.off();return}
  if(d.timer!==undefined){const n=+d.timer;if(n>0)timerStart(n,d.tl||"");else{clearInterval(TM.id);TM.id=null;timerTick()}return}
  if(d.go){e.preventDefault();go(d.go);return}
  if("addschool" in d){if(location.hash.slice(1)==="hub"||!location.hash){showAdd=!showAdd;render()}else{showAdd=true;go("hub")}setTimeout(()=>$("#addcard")?.scrollIntoView({behavior:"smooth"}),60);return}
@@ -837,7 +880,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("button,a");if(!t
  if(d.tag){A.tag=d.tag;render();return}
  if(d.view){A.view=d.view;render();return}
  if("additem" in d){A.add=!A.add;render();return}
- if(d.delitem){put("items:"+d.sid,get("items:"+d.sid,[]).filter(x=>x.id!==d.delitem));return}
+ if(d.delitem){const it=get("items:"+d.sid,[]).find(x=>x.id===d.delitem);if((it?.att||[]).length&&!confirm("첨부파일 "+it.att.length+"개도 함께 지울까요?"))return;(it?.att||[]).forEach(a=>IDB.del(a.id).catch(()=>{}));put("items:"+d.sid,get("items:"+d.sid,[]).filter(x=>x.id!==d.delitem));return}
  if("openall" in d||"closeall" in d){$$("#alist details.c").forEach(x=>x.open="openall" in d);return}
  if(d.tools){T.tab=d.tools;$("#tools").innerHTML=vTools();setTools(true);return}
  if("closetools" in d){setTools(false);return}
@@ -862,14 +905,23 @@ document.addEventListener("change",e=>{const x=e.target;
  if(x.id==="bk-in"&&x.files[0])x.files[0].text().then(restore)});
 document.addEventListener("input",e=>{const t=e.target;
  if(t.dataset.ak){put("a:"+t.dataset.ak,t.value,true);const c=document.getElementById("cnt-"+t.dataset.ak);if(c)c.textContent=cnt(t.value)+" · 저장됨";clearTimeout(pinT);pinT=setTimeout(refreshPinPanel,600);return}
+ if(t.dataset.mnew){put("md:"+t.dataset.mnew,t.value,true);const s=document.getElementById("ms-"+t.dataset.mnew);if(s)s.textContent="임시 저장됨 · 추가를 눌러 쌓기";return}
+ if(t.dataset.ml){const [k,id]=t.dataset.ml.split("|");put("ml:"+k,ML(k).map(x=>x.id===id?{...x,text:t.value,e:Date.now()}:x),true);return}
  if(t.dataset.mk){put("m:"+t.dataset.mk,t.value,true);const s=document.getElementById("ms-"+t.dataset.mk);if(s)s.textContent="저장됨 "+new Date().toLocaleTimeString("ko-KR",{hour:"2-digit",minute:"2-digit"});return}
  if(t.id==="aq"||t.id==="sq"){A.q=t.value.trim();const sc=sch(route().sid);$("#alist").innerHTML=archList(sc);const tc=$("#toc");if(tc)tc.innerHTML=tocHtml(sc);const o=$(t.id==="aq"?"#sq":"#aq");if(o)o.value=t.value}});
-document.addEventListener("focusout",e=>{if(e.target.dataset?.mk&&T.tab==="memo"&&!$("#tools").contains(e.target))setTimeout(()=>{$("#tools").innerHTML=vTools()},0);if(pending)setTimeout(()=>{const a=document.activeElement;if(!a||!a.matches("input,textarea,select"))render()},0)});
+document.addEventListener("keydown",e=>{const t=e.target;if(t.dataset?.mnew&&e.key==="Enter"&&(e.ctrlKey||e.metaKey)){e.preventDefault();memoAdd(t.dataset.mnew)}});
+document.addEventListener("change",async e=>{const t=e.target;
+ if(t.dataset.mmove&&t.value){const [k,id]=t.dataset.mmove.split("|");const x=ML(k).find(m=>m.id===id);if(!x)return;const [kind,dest]=[t.value.slice(0,1),t.value.slice(2)];
+  if(kind==="m"){put("ml:"+dest,[...ML(dest),x],true);put("ml:"+k,ML(k).filter(m=>m.id!==id),true);memoRefresh(k);memoRefresh(dest);toast("'"+memoLabelOf(dest)+"' 메모로 옮겼습니다.");return}
+  const sid=cur(),lines=x.text.split("\n"),h=lines[0].slice(0,60),b=lines.length>1||lines[0].length>60?x.text:"";put("items:"+sid,[...get("items:"+sid,[]),{id:uid(),c:dest,t:"inf",h,b,s:"내 메모("+memoLabelOf(k)+", "+fmtT(x.t)+")"}],true);put("ml:"+k,ML(k).filter(m=>m.id!==id),true);memoRefresh(k);toast("아카이브 '"+catName(dest)+"'에 자료로 옮겼습니다.");return}
+ if(t.dataset.attfor&&t.files&&t.files.length){const [sid,iid]=t.dataset.attfor.split("|");const att=await saveFiles([...t.files]);if(att.length)put("items:"+sid,get("items:"+sid,[]).map(x=>x.id===iid?{...x,att:[...(x.att||[]),...att]}:x));}
+});
+document.addEventListener("focusout",e=>{if((e.target.dataset?.ml||e.target.dataset?.mnew)&&T.tab==="memo"&&!$("#tools").contains(e.target))setTimeout(()=>{$("#tools").innerHTML=vTools()},0);if(pending)setTimeout(()=>{const a=document.activeElement;if(!a||!a.matches("input,textarea,select"))render()},0)});
 document.addEventListener("submit",e=>{const f=e.target,k=f.dataset.form;if(!k)return;e.preventDefault();const v=Object.fromEntries(new FormData(f));
  if(k==="ul"){if(!v.t.trim())return;put(f.dataset.k,[...get(f.dataset.k,[]),{id:uid(),text:v.t.trim(),done:false}]);if(f.dataset.k.endsWith(":q"))setTimeout(()=>{const L=$$(".qa textarea[data-ak]");L[L.length-1]?.focus()},60);return}
  if(k==="uq"){const t=(v.t||"").trim();if(!t)return;const g=v.g||"school",sid=f.dataset.sid||cur(),key=uqKey(sid,g),id=uid();put(key,[...get(key,[]),{id,text:t,done:false,grp:g,src:(v.src||"").trim(),why:(v.why||"").trim(),t:Date.now()}],true);if(QF==="ai")QF="all";const qk=(g==="common"?"common":sid)+":uq:"+id;jumpTo="qa-"+qk;render();setTimeout(()=>document.getElementById("a-"+qk)?.focus({preventScroll:true}),400);return}
  if(k==="uqedit"){const t=(v.t||"").trim();if(!t)return;put(f.dataset.k,get(f.dataset.k,[]).map(x=>x.id===f.dataset.id?{...x,text:t}:x));return}
- if(k==="item"){if(!v.h.trim())return;put("items:"+f.dataset.sid,[...get("items:"+f.dataset.sid,[]),{id:uid(),c:v.c,t:v.t,h:v.h.trim(),b:v.b.trim(),s:v.s.trim()}],true);A.add=false;render();return}
+ if(k==="item"){if(!v.h.trim())return;const fi=f.querySelector("#ai-f"),fl=fi?[...fi.files]:[];const sid=f.dataset.sid;(async()=>{const att=fl.length?await saveFiles(fl):[];put("items:"+sid,[...get("items:"+sid,[]),{id:uid(),c:v.c,t:v.t,h:v.h.trim(),b:v.b.trim(),s:v.s.trim(),att}],true);A.add=false;render()})();return}
  if(k==="log"){put("logs",[...get("logs",[]),{id:uid(),school:cur(),date:v.date,work:v.work.trim(),board:v.board,min:v.min.trim(),fb:v.fb.trim()}]);return}
  if(k==="school"){const id=f.dataset.id;const rec={name:v.name.trim(),kind:v.kind,role:v.role,subject:v.subject.trim(),status:v.status,date:v.date,time:v.time,note:v.note};
   if(id==="yc"){put("dday",rec.date,true);put("school:yc",{kind:rec.kind,role:rec.role,subject:rec.subject,status:rec.status,time:rec.time,note:rec.note})}
@@ -908,6 +960,64 @@ const G={cfg:(()=>{try{return JSON.parse(localStorage.getItem(GK)||"null")}catch
   catch(e){this.cfg=null;this.save();msg(e.message||"연결하지 못했습니다. 인터넷 연결과 토큰을 확인하세요.")}},
  off(){clearTimeout(this.timer);this.cfg=null;this.save();this.err="";render()},
  status(t){const txt=t||syncLabel();const a=$("#sync");if(a)a.textContent=txt;const b=$("#gs-status");if(b)b.textContent=txt}};
+
+/* ================= 첨부파일(IndexedDB) ================= */
+const fmtSize=n=>n>1048576?(n/1048576).toFixed(1)+"MB":Math.max(1,Math.round((n||0)/1024))+"KB";
+function toast(m){let el=document.getElementById("toast");if(!el){el=document.createElement("div");el.id="toast";el.setAttribute("role","status");document.body.appendChild(el)}el.textContent=m;el.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("on"),2600)}
+const IDB={p:null,open(){return this.p||(this.p=new Promise((res,rej)=>{const r=indexedDB.open("prep-files",1);r.onupgradeneeded=()=>r.result.createObjectStore("f");r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}))},
+ async tx(mode,fn){const db=await this.open();return new Promise((res,rej)=>{const t=db.transaction("f",mode);const q=fn(t.objectStore("f"));t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error)})},
+ put(id,b){return this.tx("readwrite",o=>o.put(b,id))},get(id){return this.tx("readonly",o=>o.get(id))},del(id){return this.tx("readwrite",o=>o.delete(id))}};
+const safeName=n=>String(n||"file").replace(/[\\/:*?"<>|#%\s]+/g,"_").slice(-80);
+async function saveFiles(files){const out=[];for(const f of files){if(f.size>25*1048576){alert(f.name+": 25MB보다 커서 건너뜁니다.");continue}const id=uid();try{await IDB.put(id,f);out.push({id,name:f.name,size:f.size,type:f.type||""})}catch(e){alert("이 브라우저에서는 파일을 저장할 수 없습니다(사생활 보호 모드 등). "+f.name)}}if(out.length){toast("첨부 "+out.length+"개 저장");R.schedule()}return out}
+function findAtt(id){for(const k in S)if(k.startsWith("items:")){for(const x of (S[k].v||[]))for(const a of (x.att||[]))if(a.id===id)return a}return null}
+async function openAtt(id,name){const w=window.open("","_blank");let b=null;try{b=await IDB.get(id)}catch(e){}
+ if(!b&&R.on()){try{b=await R.getRaw(R.attPath({id,name}));if(b){const a=findAtt(id);if(a&&a.type)b=new Blob([b],{type:a.type});IDB.put(id,b).catch(()=>{})}}catch(e){}}
+ if(!b){if(w)w.close();alert(R.on()?"아직 저장소에 올라가지 않았거나 찾을 수 없습니다. 파일을 올린 기기에서 사이트를 한 번 열어 주세요.":"이 파일은 처음 올린 기기에만 있습니다. 백업 화면에서 비공개 저장소를 연결하면 다른 기기에서도 열 수 있습니다.");return}
+ const u=URL.createObjectURL(b);if(w)w.location.href=u;else{const a=document.createElement("a");a.href=u;a.download=name||"file";a.click()}setTimeout(()=>URL.revokeObjectURL(u),60000)}
+
+/* ================= Claude 전달용 비공개 저장소 ================= */
+const RK="prep-repo",RDEF="seventeen-edu/prep-memo";
+const b64u=str=>{const by=new TextEncoder().encode(str);let s="";for(let i=0;i<by.length;i+=32768)s+=String.fromCharCode.apply(null,by.subarray(i,i+32768));return btoa(s)};
+const ub64=b=>new TextDecoder().decode(Uint8Array.from(atob(String(b).replace(/\s/g,"")),c=>c.charCodeAt(0)));
+const fileB64=f=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(",")[1]||"");r.onerror=()=>rej(r.error);r.readAsDataURL(f)});
+const R={cfg:(()=>{try{return JSON.parse(localStorage.getItem(RK)||"null")}catch(e){return null}})(),refl:{},timer:null,busy:false,again:false,err:"",last:0,sent:"",
+ on(){return !!(this.cfg&&this.cfg.token&&this.cfg.repo)},
+ save(){try{this.cfg?localStorage.setItem(RK,JSON.stringify(this.cfg)):localStorage.removeItem(RK)}catch(e){}},
+ upKey(){return "prep-repo-up:"+(this.cfg?.repo||"")},
+ uploaded(){try{return new Set(JSON.parse(localStorage.getItem(this.upKey())||"[]"))}catch(e){return new Set()}},
+ markUp(id){const u=this.uploaded();u.add(id);try{localStorage.setItem(this.upKey(),JSON.stringify([...u]))}catch(e){}},
+ attPath(a){return "files/"+a.id+"-"+safeName(a.name)},
+ async api(path,opt={},raw){const r=await fetch("https://api.github.com/repos/"+this.cfg.repo+path,{...opt,headers:{"Accept":raw?"application/vnd.github.raw+json":"application/vnd.github+json","Authorization":"Bearer "+this.cfg.token,"X-GitHub-Api-Version":"2022-11-28",...(opt.body?{"Content-Type":"application/json"}:{})}});
+  if(r.status===404){const e=new Error("저장소 또는 파일을 찾을 수 없습니다. 저장소 이름과, 토큰에 이 저장소 권한을 줬는지 확인하세요.");e.code=404;throw e}
+  if(r.status===401)throw new Error("토큰이 맞지 않거나 만료되었습니다. 새 토큰으로 다시 연결하세요.");
+  if(r.status===403)throw new Error("토큰에 이 저장소의 Contents 읽기·쓰기 권한이 없습니다.");
+  if(!r.ok)throw new Error("GitHub 응답 오류 "+r.status);return raw?r.blob():r.json()},
+ async getFile(p){try{return await this.api("/contents/"+p)}catch(e){if(e.code===404)return null;throw e}},
+ async getRaw(p){try{return await this.api("/contents/"+p,{},true)}catch(e){if(e.code===404)return null;throw e}},
+ async putFile(p,b64,msg){const cur=await this.getFile(p);return this.api("/contents/"+p,{method:"PUT",body:JSON.stringify({message:msg,content:b64,...(cur&&cur.sha?{sha:cur.sha}:{})})})},
+ payload(){const memos=[],items={};for(const k in S){if(k.startsWith("ml:")){const key=k.slice(3);for(const x of (S[k].v||[]))memos.push({key,label:memoLabelOf(key),id:x.id,text:x.text,t:x.t,edited:x.e||null})}
+  else if(k.startsWith("items:")&&(S[k].v||[]).length)items[k.slice(6)]=S[k].v}
+  memos.sort((a,b)=>a.t-b.t);return {note:"면접·실연 허브에서 자동으로 올린 메모와 내가 추가한 자료입니다. 첨부파일은 files/ 폴더.",updated:new Date().toISOString(),memos,items}},
+ async pullRefl(){const f=await this.getFile("reflected.json");let o={};if(f&&f.content){try{o=JSON.parse(ub64(f.content))||{}}catch(e){}}const ch=JSON.stringify(o)!==JSON.stringify(this.refl);this.refl=o;if(ch)$$(".memo[id^='mb-']").forEach(b=>memoRefresh(b.id.slice(3)))},
+ async push(manual){if(!this.on())return;if(this.busy){this.again=true;return}this.busy=true;clearTimeout(this.timer);this.status("저장소에 올리는 중…");
+  try{const p=this.payload();const body=JSON.stringify({...p,updated:undefined});
+   if(manual||body!==this.sent){await this.putFile("inbox/memos.json",b64u(JSON.stringify(p,null,1)),"메모 갱신");this.sent=body}
+   const up=this.uploaded();for(const k in S)if(k.startsWith("items:"))for(const x of (S[k].v||[]))for(const a of (x.att||[])){if(up.has(a.id))continue;const b=await IDB.get(a.id).catch(()=>null);if(!b)continue;await this.putFile(this.attPath(a),await fileB64(b),"첨부: "+a.name);this.markUp(a.id)}
+   await this.pullRefl();this.last=Date.now();this.err="";this.status()}
+  catch(e){this.err=e.message||"네트워크 오류";this.status()}
+  finally{this.busy=false;if(this.again){this.again=false;this.schedule(1500)}}},
+ schedule(ms){if(!this.on())return;clearTimeout(this.timer);this.timer=setTimeout(()=>this.push(),ms||6000)},
+ async connect(token,repo){const msg=m=>{const el=$("#rp-msg");if(el)el.textContent=m};if(!token){msg("토큰을 붙여 넣어 주세요.");return}repo=repo||RDEF;if(!/^[\w.-]+\/[\w.-]+$/.test(repo)){msg("저장소는 '계정/이름' 모양으로 적어 주세요.");return}
+  this.cfg={token,repo};msg("확인 중…");try{const info=await this.api("");if(!info.private){this.cfg=null;msg("공개 저장소입니다. 메모가 공개되므로 비공개 저장소만 연결할 수 있습니다.");return}this.save();await this.push(true);render();const el=$("#rp-msg");if(el)el.textContent=this.err||"연결했습니다. 메모·자료를 바꾸면 몇 초 뒤 자동으로 올라갑니다."}
+  catch(e){this.cfg=null;this.save();msg(e.message||"연결하지 못했습니다.")}},
+ off(){clearTimeout(this.timer);this.cfg=null;this.save();this.err="";render()},
+ status(t){const b=$("#rp-status");if(b)b.textContent=t||this.label()},
+ label(){if(!this.on())return "꺼짐";if(this.err)return "오류: "+this.err;return "켜짐"+(this.last?" · 마지막 전송 "+new Date(this.last).toLocaleTimeString("ko-KR",{hour:"2-digit",minute:"2-digit"}):"")+" · 반영됨 "+Object.keys(this.refl||{}).length+"개"}};
+function repoCard(){const on=R.on();return `<div class="card span" id="repo-card"><h3>Claude에게 메모 전달 · 비공개 저장소 ${on?'<span class="b ok">켜짐</span>':""}</h3>
+ ${on?`<p id="rp-status" role="status">${esc(R.label())}</p><p class="src">저장소 ${esc(R.cfg.repo)} · 메모(여러 개)와 내가 추가한 자료·첨부파일이 자동으로 올라갑니다. 채팅에서 <b>"메모 반영"</b>이라고 하면 Claude가 읽고 사이트 본문에 정리한 뒤, 반영한 메모에 '반영됨' 표시를 붙입니다.</p><div class="bar"><button class="btn pri" id="rp-push">지금 보내기</button><button class="btn" id="rp-off">이 기기에서 끊기</button></div>`
+ :`<p>메모를 Claude가 읽어 사이트에 반영하려면 기기마다 처음 한 번 연결하세요(동기화용 Gist 토큰과는 다른 토큰입니다).</p><ol><li><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub 새 토큰(Fine-grained) 만들기</a>를 엽니다.</li><li>Token name은 <b>prep-memo</b>, Expiration은 원하는 기간.</li><li>Repository access에서 <b>Only select repositories</b> → <b>${RDEF}</b>를 고릅니다.</li><li>Permissions → Repository permissions → <b>Contents</b>를 <b>Read and write</b>로 바꿉니다(다른 권한은 그대로).</li><li>맨 아래 <b>Generate token</b> → 나온 토큰(github_pat_로 시작)을 아래에 붙여 넣고 연결.</li></ol>
+ <div class="bar"><input id="rp-token" type="password" autocomplete="off" placeholder="github_pat_… 토큰" aria-label="저장소 토큰" style="flex:1;min-width:200px"><input id="rp-repo" value="${RDEF}" aria-label="저장소" style="width:200px"><button class="btn pri" id="rp-connect">연결</button></div>`}
+ <p class="src" id="rp-msg" role="status"></p><p class="src" style="margin:0">비공개 저장소라 나와 Claude(이 대화)만 읽습니다. 다만 Claude가 사이트 본문에 반영한 내용은 공개 사이트에 보입니다. 토큰은 이 저장소 하나에만 쓰이고 이 기기에만 저장됩니다.</p></div>`}
 function syncLabel(){if(col)return "저장: 이 기기 + 내 계정(폰·PC 동기화)";if(!G.on())return "저장: 이 기기";if(G.err)return "동기화 오류: "+G.err;
  return "저장: 이 기기 + GitHub"+(G.last?" · 마지막 동기화 "+new Date(G.last).toLocaleTimeString("ko-KR",{hour:"2-digit",minute:"2-digit"}):"")}
 function gistCard(){if(col)return `<div class="card span"><h3>기기 간 동기화</h3><p class="src" style="margin:0">이 화면은 Claude 계정으로 이미 동기화됩니다.</p></div>`;
@@ -916,6 +1026,8 @@ function gistCard(){if(col)return `<div class="card span"><h3>기기 간 동기�
  <ol><li><a href="https://github.com/settings/tokens/new?scopes=gist&amp;description=prep-sync" target="_blank" rel="noopener">GitHub 토큰 만들기</a>를 엽니다(GitHub 로그인 필요). 'gist'만 체크되어 있는지 확인합니다.</li><li>Expiration(만료)은 원하는 기간으로 고르고 맨 아래 <b>Generate token</b>을 누릅니다.</li><li>나온 토큰(ghp_로 시작)을 복사해 아래에 붙여 넣고 <b>연결</b>을 누릅니다. 토큰은 한 번만 보이니 메모 앱에 따로 적어 두면 다른 기기에서도 씁니다.</li></ol>
  <div class="bar"><input id="gs-token" type="password" autocomplete="off" placeholder="ghp_… 토큰 붙여 넣기" aria-label="GitHub 토큰" style="flex:1;min-width:200px"><button class="btn pri" id="gs-connect">연결</button></div>
  <p class="src" id="gs-msg" role="status"></p><p class="src" style="margin:0">데이터는 내 GitHub 계정의 비공개(secret) Gist 하나에 저장됩니다. 검색·목록에는 나오지 않지만 주소를 아는 사람은 볼 수 있습니다. 토큰은 Gist 권한만 있어 저장소에는 손댈 수 없습니다.</p></div>`}
+(function(){let n=0;for(const k of Object.keys(S)){if(!k.startsWith("m:"))continue;const v=S[k].v;if(typeof v==="string"&&v.trim()){const mk=k.slice(2),L=(S["ml:"+mk]&&S["ml:"+mk].v)||[];S["ml:"+mk]={v:[...L,{id:uid(),text:v.trim(),t:S[k].t||Date.now()}],t:Date.now()};S[k]={v:"",t:Date.now()};n++}}if(n)persist()})();
+if(R.on()){R.push();document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")R.pullRefl().catch(()=>{})})}
 G.sync();document.addEventListener("visibilitychange",()=>{if(!G.on())return;if(document.visibilityState==="visible")G.sync();else if(G.timer){clearTimeout(G.timer);G.sync()}});setInterval(()=>{if(G.on()&&document.visibilityState==="visible")G.sync()},60000);
 render();
 if(SAMPLE==="wait")claude.use("sample").then(f=>{SAMPLE=typeof f==="function"?f:null;refreshSlots()},()=>{SAMPLE=null;refreshSlots()});
