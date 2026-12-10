@@ -111,7 +111,7 @@ th{font-size:13px;color:var(--mute);font-weight:600}
 .sc.add{all:unset;box-sizing:border-box;cursor:pointer;background:var(--card);color:var(--ink);border:2px dashed var(--line);border-radius:16px;display:grid;place-items:center;min-height:120px;font-weight:700;font-size:17px}
 .sc.add:focus-visible{outline:3px solid var(--yel)}
 .common{margin-top:18px}
-.road{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.road{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
 .road h4{grid-column:1/-1;margin:8px 0 0;font-size:13px;color:var(--mute)}
 .st{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:8px;align-items:flex-start;padding:9px 10px;border:1.5px dashed var(--line);border-radius:10px;min-height:44px;font-size:14px;line-height:1.35}
 .st:focus-visible{outline:3px solid var(--yel)}
@@ -135,6 +135,43 @@ th{font-size:13px;color:var(--mute);font-weight:600}
 #bn a,#bn button{all:unset;cursor:pointer;color:#b6ccc2;text-align:center;font-size:12px;padding:8px 0 7px;min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
 #bn [aria-current=page]{color:var(--yel);font-weight:700}
 #bn :focus-visible{outline:3px solid var(--yel);outline-offset:-3px}
+.sc{position:relative;transition:transform .15s}.sc:hover{transform:translateY(-2px)}
+.sc .cover{color:inherit;text-decoration:none}.sc .cover::after{content:"";position:absolute;inset:0;border-radius:16px}
+.sc .cover:focus-visible{outline:none}.sc:has(.cover:focus-visible){outline:3px solid var(--yel);outline-offset:3px}
+.sc .acts,.sc .st2{position:relative;z-index:1}
+.src a,.doclink{color:var(--ok);text-underline-offset:2px}
+.stp{display:flex;align-items:stretch;border:1.5px dashed var(--line);border-radius:10px;overflow:hidden;min-height:56px;background:var(--card)}
+.stp[data-s="1"]{border-style:solid;border-color:var(--yel)}.stp[data-s="2"]{border-style:solid;border-color:var(--ok)}
+.sbtn{all:unset;box-sizing:border-box;cursor:pointer;flex:none;width:48px;display:grid;place-items:center;border-right:1px dashed var(--line)}
+.sbtn i{width:24px;height:24px;border-radius:50%;border:2px solid var(--mute);display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:700}
+.stp[data-s="1"] .sbtn i{border-color:var(--yel);background:var(--yel);color:#2a2200}.stp[data-s="2"] .sbtn i{background:var(--ok);border-color:var(--ok);color:var(--card)}
+.sact{all:unset;box-sizing:border-box;cursor:pointer;flex:1;padding:8px 10px;display:flex;flex-direction:column;gap:2px;line-height:1.35}
+.sact b{font-size:14px}.sact span{font-size:13px;color:var(--mute)}
+.sact:hover{background:light-dark(#f6f4ee,#1c2924)}
+.sbtn:focus-visible,.sact:focus-visible{outline:3px solid var(--yel);outline-offset:-3px}
+.qas{display:grid;gap:14px}
+.qa{background:var(--soft,transparent);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.qa .qh h4{margin:4px 0 6px;font-size:17px;line-height:1.45}
+.hint>summary{cursor:pointer;font-size:13px;color:var(--mute);min-height:32px;display:flex;align-items:center}
+.qa .ans{margin-top:10px;border-left:3px solid var(--line);padding-left:12px}
+.fbc{background:light-dark(#fff3f1,#2a1816);border:1px solid light-dark(#f3c9c3,#5a2b26);border-radius:10px;padding:10px 12px;margin:0 0 10px;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere}
+.fbc .fh{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--red);font-weight:700;margin-bottom:4px;white-space:normal}
+.al{font-size:13px;color:var(--ok);font-weight:700;display:block;margin-bottom:4px}
+.qbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}.qbar .cnt{font-size:13px;color:var(--mute);margin-right:auto}
+.toc{display:flex;flex-direction:column;gap:2px;margin-top:2px}
+.toc .sb{min-height:36px;font-size:14px;padding:6px 10px}
+.sfil{display:flex;flex-wrap:wrap;gap:6px;padding:4px 6px 0}
+.sfil button{all:unset;cursor:pointer;font-size:13px;padding:5px 9px;border-radius:8px;border:1px solid #4d7466;color:var(--chalk);min-height:30px;box-sizing:border-box}
+.sfil button[aria-pressed=true]{background:var(--yel);color:#2a2200;border-color:var(--yel);font-weight:700}
+.sfil button:focus-visible{outline:3px solid var(--yel)}
+#side input{background:var(--board2);border-color:#4d7466;color:var(--chalk);min-height:40px;font-size:15px}
+#side input::placeholder{color:var(--chalk2)}
+.pin{margin-left:6px}.pin[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.pinc{border:1px solid var(--line);border-left:3px solid var(--red);border-radius:10px;padding:10px 12px;margin:8px 0;font-size:15px}
+.pinc h5{margin:0 0 4px;font-size:15px;line-height:1.4}
+.pinc .pa{font-size:14px;color:var(--mute);white-space:pre-wrap;overflow-wrap:anywhere}
+.pinc .row{margin-top:6px}
+.doc{white-space:pre-wrap;font-size:15px;line-height:1.7;overflow-wrap:anywhere;margin:0}
 @media(min-width:769px){
   body{padding-bottom:0}
   .app{display:grid;grid-template-columns:268px minmax(0,1fr)}
@@ -145,8 +182,9 @@ th{font-size:13px;color:var(--mute);font-weight:600}
   .ws{padding-top:28px}
 }
 @media(min-width:1000px){.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.span{grid-column:1/-1}}
-@media(min-width:1320px){
-  .app{grid-template-columns:268px minmax(0,1fr) 360px}
+@media(min-width:769px){.mob-only{display:none!important}}
+@media(min-width:1200px){
+  .app{grid-template-columns:252px minmax(0,1fr) 340px}
   #tools{position:sticky;top:0;height:100vh;width:auto;transform:none;visibility:visible;box-shadow:none;border-left:1px solid var(--line);z-index:1}
   #tools .close,.toolsbtn,#scrim{display:none!important}
 }
@@ -163,7 +201,7 @@ th{font-size:13px;color:var(--mute);font-weight:600}
   <aside id="tools" aria-label="준비 도구"></aside>
 </div>
 <div id="scrim"></div>
-<button class="btn pri toolsbtn" data-tools="todo">할 일 · 메모 · 실연 기록</button>
+<button class="btn pri toolsbtn" data-tools="pin">내 메모 · 고정 · 할 일</button>
 <nav id="bn" aria-label="주요 이동"></nav>
 
 <script>
@@ -259,7 +297,108 @@ const YC_Q=[
 ["기간제 · 1년 계약","1년 계약직인데 지원한 이유는? 1년 뒤 계획은?","책무성, 진정성","1년 동안 맡은 학생에게 끝까지 책임지는 태도"]];
 const YC_VERIFY=["1차 합격 통보문: 실연 시간·범위·판서 여부·면접 형식","학교 홈페이지: 교훈 원문, 몽이양정 공식 풀이, 교육목표·인재상","교장 인사말 핵심 키워드 3개","학교알리미: 학급 수, 학생 수, 교원 수, 국어 교사 수","2026학년도 교육과정 편성표: 국어 선택과목","자사고 지정 연도, 남학교 여부, 다음 운영성과 평가 시기","서울시교육청 보도자료: 일반고 전환 관련 여부","교우지 『양정』 실물 또는 소개 자료 확인(자소서에 쓴 내용)","법인 산하 학교(양정중 포함 여부)와 이사회","현재 동아리·독서 프로그램 운영 여부(2020 기사 이후)","양정 100년사 또는 역사관 자료: 설립 정신 원문 표현"];
 const YC_TODO=["1차 합격 통보문에서 실연 조건 확인 후 메모","학교 홈페이지에서 몽이양정·교육목표 원문 확인","자소서 예상질문 16개 소리 내어 읽고 막히는 질문 표시","몽이양정 30초 설명 연습(원뜻 → 비고츠키 → 수업 장면)","교직관 2단계용: 비고츠키 『생각과 말』 해당 장 표시"];
-const YC_SRC=[["한국민족문화대백과사전 「양정고등학교」","https://encykorea.aks.ac.kr/Article/E0035731"],["Wikipedia, Yangchung High School","https://en.wikipedia.org/wiki/Yangchung_High_School"],["내일신문 지역내일, 양정고 교육과정 기사(2020)","https://www.localnaeil.com/News/View/644121"],["인크루트, 학교법인 양정의숙 정교사 채용 공고","https://m.incruit.com/jobdb_info/jobpost.asp?job=2610300003649"],["머니투데이 2026.2.19, 자사고 이탈 기사","https://www.mt.co.kr/policy/2026/02/19/2026021819504588394"],["메트로서울 2025.12.5, 서울 고교 체제 기사","https://www.metroseoul.co.kr/article/20251205500316"],["2027학년도 양정고 기간제교사 및 강사 채용 공고문(제2026-24호, 원문 파일)",""],["제출한 지원서·자기소개서(2026.12.2)",""]];
+const YC_SRC=[["한국민족문화대백과사전 「양정고등학교」","https://encykorea.aks.ac.kr/Article/E0035731"],["Wikipedia, Yangchung High School","https://en.wikipedia.org/wiki/Yangchung_High_School"],["내일신문 지역내일, 양정고 교육과정 기사(2020)","https://www.localnaeil.com/News/View/644121"],["인크루트, 학교법인 양정의숙 정교사 채용 공고","https://m.incruit.com/jobdb_info/jobpost.asp?job=2610300003649"],["머니투데이 2026.2.19, 자사고 이탈 기사","https://www.mt.co.kr/policy/2026/02/19/2026021819504588394"],["메트로서울 2025.12.5, 서울 고교 체제 기사","https://www.metroseoul.co.kr/article/20251205500316"],["2027학년도 양정고 기간제교사 및 강사 채용 공고문(제2026-24호)","#doc-notice"],["제출한 지원서·자기소개서(2026.12.2)","#doc-essay"]];
+const NOTICE=`공고 양정고 제2026-24호
+
+2027학년도 양정고 기간제교사 및 강사 공개채용 공고
+
+학교법인 양정의숙 자율형사립고 양정고등학교에서는 명문 사학 발전에 기여할 수업지도 능력이 뛰어나며, 학생지도에 열정적이고 책무성이 강한 유능하신 선생님을 모시고자 다음과 같이 공고합니다.
+2026년 11월 30일 양정고등학교장
+
+1. 채용과목 및 채용인원
+ 기간제교사: 국어 4, 수학 5, 영어 1, 한국사 1, 일반사회 1, 지리 1, 윤리 2, 물리학 1, 화학 1, 생명과학 2, 지구과학 1, 음악 1, 체육 2, 한문 1, 일본어 1, 정보 1
+ 시간강사: 미술(6시간) 1, 일본어(9시간) 1, 프랑스어(3시간) 1
+ * 계약기간: 2027.03.01.~2028.02.29.(기간제교사)
+ * 계약기간: 2027.03.01.~2028.02.09.(시간강사)
+
+2. 응시자격 및 제한
+ 가. 본교의 건학이념을 실현하기에 적합한 자
+ 나. 해당 교과 중등 2급 정교사 이상 자격증 소지자 또는 취득예정자
+ 다. 사립학교 교원임용에 결격 사유가 없는 자
+ 라. 남자는 병역 필한 자 또는 면제된 자
+ 마. 응모 자격 제한: 국가공무원법 제33조 결격 사유 해당자, 교육공무원법 제10조의3 제1항 사유로 파면·해임된 자, 교육공무원 임용령 제11조의4 해당자, 채용일까지 미전역 예정자, 아동·청소년의 성보호에 관한 법률 제56조 제1항 해당자, 아동복지법 제29조의3 해당자, 기타 관계 법령상 결격 사유자
+
+3. 원서 접수
+ 가. 기간: 2026.11.30.(월) 16:00부터 ~ 2026.12.06.(일) 24:00까지
+ 나. 접수방법: 이메일 접수(제목과 파일은 '양정고_(지원과목)_지원자성명.pdf' 1건)
+
+4. 전형 일정
+ 1차 서류 전형: 전체 / 2026.12.07.(월) 14:00~ / 면접 대상자 2026.12.08.(화) 16:00 이후 홈페이지(수험번호) 및 개별통보
+ 2차 수업실연/면접: 1차 합격자 / 2026.12.16.(수) 18:00~ / 최종 합격자 발표 2026.12.17.(목) 10:00 이후 홈페이지(수험번호) 및 개별 통보
+ ※ 기간제교사: 서류 전형 후(과목별 7배수 선발), 수업실연 및 면접 실시
+
+5. 제출 서류
+ 지원자 공통(원서 접수 기간): 지원서 및 자기소개서(약식) 1부(붙임1,2), 교원자격증 사본 1부, 개인정보 수집 및 이용 동의서 1부(붙임3), 기타 자격증 또는 인증서 사본 1부(해당자)
+ 최종 합격자(학교 안내에 따름): 주민등록초본(병적내용 포함), 최종학력증명서, 경력증명서(호봉획정근거자료), 주민등록등본, 채용신체검사서, 잠복결핵검사서, 마약류 중독 여부 확인검사결과 통보서, 행정정보 공동이용 사전동의서(범죄경력 및 결격사유 통합조회), 서약서 및 각서
+
+6. 제출 서류의 반환: 합격자 발표 14일 이내 반환 청구 가능(이메일 접수 시 해당 없음)
+
+7. 유의 사항
+ 가. 허위 기재·기재 착오·서류 미제출로 인한 불이익은 본인 책임
+ 나. 자격 요건 적합 여부를 먼저 판단해 접수
+ 다. 기재 내용이 법규 위반이면 임용 자격 제한 또는 취소 가능
+ 라. 구비서류 미비 시 접수하지 않음
+ 마. 적격자가 없으면 선발하지 않을 수 있음
+ 바. 계획은 사정에 따라 변경될 수 있으며 변경 시 재공고
+ 사. 문의: 양정고등학교 행정실 02-2649-7072
+
+붙임2 자기소개서 문항(A4 2매 이내)
+ ○ 성장과정과 본인의 장점, 단점을 개조식으로 적어보세요.
+ ○ 지원동기 및 지향하는 교사의 역할(교직관, 생활지도, 수업방식 등)을 쓰시오.`;
+const ESSAY=`[지원서 요약]
+지원: 2027학년도 양정고 기간제교사 · 국어
+학력: 상명대학교 교육학과(주전공) · 국어교육과(복수전공), 2027.2.25 졸업 예정
+교원자격: 중등학교 정교사(2급) 교육학·국어, 2027.2.25 취득 예정
+기타 자격: 한국사능력검정시험 2급(2026.10.30), 평생교육사 2급 취득 예정
+경력: 학원 고등 국어 강사(2024.9~2026.11), 학원 중·고등 국어 강사(2025.6~2025.11)
+사회봉사: 멘토링&강연 교육기부 봉사단(멘봉단) 2023~2025, 2024 진로진학부장 / 쏙쏙캠프 / The가꿈 8기 1:1 멘토링 / 지역아동센터 아동 돌봄·프로그램 보조 / H-점프스쿨 12기 / WFK 청년봉사단(라오스) / 서울시 청년해외봉사단 2기(인도네시아) / WECA 서포터즈 1기(캄보디아)
+참고: 교사자격 취득예정 확인서에는 경영경제대학 경영학부 복수전공 줄도 표시됨(지원서 학력란에는 없음)
+
+[자기소개서]
+○ 성장과정과 본인의 장점, 단점
+
+성장 과정
+• 초등학교 때 담임 선생님은 저에게 늘 존댓말을 쓰셨습니다. 어린 저희도 각자의 생각과 입장이 있는 사람으로 대해 주신다는 것을 느꼈습니다. 그때 받은 존중은 저도 다른 사람의 생각을 먼저 들어 보려는 태도로 이어졌습니다.
+• 고등학교 동아리에서 국어 모의수업을 준비하며 친구들에게 '학원'을 소재로 시를 쓰게 한 뒤, 같은 소재를 다룬 「학원 가기 싫은 날」을 함께 읽었습니다. 이 시를 문학 작품으로 볼 수 있는지 토론하자 이야기는 시를 쓴 아이가 어떤 상황에 있었을지로 이어졌습니다. 제가 준비한 질문에서 출발해 친구들이 살펴볼 문제를 스스로 넓혀 가는 모습을 보며 이러한 수업을 하고 싶다고 생각했습니다.
+• 글을 읽고 자신의 판단에 근거를 제시하는 힘은 다른 교과를 배우고 일상의 문제를 해결할 때도 필요하다고 생각합니다. 학생들에게 그 힘을 길러 주고 싶어 교육학과에 진학하고 국어교육을 복수전공했습니다.
+
+장점 – 학생의 반응이 더딜 때도 지도 방향을 꾸준히 살피는 끈기
+• 지역아동센터 교육봉사에서 수업 중 좀처럼 말을 하지 않던 학생을 만났습니다. 처음부터 적극적인 참여를 요구하기보다 함께 수업하는 시간을 이어 갔고, 학생은 차츰 자신의 생각을 말하기 시작했습니다.
+• 이때부터 수업 참여를 살필 때 발언 횟수보다 학생이 이전에 하지 못했던 표현을 시도하는지에 주목했습니다. 학생마다 변화하는 속도가 다르다는 점을 염두에 두고 지도 방법을 고민하는 것이 저의 장점입니다.
+
+단점 – 충분히 검토했다는 확신이 들 때까지 결정을 늦추는 편
+• 사범대학 학생회장 때는 행사 기획을 확정하는 데 약 3주가 걸려 홍보국의 제작 시간이 부족했습니다. 제작을 시작한 뒤에도 기본 틀을 바꿔 달라는 요청이 잦았습니다.
+• 2학기부터는 기획 첫 주에 행사 방향을 정하고, 담당 부서가 홍보물의 기본 틀을 확정한 뒤 세부 제작에 들어가도록 순서를 바꿨습니다. 이후에는 함께 일하는 사람이 업무를 시작할 날짜부터 확인하고, 그날까지 결정할 사항과 진행하며 다듬을 사항을 나누어 검토하고 있습니다.
+
+○ 지원동기 및 지향하는 교사의 역할
+
+지원동기
+학생이 자신의 생각을 글로 표현하고, 다른 사람의 글을 읽으며 자신의 판단을 돌아보는 힘을 길러 주고 싶어 양정고에 지원했습니다. 양정의 창학정신인 몽이양정은 올바르게 길러 깨우친다는 뜻입니다. 1924년 창간된 교우지 『양정』을 살펴보면서 학생 스스로 생각하고 표현하는 교육의 가치를 떠올렸습니다.
+고등학교 교지편집반에서 부원들과 100건이 넘는 설문 응답을 읽고 교지에 실을 글을 골랐습니다. 같은 질문에도 학생마다 학교를 기억하는 방식이 달랐고, 어떤 글을 골라 어떻게 배치하느냐에 따라 독자에게 전달되는 내용도 달라졌습니다. 글을 읽고 쓰는 과정에서 타인의 관점을 이해하고 자신의 생각을 돌아볼 수 있다는 것을 배웠습니다. 제가 교지 편집을 하며 배운 것처럼 양정고 학생들도 자기 생각을 말하고 글로 남기며 서로에게서 배우기를 바랍니다.
+
+교직관 및 수업 방식
+좋은 수업은 학생이 배운 기준을 처음 보는 글에도 적용하고, 왜 그렇게 판단했는지 설명할 수 있는 수업이라고 생각합니다. 고등학교 때 비고츠키의 근접발달영역을 주제로 탐구하며 교사가 제공하는 도움의 역할에 관심을 가졌고, 대학에서 교육학과 국어교육을 공부하며 그 관심을 수업으로 이어 갔습니다.
+약 2년간 고등학생에게 국어를 가르치며 같은 오답이라도 학생마다 막힌 지점이 다르다는 것을 알았습니다. 문법 용어가 낯선 학생에게는 뜻을 풀어 쓰고 짧은 예문을 붙였습니다. 비슷한 개념을 혼동하는 학생에게는 예문을 나란히 놓고 어떤 조건에서 판단이 달라지는지 살펴보게 했습니다. 개념을 이미 이해한 학생에게는 기출문제와 심화 자료를 준비했습니다. 수업 이후에도 학생이 혼자 공부할 수 있도록 문법 자료를 제작했습니다.
+국어교육 전공에서는 공통국어1의 쟁점별 논증 수업을 설계하며 진단 결과에 따라 기본 활동과 심화 활동을 나누었습니다. 이 과정에서 같은 학습목표에 도달하더라도 학생마다 필요한 도움이 다르다는 점을 구체적인 수업 설계로 옮겨 보았습니다. 교사가 설명을 잘하는 것만큼 중요한 일은 학생이 그 설명 없이도 판단하고 표현할 수 있는지를 살피는 것이라고 생각합니다.
+
+생활지도 및 교직 수행
+학생의 행동을 지도하기에 앞서 그 행동이 나타난 이유를 살피는 것이 중요하다고 생각합니다. 지역아동센터 교육봉사에서 같은 지도 방식에도 아이들의 반응이 다르다는 것을 경험했습니다. 소극적인 아이에게는 작은 성공을 경험할 기회를, 적극적인 아이에게는 리더 역할을 주며 참여를 도왔습니다. 학생마다 필요한 도움은 달라도 공동체에서 함께 지켜야 할 기준은 분명해야 한다고 생각합니다.
+교사의 책무성은 학생에게 제공하는 교육의 질을 함께 책임지는 태도에서도 드러난다고 생각합니다. 멘봉단 진로진학부장으로서 고등학생 52명이 참여한 수시 대비 모의면접을 기획하고 운영했습니다. 멘토들이 공통된 기준으로 평가할 수 있도록 7개 항목의 공통 평가표를 만들고, 담당자의 역할과 진행 절차를 매뉴얼에 정리했습니다. 이 경험을 통해 좋은 교육은 한 사람의 역량만으로 이루어지지 않으며 함께 일하는 사람들이 기준을 공유할 때 지속될 수 있다는 것을 배웠습니다.`;
+const GSEARCH="https://www.google.com/search?q=%EC%96%91%EC%A0%95%EA%B3%A0%EB%93%B1%ED%95%99%EA%B5%90+%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80";
+const SRCMAP=[
+ [/한국민족문화대백과(?:\(검색 요약\))?/,"https://encykorea.aks.ac.kr/Article/E0035731"],
+ [/영문 위키백과|위키백과/,"https://en.wikipedia.org/wiki/Yangchung_High_School"],
+ [/지역내일(?: 2020\.10(?:\(2020학년도 기준\))?)?/,"https://www.localnaeil.com/News/View/644121"],
+ [/머니투데이 2026\.2(?:\.19)?/,"https://www.mt.co.kr/policy/2026/02/19/2026021819504588394"],
+ [/메트로서울 2025\.12\.5/,"https://www.metroseoul.co.kr/article/20251205500316"],
+ [/인크루트 공고 검색 결과/,"https://m.incruit.com/jobdb_info/jobpost.asp?job=2610300003649"],
+ [/공고 양정고 제2026-24호|공고 원문(?: 붙임2)?(?:\(2026\.11\.30\))?/,"#doc-notice"],
+ [/지원자 자소서 기재|본인 결과|제출한 지원서·자기소개서(?:\(2026\.12\.2\))?/,"#doc-essay"],
+ [/학교알리미/,"https://www.schoolinfo.go.kr"],
+ [/서울시교육청/,"https://www.sen.go.kr"],
+ [/학교 홈페이지|홈페이지/,GSEARCH]];
+function srcLink(t,u){return u.startsWith("#")?`<a href="#sources" data-jump="${u.slice(1)}">${t}</a>`:`<a href="${u}" target="_blank" rel="noopener">${t}</a>`}
+function srcHtml(str){let out="",rest=String(str||"");while(rest){let best=null;for(const [re,u] of SRCMAP){const m=re.exec(rest);if(m&&m[0]&&(!best||m.index<best.i))best={i:m.index,t:m[0],u}}if(!best){out+=rest;break}out+=rest.slice(0,best.i)+srcLink(best.t,best.u);rest=rest.slice(best.i+best.t.length)}return out}
 const COMMON=[
  {id:"vyg",g:"면접",h:"교직관: 비고츠키 만능틀",m:"i-2",x:`<p class="src">면접 2단계에서 원전 근거와 1분 답변으로 완성합니다. 아래는 뼈대입니다.</p><table class="stack"><thead><tr><th>개념</th><th>뜻</th><th>내 말로</th></tr></thead><tbody><tr><td>근접발달영역(ZPD)</td><td>혼자 할 수 있는 수준과 도움을 받아 할 수 있는 수준 사이</td><td>학생의 '다음 한 걸음'을 보는 교사</td></tr><tr><td>비계(Scaffolding)</td><td>도움을 주고 점차 걷어내는 지원(Wood·Bruner·Ross가 이름 붙임)</td><td>발문·활동지·모델링으로 받치고 손을 뗀다</td></tr><tr><td>사회적 상호작용</td><td>고등정신기능은 사회적 관계에서 먼저 나타나고 내면화된다</td><td>짝·모둠 대화가 생각의 출발점</td></tr><tr><td>언어와 사고</td><td>언어는 사고의 도구</td><td>국어는 생각하는 힘을 기르는 교과</td></tr></tbody></table>`},
  {id:"cq",g:"면접",h:"공통 예상질문과 답변",m:"i-4",x:`<p class="src">면접 4단계에서 1분 답변으로 채웁니다. 분류만 먼저 둡니다.</p><ul><li>교직관·교사상</li><li>수업과 평가(고교학점제, 과정중심평가, 세특)</li><li>생활지도·학급 운영·학교폭력 대응</li><li>학부모 응대</li><li>업무·동료 협업, 교사 역량 개발</li></ul>`},
@@ -298,7 +437,7 @@ function cur(){const c=get("cur","yc");return sch(c)?c:"yc"}
 
 /* ================= 라우팅 ================= */
 const TABS=[["overview","개요"],["archive","아카이브"],["interview","면접"],["demo","수업실연"]];
-function route(){const h=location.hash.slice(1);if(["hub","common","backup"].includes(h))return {v:h};
+function route(){const h=location.hash.slice(1);if(["hub","common","backup","sources"].includes(h))return {v:h};
   const m=h.match(/^([a-z0-9]+)-(overview|archive|interview|demo)$/);if(m&&sch(m[1]))return {v:"school",sid:m[1],tab:m[2]};return {v:"hub"}}
 const go=h=>{if(location.hash==="#"+h)render();else location.hash=h};
 
@@ -307,7 +446,17 @@ const badge=t=>`<span class="b ${t}">${TAGS[t]}</span>`;
 function memoBox(k,label){return `<div class="memo"><label for="m-${esc(k)}">${esc(label||"내 메모")}</label><span class="saved" id="ms-${esc(k)}"></span><textarea id="m-${esc(k)}" data-mk="${esc(k)}" placeholder="생각, 확인한 내용, 답변 초안">${esc(get("m:"+k,""))}</textarea></div>`}
 function fixedList(key,items,tag){const c=get(key,{});return items.map((t,i)=>`<label class="ck${c[i]?" done":""}"><input type="checkbox" data-fk="${key}" data-i="${i}"${c[i]?" checked":""}><span class="t">${tag?badge(tag)+" ":""}${esc(t)}</span></label>`).join("")}
 function userList(key,ph){const L=get(key,[]);return L.map(x=>`<label class="ck${x.done?" done":""}"><input type="checkbox" data-uk="${esc(key)}" data-id="${esc(x.id)}"${x.done?" checked":""}><span class="t">${esc(x.text)}</span><button type="button" class="btn sm x" data-uldel="${esc(key)}" data-id="${esc(x.id)}">삭제</button></label>`).join("")+`<form class="row" data-form="ul" data-k="${esc(key)}" style="margin-top:6px"><input name="t" placeholder="${esc(ph)}" aria-label="${esc(ph)}"><button class="btn">추가</button></form>`}
-function steps(id){const st=get(stepKey(id),{});let h="",g="";STEPS.forEach(([grp,n],i)=>{if(grp!==g){h+=`<h4>${grp==="면접"?"면접 준비":"수업실연 준비"}</h4>`;g=grp}const s=st[i]||0;h+=`<button class="st" data-step="${i}" data-sid="${esc(id)}" data-s="${s}" aria-label="${grp} ${n}, ${["예정","진행 중","완료"][s]}"><i>${s===2?"✓":i<5?i+1:i-4}</i><span>${n}</span></button>`});return `<div class="road">${h}</div><p class="src" style="margin:8px 0 0">누를 때마다 예정 → 진행 중 → 완료.</p>`}
+const STEP_ACT=[
+ {d:"아카이브 읽고 직접 확인 항목 지우기",to:id=>[id+"-archive"]},
+ {d:"공통 트랙에서 비고츠키 교직관 정리",to:()=>["common","c-vyg"]},
+ {d:"자소서 예상질문에 답하고 피드백 받기",to:id=>[id+"-interview","q-essay"]},
+ {d:"맞춤·공통 질문에 답하고 피드백 받기",to:id=>[id+"-interview","q-custom"]},
+ {d:"수업 운영방식·나만의 툴 정리",to:()=>["common","c-tool"]},
+ {d:"수업 공통 가치관 정리",to:()=>["common","c-dv"]},
+ {d:"도입·전개·마무리 요소 정리",to:()=>["common","c-flow"]},
+ {d:"수특 문학 작품 분석·발문 설계",to:()=>["common","c-lit"]},
+ {d:"판서 유/무 촬영하고 실연 기록 남기기",to:()=>["common","c-board"],tools:"logs"}];
+function steps(id){const st=get(stepKey(id),{});let h="",g="";STEPS.forEach(([grp,n],i)=>{if(grp!==g){h+=`<h4>${grp==="면접"?"면접 준비":"수업실연 준비"}</h4>`;g=grp}const s=st[i]||0;h+=`<div class="stp" data-s="${s}"><button class="sbtn" data-step="${i}" data-sid="${esc(id)}" aria-label="${grp} ${n} 상태 ${["예정","진행 중","완료"][s]}, 눌러서 바꾸기"><i>${s===2?"✓":i<5?i+1:i-4}</i></button><button class="sact" data-act="${i}" data-sid="${esc(id)}"><b>${n}</b><span>${STEP_ACT[i].d} →</span></button></div>`});return `<div class="road">${h}</div><p class="src" style="margin:8px 0 0">왼쪽 동그라미: 상태 바꾸기(예정 → 진행 중 → 완료) · 오른쪽: 그 작업 화면으로 이동</p>`}
 function schoolForm(s){const o=(a,v)=>a.map(x=>`<option${x===v?" selected":""}>${x}</option>`).join("");const p=s?s.id:"new";return `<form class="f" data-form="school" data-id="${s?esc(s.id):""}">
  <div class="w"><label class="l" for="${p}-name">학교 이름</label><input id="${p}-name" name="name" required value="${esc(s?.name||"")}"${s?.builtin?" readonly":""}></div>
  <div><label class="l" for="${p}-kind">학교 유형</label><select id="${p}-kind" name="kind">${o(KINDS,s?.kind||KINDS[0])}</select></div>
@@ -318,12 +467,12 @@ function schoolForm(s){const o=(a,v)=>a.map(x=>`<option${x===v?" selected":""}>$
  <div><label class="l" for="${p}-t">시간</label><input id="${p}-t" type="time" name="time" value="${esc(s?.time||"")}"></div>
  <div class="w"><label class="l" for="${p}-n">전형 메모(장소, 실연 조건 등)</label><textarea id="${p}-n" name="note">${esc(s?.note||"")}</textarea></div>
  <div class="w row"><button class="btn pri">${s?"저장":"학교 추가"}</button>${s&&!s.builtin?`<button type="button" class="btn warn" data-delschool="${esc(s.id)}">학교 삭제</button>`:""}</div></form>`}
-const commonLinks=g=>`<ul>${COMMON.filter(c=>c.g===g).map(c=>`<li><a href="#common" data-jump="${c.id}">${c.h}</a>${get("m:"+c.m,"").trim()?' <span class="src">· 메모 있음</span>':""}</li>`).join("")}</ul>`;
+const commonLinks=g=>`<ul>${COMMON.filter(c=>c.g===g).map(c=>`<li><a href="#common" data-jump="c-${c.id}">${c.h}</a>${get("m:"+c.m,"").trim()?' <span class="src">· 메모 있음</span>':""}</li>`).join("")}</ul>`;
 
 /* ================= 화면: 허브 ================= */
 let showAdd=false;
 function vHub(){return `<p class="crumb">학교 허브</p><div class="head"><h1 class="ttl">어느 학교를 준비할까요?</h1><p class="lead">학교를 고르면 그 학교의 전형 정보, 분석 아카이브, 면접·수업실연 준비로 들어갑니다. 교직관처럼 모든 학교에 쓰는 내용은 공통 트랙에 쌓입니다.</p></div>
- <div class="schools">${schools().map(s=>{const p=progress(s.id);return `<article class="sc"><span class="st2">${esc(s.status)}</span><h3>${esc(s.name)}</h3><div class="meta">${esc(s.kind)} · ${esc(s.role)}${s.subject?" · "+esc(s.subject):""}</div><div class="dd">${esc(dd(s.date)||"일정 미정")}</div><div class="when">다음 전형 ${esc(fmtDate(s.date,s.time))}</div><div class="prog" role="img" aria-label="준비 ${p}/9 완료"><i style="width:${p/9*100}%"></i></div><div class="meta">준비 단계 ${p} / 9 완료</div><div class="acts">${TABS.map(([t,n])=>`<a href="#${esc(s.id)}-${t}">${n}</a>`).join("")}</div></article>`}).join("")}
+ <div class="schools">${schools().map(s=>{const p=progress(s.id);return `<article class="sc"><span class="st2">${esc(s.status)}</span><h3><a class="cover" href="#${esc(s.id)}-overview">${esc(s.name)}</a></h3><div class="meta">${esc(s.kind)} · ${esc(s.role)}${s.subject?" · "+esc(s.subject):""}</div><div class="dd">${esc(dd(s.date)||"일정 미정")}</div><div class="when">다음 전형 ${esc(fmtDate(s.date,s.time))}</div><div class="prog" role="img" aria-label="준비 ${p}/9 완료"><i style="width:${p/9*100}%"></i></div><div class="meta">준비 단계 ${p} / 9 완료</div><div class="acts">${TABS.map(([t,n])=>`<a href="#${esc(s.id)}-${t}">${n}</a>`).join("")}</div></article>`}).join("")}
  <button class="sc add" data-addschool>＋ 학교 추가</button></div>
  ${showAdd?`<div class="card" style="margin-top:14px" id="addcard"><h3>새 학교 추가</h3>${schoolForm(null)}</div>`:""}
  <section class="common card"><h3>공통 트랙</h3><p class="src" style="margin-top:-4px">어느 학교든 쓰는 교직관·공통 질문·수업실연 설계가 쌓이는 곳입니다.</p><div class="g2"><div><b>면접 공통</b>${commonLinks("면접")}</div><div><b>수업실연 공통</b>${commonLinks("실연")}</div></div></section>`}
@@ -331,34 +480,103 @@ function vHub(){return `<p class="crumb">학교 허브</p><div class="head"><h1 
 /* ================= 화면: 학교 ================= */
 function schoolHead(s,tab){return `<p class="crumb"><a href="#hub">학교 허브</a> › ${esc(s.name)}</p><div class="head"><h1 class="ttl">${esc(s.name)}</h1><p class="lead">${esc(s.kind)} · ${esc(s.role)} ${esc(s.subject||"")} · ${esc(s.status)} · 다음 전형 ${esc(fmtDate(s.date,s.time))} <b style="color:var(--red)">${esc(dd(s.date))}</b></p></div><nav class="sub" aria-label="학교 메뉴">${TABS.map(([t,n])=>`<a href="#${esc(s.id)}-${t}"${t===tab?' aria-current="page"':""}>${n}</a>`).join("")}</nav>`}
 function vOverview(s){const yc=s.id==="yc";return `<div class="g2">
- <div class="card"><h3>전형 정보</h3>${yc?`<table class="stack"><thead><tr><th>항목</th><th>내용</th><th>근거</th></tr></thead><tbody>${YC_INFO.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${badge(r[2])} <span class="src">${r[3]}</span></td></tr>`).join("")}</tbody></table>`:""}${s.note?`<p style="white-space:pre-wrap">${esc(s.note)}</p>`:yc?"":`<p class="empty">아직 전형 메모가 없습니다. '정보 수정'에서 채워 주세요.</p>`}
+ <div class="card"><h3>전형 정보</h3>${yc?`<table class="stack"><thead><tr><th>항목</th><th>내용</th><th>근거</th></tr></thead><tbody>${YC_INFO.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${badge(r[2])} <span class="src">${srcHtml(r[3])}</span></td></tr>`).join("")}</tbody></table>`:""}${s.note?`<p style="white-space:pre-wrap">${esc(s.note)}</p>`:yc?"":`<p class="empty">아직 전형 메모가 없습니다. '정보 수정'에서 채워 주세요.</p>`}
   <details style="margin-top:10px"><summary class="btn sm">정보 수정</summary>${schoolForm(s)}</details></div>
  <div class="card"><h3>준비 단계</h3>${steps(s.id)}</div>
  <div class="card"><h3>직접 확인 체크리스트</h3>${yc?fixedList("verify2",YC_VERIFY,"chk"):""}${userList("ul:"+s.id+":verify","확인할 항목 추가")}</div>
  <div class="card"><h3>학교 메모</h3><p class="src" style="margin:0">이 학교 전체에 대한 생각, 면접 후기 등.</p>${memoBox(yc?"i-1":s.id+":ov","학교 메모")}</div></div>`}
 
 let A={q:"",tag:"all",view:"cat",add:false};
-function allItems(sid){const base=sid==="yc"?YC_ITEMS.map((x,i)=>({...x,id:"f"+i,fixed:true})):[];return base.concat(get("items:"+sid,[]).map(x=>({c:x.c,t:TAGS[x.t]?x.t:"inf",h:esc(x.h),b:esc(x.b).replace(/\n/g,"<br>"),s:esc(x.s),id:x.id})))}
+function allItems(sid){const base=sid==="yc"?YC_ITEMS.map((x,i)=>({...x,id:"f"+i,fixed:true})):[];return base.concat(get("items:"+sid,[]).map(x=>({c:x.c,t:TAGS[x.t]?x.t:"inf",h:esc(x.h),b:esc(x.b).replace(/\n/g,"<br>"),s:/^https:\/\/\S+$/.test(x.s||"")?`<a href="${esc(x.s)}" target="_blank" rel="noopener">${esc(x.s)}</a>`:esc(x.s),id:x.id})))}
 function matches(x){if(A.tag!=="all"&&x.t!==A.tag)return false;if(!A.q)return true;return (strip(x.h)+" "+strip(x.b)+" "+strip(x.s)).toLowerCase().includes(A.q.toLowerCase())}
 const catName=c=>(CATS.find(x=>x[0]===c)||[,"기타"])[1];
-function item(x,sid,showCat){return `<div class="it">${x.fixed?"":`<button class="btn sm del" data-delitem="${esc(x.id)}" data-sid="${esc(sid)}">삭제</button>`}${badge(x.t)}${showCat?` <span class="src">${catName(x.c)}</span>`:""}<h4>${x.h}</h4><div class="tx">${x.b}</div>${x.s?`<p class="src" style="margin:4px 0 0">출처: ${x.s}</p>`:""}</div>`}
+function item(x,sid,showCat){return `<div class="it" id="it-${esc(x.id)}">${x.fixed?"":`<button class="btn sm del" data-delitem="${esc(x.id)}" data-sid="${esc(sid)}">삭제</button>`}${badge(x.t)}${pinBtn(sid,"i:"+x.id)}${showCat?` <span class="src">${catName(x.c)}</span>`:""}<h4>${x.h}</h4><div class="tx">${x.b}</div>${x.s?`<p class="src" style="margin:4px 0 0">출처: ${x.fixed?srcHtml(x.s):x.s}</p>`:""}</div>`}
 function vArchive(s){const L=allItems(s.id);const n=t=>L.filter(x=>t==="all"||x.t===t).length;
- return `<div class="bar"><input class="q" id="aq" type="search" placeholder="아카이브 검색 (예: 몽이양정, 동아리, 18시)" value="${esc(A.q)}" aria-label="아카이브 검색">
+ return `<div class="bar mob-only"><input class="q" id="aq" type="search" placeholder="아카이브 검색 (예: 몽이양정, 동아리, 18시)" value="${esc(A.q)}" aria-label="아카이브 검색">
  ${[["all","전체"],["ok",TAGS.ok],["inf",TAGS.inf],["chk",TAGS.chk]].map(([t,l])=>`<button class="btn sm" data-tag="${t}" aria-pressed="${A.tag===t}">${l} ${n(t)}</button>`).join("")}</div>
  <div class="bar"><button class="btn sm" data-view="cat" aria-pressed="${A.view==="cat"}">분류별 보기</button><button class="btn sm" data-view="cmp" aria-pressed="${A.view==="cmp"}">근거·해석·확인 나란히</button><button class="btn sm" data-openall>모두 펴기</button><button class="btn sm" data-closeall>모두 접기</button><button class="btn sm pri" data-additem>＋ 자료 추가</button></div>
  ${A.add?`<div class="card" style="margin-bottom:14px"><h3>자료 추가</h3><form class="f" data-form="item" data-sid="${esc(s.id)}"><div><label class="l" for="ai-c">분류</label><select id="ai-c" name="c">${CATS.map(c=>`<option value="${c[0]}">${c[1]}</option>`).join("")}</select></div><div><label class="l" for="ai-t">표시</label><select id="ai-t" name="t">${Object.entries(TAGS).map(([k,v])=>`<option value="${k}">${v}</option>`).join("")}</select></div><div class="w"><label class="l" for="ai-h">제목</label><input id="ai-h" name="h" required></div><div class="w"><label class="l" for="ai-b">내용</label><textarea id="ai-b" name="b"></textarea></div><div class="w"><label class="l" for="ai-s">출처(링크·자료명)</label><input id="ai-s" name="s"></div><div class="w row"><button class="btn pri">추가</button><button type="button" class="btn" data-additem>닫기</button></div></form></div>`:""}
  <div id="alist">${archList(s)}</div>
- ${s.id==="yc"?`<details class="c" style="margin-top:14px"><summary>출처 <span class="n">${YC_SRC.length}</span></summary><div class="bd"><ul class="src">${YC_SRC.map(([t,u])=>`<li>${u?`<a href="${u}">${t}</a>`:t}</li>`).join("")}</ul><p class="src">학교 홈페이지와 백과사전 본문은 조사 환경에서 열리지 않아 검색 요약을 근거로 했습니다. '직접 확인 필요' 항목으로 보완하세요.</p></div></details>`:""}`}
+ ${s.id==="yc"?`<details class="c" style="margin-top:14px"><summary>출처 <span class="n">${YC_SRC.length}</span></summary><div class="bd"><ul class="src">${YC_SRC.map(([t,u])=>`<li>${srcLink(t,u)}</li>`).join("")}</ul><p class="src">학교 홈페이지와 백과사전 본문은 조사 환경에서 열리지 않아 검색 요약을 근거로 했습니다. '직접 확인 필요' 항목으로 보완하세요.</p></div></details>`:""}`}
 function archList(s){const L=allItems(s.id).filter(matches);const filtering=A.q||A.tag!=="all";
  if(!L.length&&filtering)return `<p class="empty">조건에 맞는 자료가 없습니다.</p>`;
  if(A.view==="cmp")return `<div class="g3">${["ok","inf","chk"].map(t=>{const M=L.filter(x=>x.t===t);return `<section class="card"><h3>${badge(t)} <span class="src">${M.length}개</span></h3>${M.length?M.map(x=>item(x,s.id,true)).join(""):`<p class="empty">없음</p>`}</section>`}).join("")}</div>`;
- return `<div class="g2">${CATS.map(([c,lab])=>{const M=L.filter(x=>x.c===c);if(!M.length&&filtering)return "";return `<details class="c"${filtering||c==="basic"||c==="motto"||c==="hire"||c==="qs"?" open":""}><summary>${lab} <span class="n">${M.length}</span></summary><div class="bd">${M.length?M.map(x=>item(x,s.id)).join(""):`<p class="empty">아직 자료가 없습니다. '자료 추가'로 쌓아 보세요.</p>`}${memoBox(memoKey(s.id,c),"내 메모 · "+lab)}</div></details>`}).join("")}</div>`}
+ return `<div class="g2">${CATS.map(([c,lab])=>{const M=L.filter(x=>x.c===c);if(!M.length&&filtering)return "";return `<details class="c" id="cat-${c}"${filtering||c==="basic"||c==="motto"||c==="hire"||c==="qs"?" open":""}><summary>${lab} <span class="n">${M.length}</span></summary><div class="bd">${M.length?M.map(x=>item(x,s.id)).join(""):`<p class="empty">아직 자료가 없습니다. '자료 추가'로 쌓아 보세요.</p>`}${memoBox(memoKey(s.id,c),"내 메모 · "+lab)}</div></details>`}).join("")}</div>`}
 
-function vInterview(s){const yc=s.id==="yc";return `<div class="g2">
- <details class="c span" open><summary>자소서 뜯어보기 · 예상질문 <span class="n">${yc?YC_Q.length+"개":""}</span></summary><div class="bd">${yc?`<p class="src">근거: 제출한 지원서·자기소개서(2026.12.2)와 공고 원문. 질문은 모두 ${badge("inf")} 예상입니다. 답변은 4단계에서 1분 버전으로 다듬습니다.</p><table class="stack"><thead><tr><th>자소서 근거</th><th>예상 질문·꼬리질문</th><th>평가 의도</th><th>답변 재료</th></tr></thead><tbody>${YC_Q.map(r=>`<tr><td>${r[0]}</td><td><b>${r[1]}</b></td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join("")}</tbody></table><div class="note"><b>자소서 점검</b><br>① 몽이양정 풀이는 원뜻(어리고 깨이지 않았을 때 바름을 기른다)을 먼저 말하기.<br>② 학원 경력 "약 2년" ↔ 지원서 기간 2024.9~2026.11(약 2년 2개월). 숫자를 물으면 정확히.<br>③ 비고츠키를 직접 언급했으니 이론 꼬리질문(ZPD 정의, 비계 개념의 출처, 피아제와의 차이)은 반드시 대비.</div>`:`<p class="empty">이 학교에 낸 자소서를 붙여 넣어 주시면 문장별 예상질문을 뽑아 이곳에 쌓습니다.</p>`}${memoBox(yc?"i-3":s.id+":essay","자소서 메모")}</div></details>
- <div class="card"><h3>학교 맞춤 질문</h3>${yc?YC_ITEMS.filter(x=>x.c==="qs").map(x=>`<div class="it">${badge(x.t)}<h4>${x.h}</h4><div class="tx src">${x.b}</div></div>`).join(""):""}${userList("ul:"+s.id+":q","직접 예상한 질문 추가")}${memoBox(s.id+":indiv","맞춤 질문 답변 메모")}</div>
- <div class="card"><h3>공통 트랙과 연결</h3><p class="src" style="margin:0">모든 학교에 쓰는 답변은 공통 트랙에 쌓입니다.</p>${commonLinks("면접")}</div></div>`}
+/* ---- 고정(핀) ---- */
+const pinKey=sid=>"pins:"+sid;
+const getPins=sid=>get(pinKey(sid),sid==="yc"?["q:yc:essay:4","q:yc:essay:6","i:f8"]:[]);
+const isPinned=(sid,p)=>getPins(sid).includes(p);
+function pinBtn(sid,p){const on=isPinned(sid,p);return `<button type="button" class="btn sm pin" data-pin="${esc(p)}" data-sid="${esc(sid)}" aria-pressed="${on}">${on?"고정됨":"오른쪽에 고정"}</button>`}
+function qText(k){let m;if(m=k.match(/^yc:essay:(\d+)$/))return YC_Q[+m[1]]?.[1];if(m=k.match(/^yc:qs:(\d+)$/))return YC_ITEMS.filter(x=>x.c==="qs")[+m[1]]?.h;
+ if(m=k.match(/^(.+):uq:(.+)$/)){const L=get(m[1]==="common"?"ul:common:q":"ul:"+m[1]+":q",[]);return L.find(x=>x.id===m[2])?.text}return null}
+function qHref(k){if(k.startsWith("common:"))return "common";const sid=k.split(":")[0];return sid+"-interview"}
+/* ---- 질문·답변·면접관 피드백 ---- */
+const QREG={},LIVE={};
+let SAMPLE=window.claude?.use?"wait":null;
+const fmtT=t=>{const d=new Date(t);return `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`};
+const cnt=a=>{const n=String(a||"").replace(/\s/g,"").length;return n?`${n}자 · 말하면 약 ${Math.max(5,Math.round(n/4.5))}초`:"아직 답변 없음"};
+function fbBtn(k){const inner=SAMPLE==="wait"?`<button class="btn sm" disabled>피드백 준비 중</button>`:typeof SAMPLE==="function"?`<button class="btn sm pri" data-fb="${esc(k)}">면접관 피드백 받기</button>`:"";return `<span data-fbslot="${esc(k)}" style="display:inline-flex;gap:6px;flex-wrap:wrap">${inner}<button class="btn sm" data-copyqa="${esc(k)}">질문·답변 복사</button></span>`}
+function fbHtml(k){const F=get("fb:"+k,[]);let h="";
+ if(LIVE[k]!==undefined)h+=`<div class="fbc" aria-live="polite"><div class="fh">면접관 피드백 작성 중…</div>${esc(LIVE[k])}</div>`;
+ if(F.length){const f=F[0];const ch=f.ans!==get("a:"+k,"");h+=`<div class="fbc"><div class="fh">면접관 피드백 · ${fmtT(f.t)}${ch?' <span class="src">· 이 피드백 뒤에 답변을 고쳤습니다</span>':""}<button class="btn sm" data-fbdel="${esc(k)}" data-id="${esc(f.id)}" style="margin-left:auto">피드백 지우기</button></div>${esc(f.text)}</div>`;
+  if(F.length>1)h+=`<details class="hint"><summary>이전 피드백 ${F.length-1}개</summary>${F.slice(1).map(x=>`<div class="fbc"><div class="fh">${fmtT(x.t)} · 그때 답변: ${esc(String(x.ans).slice(0,36))}…</div>${esc(x.text)}</div>`).join("")}</details>`}
+ return h}
+function qa(k,q,o){QREG[k]={q:strip(q),...o};const a=get("a:"+k,"");return `<article class="qa" id="qa-${esc(k)}"><div class="qh">${o.tag?`<span class="src">${esc(o.tag)}</span>`:""}<h4>${q}</h4>${o.why||o.hint?`<details class="hint"><summary>평가 의도 · 답변 재료</summary><p class="src" style="margin:0 0 6px">${o.why?"평가 의도: "+esc(o.why)+"<br>":""}${o.hint?"답변 재료: "+esc(o.hint):""}</p></details>`:""}${pinBtn(o.sid||cur(),"q:"+k)}${o.del?`<button type="button" class="btn sm" data-uldel="${esc(o.del)}" data-id="${esc(o.id)}">질문 삭제</button>`:""}</div>
+ <div class="ans"><div id="fbw-${esc(k)}">${fbHtml(k)}</div><label class="al" for="a-${esc(k)}">나의 답변</label><textarea id="a-${esc(k)}" data-ak="${esc(k)}" placeholder="결론 → 근거·사례 → 다짐 순서로, 1분 분량(약 250~350자)">${esc(a)}</textarea><div class="qbar"><span class="cnt" id="cnt-${esc(k)}">${cnt(a)}</span>${fbBtn(k)}</div></div></article>`}
+function schoolCtx(s){if(s.id==="yc")return "학교법인 양정의숙 자율형사립고 양정고등학교(서울 목동). 1905년 엄주익이 교육구국 정신으로 양정의숙 설립. 창학정신 몽이양정(『주역』 몽괘 '蒙以養正 聖功也': 어리고 깨이지 않았을 때 바름을 기름). 손기정 등 동문, 예절 기반 인성교육. 2026학년도 신입생 모집 미달(0.86:1) 보도. 공고 인재상: 명문 사학 발전에 기여할 수업지도 능력, 학생지도 열정, 책무성. 응시자격 첫 줄: 건학이념을 실현하기에 적합한 자. 채용: 2027학년도 기간제교사 국어(1년 계약), 7배수 2차 수업실연·면접. 지원자: 교육학 주전공·국어교육 복수전공 졸업 예정 신규, 학원 국어 강사 경력 약 2년, 자소서에서 비고츠키 근접발달영역을 교직관으로 제시.";
+ return `${s.name}(${s.kind}) ${s.role} ${s.subject||""} 채용. 상태: ${s.status}. 메모: ${s.note||"없음"}`}
+async function askFb(k){const o=QREG[k];const w=()=>document.getElementById("fbw-"+k);const ans=get("a:"+k,"").trim();
+ if(!ans){const el=w();if(el)el.innerHTML=`<p class="note" style="margin-top:0">먼저 아래에 답변을 써 주세요. 답변은 그대로 두고, 그 위에 피드백이 붙습니다.</p>`+fbHtml(k);return}
+ if(typeof SAMPLE!=="function"||LIVE[k]!==undefined)return;
+ const s=sch(o.sid)||sch(cur());LIVE[k]="답변을 읽는 중…";if(w())w().innerHTML=fbHtml(k);slotBusy(k,true);
+ const prompt=`너는 ${s.name} ${s.role} ${s.subject||""} 채용 2차 면접의 면접관이다. 지원자의 답변을 읽고, 실제 면접관처럼 냉정하되 다음 연습에 바로 쓸 수 있게 첨삭하라.
 
+[학교·전형 맥락]
+${schoolCtx(s)}
+
+[평가 기준]
+1) 질문에 대한 직접적인 답(결론 먼저)
+2) 근거와 구체적인 경험·수업 장면
+3) 학교의 평가 축: 건학이념 이해, 수업지도 능력, 학생지도 열정, 책무성
+4) 1분 안팎(약 250~350자) 분량과 말하기 쉬운 문장
+5) 사실과 다르거나 과장된 내용, 이론 용어의 정확성
+
+[질문]
+${o.q}
+${o.why?`\n[질문 의도(예상)]\n${o.why}\n`:""}${o.hint?`\n[지원자가 준비한 답변 재료]\n${o.hint}\n`:""}
+[지원자 답변]
+${ans}
+
+출력 형식(한국어, 마크다운 기호 없이 일반 텍스트, 700자 안팎):
+총평: 한 문장
+점수: 5점 만점에 몇 점
+잘한 점:
+- 1~2개
+고칠 점:
+- 2~3개. 지원자 답변의 표현을 따옴표로 인용해 구체적으로
+예상 꼬리질문: 한 개
+고쳐 쓴 예시: 지원자 답변에 있는 사실과 경험만 써서 1분 분량으로 다듬은 답변. 지원자가 말하지 않은 경험, 수치, 사실은 만들지 말 것.`;
+ try{const r=await SAMPLE(prompt,{modelTier:"default",cache:false,onText:({text})=>{LIVE[k]=text;if(w())w().innerHTML=fbHtml(k)}});
+  delete LIVE[k];put("fb:"+k,[{id:uid(),t:Date.now(),text:String(r.text||"").trim(),ans},...get("fb:"+k,[])].slice(0,10),true)}
+ catch(e){delete LIVE[k];const code=e&&e.code;if(code==="not_granted"){SAMPLE=null;refreshSlots()}
+  const m=code==="rate_limited"?"요청이 많아 잠시 뒤에 다시 눌러 주세요.":code==="not_granted"?"피드백 기능이 허용되지 않았습니다. '질문·답변 복사'로 채팅에서 피드백을 받을 수 있습니다.":"피드백을 받지 못했습니다. 잠시 뒤 다시 시도해 주세요.";
+  if(w())w().innerHTML=`<p class="note" style="margin-top:0">${m}</p>`+fbHtml(k);slotBusy(k,false);return}
+ if(w())w().innerHTML=fbHtml(k);slotBusy(k,false);updStat();refreshPinPanel()}
+let pinT=0;function refreshPinPanel(){if(T.tab==="pin"&&!$("#tools").contains(document.activeElement))$("#tools").innerHTML=vTools()}
+function slotBusy(k,b){const x=document.querySelector(`[data-fb="${CSS.escape(k)}"]`);if(x){x.disabled=b;x.textContent=b?"면접관이 읽는 중…":"면접관 피드백 받기"}}
+function refreshSlots(){$$("[data-fbslot]").forEach(el=>{const t=document.createElement("span");t.innerHTML=fbBtn(el.dataset.fbslot);el.replaceWith(t.firstElementChild)})}
+function qStat(keys){const a=keys.filter(k=>get("a:"+k,"").trim()).length,f=keys.filter(k=>get("fb:"+k,[]).length).length;return `답변 ${a}/${keys.length} · 피드백 받은 질문 ${f}`}
+function updStat(){const el=$("#qstat");if(el)el.textContent=qStat(Object.keys(QREG).filter(k=>document.getElementById("qa-"+k)))}
+function vInterview(s){const yc=s.id==="yc";for(const k in QREG)delete QREG[k];
+ const essay=yc?YC_Q.map((r,i)=>qa("yc:essay:"+i,esc(r[1]),{tag:r[0],why:r[2],hint:r[3],sid:s.id})):[];
+ const custom=(yc?YC_ITEMS.filter(x=>x.c==="qs"):[]).map((x,i)=>qa("yc:qs:"+i,x.h,{tag:"학교 맞춤 질문",hint:strip(x.b),sid:s.id}));
+ const uk="ul:"+s.id+":q";const uq=get(uk,[]).map(x=>qa(s.id+":uq:"+x.id,esc(x.text),{tag:"내가 추가한 질문",sid:s.id,del:uk,id:x.id}));
+ const keys=Object.keys(QREG);
+ return `<div class="note" style="margin-top:0">질문 아래에 <b>나의 답변</b>을 쓰고 <b>면접관 피드백 받기</b>를 누르세요. 답변은 그대로 남고, 피드백은 답변 위에 쌓입니다(이전 피드백도 보관). <span id="qstat">${qStat(keys)}</span></div>
+ <details class="c" id="q-essay" open><summary>자소서 예상질문 <span class="n">${essay.length}</span></summary><div class="bd">${yc?`<p class="src" style="margin-top:0">근거: ${srcHtml("제출한 지원서·자기소개서(2026.12.2)")}와 ${srcHtml("공고 원문")}. 질문은 모두 ${badge("inf")} 예상입니다.</p><div class="note"><b>자소서 점검</b><br>① 몽이양정 풀이는 원뜻(어리고 깨이지 않았을 때 바름을 기른다)을 먼저 말하기.<br>② 학원 경력 "약 2년" ↔ 지원서 기간 2024.9~2026.11(약 2년 2개월). 숫자를 물으면 정확히.<br>③ 비고츠키를 직접 언급했으니 이론 꼬리질문(ZPD 정의, 비계 개념의 출처, 피아제와의 차이)은 반드시 대비.</div><div class="qas">${essay.join("")}</div>`:`<p class="empty">이 학교에 낸 자소서를 붙여 넣어 주시면 문장별 예상질문을 뽑아 이곳에 쌓습니다.</p>`}${memoBox(yc?"i-3":s.id+":essay","자소서 메모")}</div></details>
+ <details class="c" id="q-custom" open style="margin-top:14px"><summary>학교 맞춤 · 내가 추가한 질문 <span class="n">${custom.length+uq.length}</span></summary><div class="bd"><div class="qas">${custom.join("")}${uq.join("")}</div><form class="row" data-form="ul" data-k="${esc(uk)}" style="margin-top:12px"><input name="t" placeholder="예상 질문 추가" aria-label="예상 질문 추가"><button class="btn">질문 추가</button></form>${memoBox(s.id+":indiv","맞춤 질문 메모")}</div></details>
+ <div class="card" style="margin-top:14px"><h3>공통 트랙과 연결</h3><p class="src" style="margin:0">모든 학교에 쓰는 답변은 공통 트랙에 쌓입니다.</p>${commonLinks("면접")}</div>`}
 function vDemo(s){const yc=s.id==="yc";const n=get("logs",[]).filter(l=>(l.school||"yc")===s.id).length;return `<div class="g2">
  <div class="card"><h3>이 학교 실연 조건</h3>${yc?`<div class="note">${badge("chk")} 실연 시간, 범위(교과서·수특·지정 작품), 판서 여부, 준비 시간, 학생 역할 여부. 1차 합격 통보문을 확인하고 아래에 적어 주세요.</div>`:""}${memoBox(s.id+":cond","실연 조건 메모")}</div>
  <div class="card"><h3>이 학교용 실연 설계</h3><p class="src" style="margin:0">공통 틀을 이 학교 조건에 맞춘 지도안·발문.</p>${memoBox(s.id+":plan","실연 설계 메모")}</div>
@@ -366,54 +584,74 @@ function vDemo(s){const yc=s.id==="yc";const n=get("logs",[]).filter(l=>(l.schoo
  <div class="card"><h3>공통 트랙과 연결</h3>${commonLinks("실연")}</div></div>`}
 
 /* ================= 화면: 공통·백업 ================= */
-function vCommon(){return `<p class="crumb"><a href="#hub">학교 허브</a> › 공통 트랙</p><div class="head"><h1 class="ttl">공통 트랙</h1><p class="lead">어느 학교 면접·실연에도 쓰는 교직관, 공통 질문, 수업 설계를 쌓는 곳입니다.</p></div>
- ${["면접","실연"].map(g=>`<h2 style="font-size:18px;margin:20px 0 10px">${g==="면접"?"면접 공통":"수업실연 공통"}</h2><div class="g2">${COMMON.filter(c=>c.g===g).map(c=>`<details class="c" id="c-${c.id}"${get("m:"+c.m,"").trim()||c.id==="vyg"||c.id==="flow"?" open":""}><summary>${c.h}</summary><div class="bd">${c.x}${memoBox(c.m)}</div></details>`).join("")}</div>`).join("")}`}
+function vCommon(){for(const k in QREG)delete QREG[k];const cq=get("ul:common:q",[]).map(x=>qa("common:uq:"+x.id,esc(x.text),{tag:"공통 질문",sid:cur(),del:"ul:common:q",id:x.id})).join("");return `<p class="crumb"><a href="#hub">학교 허브</a> › 공통 트랙</p><div class="head"><h1 class="ttl">공통 트랙</h1><p class="lead">어느 학교 면접·실연에도 쓰는 교직관, 공통 질문, 수업 설계를 쌓는 곳입니다.</p></div>
+ ${["면접","실연"].map(g=>`<h2 style="font-size:18px;margin:20px 0 10px">${g==="면접"?"면접 공통":"수업실연 공통"}</h2><div class="g2">${COMMON.filter(c=>c.g===g).map(c=>`<details class="c" id="c-${c.id}"${get("m:"+c.m,"").trim()||c.id==="vyg"||c.id==="flow"?" open":""}><summary>${c.h}</summary><div class="bd">${c.x}${c.id==="cq"?`<div class="qas">${cq}</div><form class="row" data-form="ul" data-k="ul:common:q" style="margin-top:12px"><input name="t" placeholder="공통 질문 추가 (예: 교사가 된다면 가장 먼저 하고 싶은 일은?)" aria-label="공통 질문 추가"><button class="btn">질문 추가</button></form>`:""}${memoBox(c.m)}</div></details>`).join("")}</div>`).join("")}`}
+function vSources(){return `<p class="crumb"><a href="#hub">학교 허브</a> › 원문 자료</p><div class="head"><h1 class="ttl">원문 자료</h1><p class="lead">아카이브의 출처를 누르면 이곳의 원문이나 외부 원문으로 이동합니다.</p></div>
+ <div class="g2"><div class="card span"><h3>외부 원문</h3><ul class="src">${YC_SRC.filter(x=>!x[1].startsWith("#")).map(([t,u])=>`<li>${srcLink(t,u)}</li>`).concat([`<li>${srcLink("학교알리미","https://www.schoolinfo.go.kr")} · ${srcLink("서울특별시교육청","https://www.sen.go.kr")} · ${srcLink("양정고 홈페이지 검색",GSEARCH)}</li>`]).join("")}</ul><p class="src" style="margin:0">백과사전·위키백과·인크루트는 조사 환경에서 열리지 않아 검색 요약을 근거로 했습니다. 링크로 원문을 직접 확인하세요.</p></div>
+ <details class="c span" id="doc-notice" open><summary>채용 공고 원문 · 양정고 제2026-24호</summary><div class="bd"><p class="src" style="margin-top:0">받은 HWP 파일에서 본문을 옮겼습니다(지원서 양식 부분 제외).</p><p class="doc">${esc(NOTICE)}</p></div></details>
+ <details class="c span" id="doc-essay"><summary>제출한 지원서 요약 · 자기소개서 (2026.12.2)</summary><div class="bd"><p class="src" style="margin-top:0">PDF에서 옮겼습니다. 연락처·주소·생년월일은 넣지 않았습니다. 이 페이지를 다른 사람과 공유할 때는 이 부분이 함께 보인다는 점에 유의하세요.</p><p class="doc">${esc(ESSAY)}</p></div></details></div>`}
 function vBackup(){return `<p class="crumb"><a href="#hub">학교 허브</a> › 백업·복원</p><div class="head"><h1 class="ttl">백업과 복원</h1><p class="lead">메모, 체크리스트, 실연 기록, 학교 정보가 모두 한 덩어리(JSON)로 저장됩니다. 다른 기기로 옮기거나 보관할 때 쓰세요.</p></div>
  <div class="g2"><div class="card"><h3>내보내기</h3><div class="bar"><button class="btn pri" id="bk-copy">백업 내용 복사</button><button class="btn" id="bk-file">파일로 저장</button></div><p class="src" style="margin:0">파일 저장이 막힌 화면에서는 복사한 내용을 메모 앱이나 메일에 붙여 두세요.</p></div>
  <div class="card"><h3>불러오기</h3><div class="bar"><button class="btn" id="bk-load">붙여 넣은 내용으로 복원</button><label class="btn" for="bk-in">파일에서 불러오기</label><input type="file" id="bk-in" accept="application/json,.json,.txt" hidden></div><p class="src" style="margin:0">같은 항목은 더 최근에 저장한 쪽이 남습니다.</p></div>
  <div class="card span"><textarea id="bk" style="min-height:160px" placeholder="백업 내용이 여기 표시되거나, 복원할 내용을 붙여 넣습니다." aria-label="백업 내용"></textarea><p class="src" id="bk-msg" role="status"></p><p class="src" style="margin:0">저장 항목 ${Object.keys(S).length}개 · 저장 위치: ${col?"이 기기 + 내 계정":"이 기기(브라우저)"}</p></div></div>`}
 
 /* ================= 도구 패널 ================= */
-let T={open:false,tab:"todo"};
+let T={open:false,tab:"pin"};
 function memoLabels(sid){const yc=sid==="yc";return [[yc?"i-1":sid+":ov","학교 메모"]].concat(CATS.map(c=>[memoKey(sid,c[0]),"아카이브 · "+c[1]]),[[yc?"i-3":sid+":essay","면접 · 자소서"],[sid+":indiv","면접 · 맞춤 질문"],[sid+":cond","실연 · 조건"],[sid+":plan","실연 · 설계"]])}
 const nl=s=>esc(s).replace(/\n/g,"<br>");
 function vTools(){const sid=cur(),s=sch(sid),yc=sid==="yc";const logs=get("logs",[]).filter(l=>(l.school||"yc")===sid);
  const d=new Date(),today=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
  let b="";
+ if(T.tab==="pin"){const P=getPins(sid);const qs=P.filter(p=>p.startsWith("q:")).map(p=>p.slice(2)),its=P.filter(p=>p.startsWith("i:")).map(p=>p.slice(2));const IT=allItems(sid);
+  b=`<h4 style="margin:0 0 4px">고정한 예상질문</h4>${qs.length?qs.map(k=>{const q=qText(k);if(!q)return "";const a=get("a:"+k,"").trim(),f=get("fb:"+k,[]);return `<div class="pinc"><h5>${esc(strip(q))}</h5><div class="pa">${a?esc(a.length>160?a.slice(0,160)+"…":a):"아직 답변 없음"}</div><div class="src">${f.length?"피드백 "+f.length+"회 · 최근 "+fmtT(f[0].t):"피드백 전"}</div><div class="row"><a class="btn sm" href="#${esc(qHref(k))}" data-jump="qa-${esc(k)}">답변하러 가기</a><button type="button" class="btn sm" data-pin="q:${esc(k)}" data-sid="${esc(sid)}">고정 해제</button></div></div>`}).join(""):`<p class="empty">질문 카드의 '오른쪽에 고정'을 누르면 여기 모입니다.</p>`}
+  <h4 style="margin:16px 0 4px">고정한 자료</h4>${its.length?its.map(id=>{const x=IT.find(y=>y.id===id);if(!x)return "";return `<div class="pinc">${badge(x.t)}<h5 style="margin-top:4px">${x.h}</h5><div class="pa">${strip(x.b).slice(0,120)}</div><div class="row"><a class="btn sm" href="#${esc(sid)}-archive" data-jump="it-${esc(id)}" data-reset>자료로 가기</a><button type="button" class="btn sm" data-pin="i:${esc(id)}" data-sid="${esc(sid)}">고정 해제</button></div></div>`}).join(""):`<p class="empty">아카이브 자료의 '오른쪽에 고정'을 누르면 여기 모입니다.</p>`}
+  <h4 style="margin:16px 0 0">내 메모</h4>${memoBox(yc?"i-1":sid+":ov",s.name+" 메모")}${memoBox("free","빠른 메모(모든 학교 공통)")}`}
  if(T.tab==="todo")b=`${yc?fixedList("todo2",YC_TODO):""}${userList("ul:"+sid+":todo","할 일 추가")}`;
  if(T.tab==="memo"){const M=memoLabels(sid).filter(([k])=>get("m:"+k,"").trim());const C=COMMON.filter(c=>get("m:"+c.m,"").trim());
-  b=memoBox("free","빠른 메모(모든 학교 공통)")+`<h4 style="margin:18px 0 6px">${esc(s.name)} 메모</h4>${M.length?M.map(([k,l])=>`<div class="log"><b>${esc(l)}</b>${nl(get("m:"+k,""))}</div>`).join(""):`<p class="empty">아직 없습니다. 각 화면의 '내 메모' 칸에 적으면 여기 모입니다.</p>`}<h4 style="margin:18px 0 6px">공통 트랙 메모</h4>${C.length?C.map(c=>`<div class="log"><b>${esc(c.h)}</b>${nl(get("m:"+c.m,""))}</div>`).join(""):`<p class="empty">아직 없습니다.</p>`}`}
+  b=`<h4 style="margin:0 0 6px">${esc(s.name)} 메모 모아보기</h4>${M.length?M.map(([k,l])=>`<div class="log"><b>${esc(l)}</b>${nl(get("m:"+k,""))}</div>`).join(""):`<p class="empty">아직 없습니다. 각 화면의 '내 메모' 칸에 적으면 여기 모입니다.</p>`}<h4 style="margin:18px 0 6px">공통 트랙 메모</h4>${C.length?C.map(c=>`<div class="log"><b>${esc(c.h)}</b>${nl(get("m:"+c.m,""))}</div>`).join(""):`<p class="empty">아직 없습니다.</p>`}`}
  if(T.tab==="logs")b=`<form class="f" data-form="log"><input type="date" name="date" value="${today}" aria-label="날짜"><input name="work" placeholder="작품·단원" aria-label="작품·단원"><select name="board" aria-label="판서"><option>판서 있음</option><option>판서 없음</option></select><input name="min" inputmode="numeric" placeholder="시간(분)" aria-label="시간(분)"><textarea class="w" name="fb" placeholder="잘된 점 / 고칠 점 / 촬영 영상 위치" aria-label="피드백"></textarea><button class="btn pri w">기록 추가</button></form>${logs.length?logs.slice().reverse().map(l=>`<div class="log"><b>${esc(l.date)} · ${esc(l.work||"작품 미입력")} · ${esc(l.board)}${l.min?" · "+esc(l.min)+"분":""}</b>${nl(l.fb)}<div><button class="btn sm" data-dellog="${esc(l.id)}" style="margin-top:6px">삭제</button></div></div>`).join(""):`<p class="empty">아직 기록이 없습니다. 실연 후 첫 기록을 남겨 보세요.</p>`}`;
- return `<div class="th"><div class="src"><b style="color:var(--ink);font-size:16px">준비 도구</b><br>${esc(s.name)} 기준</div><button class="btn sm close" data-closetools>닫기</button></div><div class="tt" role="tablist">${[["todo","할 일"],["memo","메모"],["logs","실연 기록"]].map(([k,l])=>`<button role="tab" data-tt="${k}" aria-selected="${T.tab===k}">${l}</button>`).join("")}</div><div class="tb">${b}</div>`}
+ return `<div class="th"><div class="src"><b style="color:var(--ink);font-size:16px">내 메모 · 고정</b><br>${esc(s.name)} 기준</div><button class="btn sm close" data-closetools>닫기</button></div><div class="tt" role="tablist">${[["pin","고정"],["memo","메모"],["todo","할 일"],["logs","실연"]].map(([k,l])=>`<button role="tab" data-tt="${k}" aria-selected="${T.tab===k}">${l}</button>`).join("")}</div><div class="tb">${b}</div>`}
 
 /* ================= 사이드바·탭바 ================= */
 const IC={hub:'<path d="M3 10l9-6 9 6v10H3zM9 20v-6h6v6"/>',overview:'<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/>',archive:'<path d="M4 5h16v4H4zM5 9v10h14V9M10 13h4"/>',interview:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 15-5 16 0"/>',demo:'<rect x="3" y="4" width="18" height="12" rx="1"/><path d="M8 20h8M12 16v4"/>',common:'<path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/>',backup:'<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',tools:'<path d="M5 4h10l4 4v12H5zM8 11h8M8 15h6"/>'};
 const icon=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
 const cp=b=>b?' aria-current="page"':"";
+function tocHtml(s){const L=allItems(s.id).filter(matches);return CATS.map(([c,lab])=>{const n=L.filter(x=>x.c===c).length;return `<button class="sb" data-jumpin="cat-${c}"${n?"":' style="opacity:.55"'}>${lab}<small style="color:var(--chalk2)">${n}</small></button>`}).join("")}
+function sideToc(r){if(r.v!=="school")return "";const s=sch(r.sid);
+ if(r.tab==="archive"){const L=allItems(s.id);const n=t=>L.filter(x=>t==="all"||x.t===t).length;return `<h2>${esc(s.short||s.name)} 필터</h2><div style="padding:0 6px"><input id="sq" type="search" placeholder="아카이브 검색" value="${esc(A.q)}" aria-label="아카이브 검색"></div><div class="sfil">${[["all","전체"],["ok","근거"],["inf","해석"],["chk","확인 필요"]].map(([t,l])=>`<button data-tag="${t}" aria-pressed="${A.tag===t}">${l} ${n(t)}</button>`).join("")}</div><h2>목차</h2><div class="toc" id="toc">${tocHtml(s)}</div>`}
+ if(r.tab==="interview")return `<h2>목차</h2><div class="toc"><button class="sb" data-jumpin="q-essay">자소서 예상질문</button><button class="sb" data-jumpin="q-custom">학교 맞춤 · 추가 질문</button></div>`;
+ return ""}
 function vSide(r){const c=cur(),s=sch(c);return `<h1>면접·실연 허브</h1><p class="tag">사립고·자사고 국어 · 비고츠키 만능틀</p>
  <button class="sb" data-go="hub"${cp(r.v==="hub")}>${icon("hub")}학교 허브</button>
  <h2>학교</h2>${schools().map(x=>`<button class="sb" data-go="${esc(x.id)}-overview"${cp(r.sid===x.id)}><span class="dot"></span>${esc(x.name)}<small>${esc(dd(x.date))}</small></button>`).join("")}
  <button class="sb" data-addschool style="color:var(--chalk2)">＋ 학교 추가</button>
- <h2>${esc(s.name)}</h2>${TABS.map(([t,n])=>`<button class="sb" data-go="${esc(c)}-${t}"${cp(r.sid===c&&r.tab===t)}>${icon(t)}${n}</button>`).join("")}
- <h2>모든 학교</h2><button class="sb" data-go="common"${cp(r.v==="common")}>${icon("common")}공통 트랙</button><button class="sb" data-go="backup"${cp(r.v==="backup")}>${icon("backup")}백업·복원</button>
+ <h2>${esc(s.name)}</h2>${TABS.map(([t,n])=>`<button class="sb" data-go="${esc(c)}-${t}"${cp(r.sid===c&&r.tab===t)}>${icon(t)}${n}</button>`).join("")}${sideToc(r)}
+ <h2>모든 학교</h2><button class="sb" data-go="common"${cp(r.v==="common")}>${icon("common")}공통 트랙</button><button class="sb" data-go="sources"${cp(r.v==="sources")}>${icon("archive")}원문 자료</button><button class="sb" data-go="backup"${cp(r.v==="backup")}>${icon("backup")}백업·복원</button>
  <p id="sync">${col?"저장: 이 기기 + 내 계정(폰·PC 동기화)":"저장: 이 기기"}</p>`}
-function vBn(r){const c=cur();return [["hub","hub","학교"],["overview",c+"-overview","개요"],["archive",c+"-archive","아카이브"],["interview",c+"-interview","면접"],["demo",c+"-demo","실연"]].map(([k,h,l])=>`<a href="#${esc(h)}"${cp(k==="hub"?r.v==="hub":r.tab===k)}>${icon(k)}${l}</a>`).join("")+`<button data-tools="todo">${icon("tools")}도구</button>`}
+function vBn(r){const c=cur();return [["hub","hub","학교"],["overview",c+"-overview","개요"],["archive",c+"-archive","아카이브"],["interview",c+"-interview","면접"],["demo",c+"-demo","실연"]].map(([k,h,l])=>`<a href="#${esc(h)}"${cp(k==="hub"?r.v==="hub":r.tab===k)}>${icon(k)}${l}</a>`).join("")+`<button data-tools="pin">${icon("tools")}메모·고정</button>`}
 
 /* ================= 렌더 ================= */
 function render(){const r=route();if(r.sid&&r.sid!==get("cur","yc"))put("cur",r.sid,true);
  const s=sch(cur());let m;
- if(r.v==="hub")m=vHub();else if(r.v==="common")m=vCommon();else if(r.v==="backup")m=vBackup();
+ if(r.v==="hub")m=vHub();else if(r.v==="common")m=vCommon();else if(r.v==="backup")m=vBackup();else if(r.v==="sources")m=vSources();
  else{const x=sch(r.sid);m=schoolHead(x,r.tab)+({overview:vOverview,archive:vArchive,interview:vInterview,demo:vDemo}[r.tab])(x)}
  $("#ws").innerHTML=m;$("#sidein").innerHTML=vSide(r);$("#bn").innerHTML=vBn(r);$("#tools").innerHTML=vTools();
  $("#topchip").innerHTML=`${esc(s.short||s.name)} <b>${esc(dd(s.date))}</b> · 학교 바꾸기`;
- setTools(T.open);pending=false}
+ setTools(T.open);pending=false;if(jumpTo){const id=jumpTo;jumpTo=null;setTimeout(()=>{const el=document.getElementById(id);if(el){if(el.tagName==="DETAILS")el.open=true;const pd=el.parentElement?.closest("details");if(pd)pd.open=true;el.scrollIntoView({behavior:"smooth",block:"start"})}},40)}}
 function setTools(o){T.open=o;$("#tools").classList.toggle("open",o);$("#scrim").classList.toggle("on",o)}
-addEventListener("hashchange",()=>{T.open=false;render();window.scrollTo(0,0)});
+let jumpTo=null;
+addEventListener("hashchange",()=>{const j=jumpTo;T.open=false;render();if(!j)window.scrollTo(0,0)});
 
 /* ================= 이벤트 ================= */
 document.addEventListener("click",e=>{const t=e.target.closest("button,a");if(!t)return;const d=t.dataset;
  if(d.go){e.preventDefault();go(d.go);return}
  if("addschool" in d){if(location.hash.slice(1)==="hub"||!location.hash){showAdd=!showAdd;render()}else{showAdd=true;go("hub")}setTimeout(()=>$("#addcard")?.scrollIntoView({behavior:"smooth"}),60);return}
+ if(d.act!==undefined){const a=STEP_ACT[d.act],to=a.to(d.sid),k=stepKey(d.sid),st={...get(k,{})};if(!st[d.act]){st[d.act]=1;put(k,st,true)}jumpTo=to[1]||null;go(to[0]);if(a.tools)setTimeout(()=>{T.tab=a.tools;$("#tools").innerHTML=vTools();setTools(true)},120);return}
+ if(d.fb){askFb(d.fb);return}
+ if(d.pin){const sid=d.sid||cur(),P=getPins(sid),on=P.includes(d.pin);put(pinKey(sid),on?P.filter(x=>x!==d.pin):[...P,d.pin],true);$$(`[data-pin="${CSS.escape(d.pin)}"].pin`).forEach(b=>{b.setAttribute("aria-pressed",!on);b.textContent=on?"오른쪽에 고정":"고정됨"});$("#tools").innerHTML=vTools();if(!on&&innerWidth<1200){T.tab="pin";$("#tools").innerHTML=vTools()}return}
+ if(d.jumpin){const el=document.getElementById(d.jumpin);if(el){if(el.tagName==="DETAILS")el.open=true;el.scrollIntoView({behavior:"smooth",block:"start"})}return}
+ if(d.fbdel){put("fb:"+d.fbdel,get("fb:"+d.fbdel,[]).filter(x=>x.id!==d.id),true);const el=document.getElementById("fbw-"+d.fbdel);if(el)el.innerHTML=fbHtml(d.fbdel);updStat();return}
+ if(d.copyqa){const o=QREG[d.copyqa]||{q:""};const x=`[질문] ${o.q}\n\n[나의 답변]\n${get("a:"+d.copyqa,"")}`;const c=document.getElementById("cnt-"+d.copyqa);const done=m=>{if(c)c.textContent=m};try{navigator.clipboard.writeText(x).then(()=>done("복사했습니다. 채팅에 붙여 넣으면 피드백해 드립니다."),()=>done("복사가 막혀 있어요. 답변 칸을 길게 눌러 복사하세요."))}catch(er){done("복사가 막혀 있어요.")}return}
  if(d.step!==undefined){const k=stepKey(d.sid),st={...get(k,{})};st[d.step]=((st[d.step]||0)+1)%3;put(k,st);return}
  if(d.uldel){e.preventDefault();put(d.uldel,get(d.uldel,[]).filter(x=>x.id!==d.id));return}
  if(d.delschool){if(d.armed){put("schools",get("schools",[]).filter(x=>x.id!==d.delschool),true);if(get("cur")===d.delschool)put("cur","yc",true);go("hub")}else{d.armed="1";t.textContent="한 번 더 누르면 삭제됩니다"}return}
@@ -426,7 +664,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("button,a");if(!t
  if("closetools" in d){setTools(false);return}
  if(d.tt){T.tab=d.tt;$("#tools").innerHTML=vTools();return}
  if(d.dellog){put("logs",get("logs",[]).filter(l=>l.id!==d.dellog));return}
- if(d.jump){setTimeout(()=>{const el=$("#c-"+d.jump);if(el){el.open=true;el.scrollIntoView({behavior:"smooth"})}},80);return}
+ if(d.jump){e.preventDefault();if("reset" in d){A.q="";A.tag="all";A.view="cat"}jumpTo=d.jump;go((t.getAttribute("href")||"#common").slice(1));return}
  if(t.id==="bk-copy"){const x=JSON.stringify(S);$("#bk").value=x;const msg=m=>$("#bk-msg").textContent=m;try{navigator.clipboard.writeText(x).then(()=>msg("복사했습니다."),()=>msg("자동 복사가 막혀 있어요. 위 칸의 내용을 길게 눌러 복사하세요."))}catch(er){msg("자동 복사가 막혀 있어요. 위 칸의 내용을 길게 눌러 복사하세요.")}return}
  if(t.id==="bk-file"){const n=new Date();const fn=`면접실연_백업_${n.getFullYear()}${String(n.getMonth()+1).padStart(2,"0")}${String(n.getDate()).padStart(2,"0")}.json`;const data=JSON.stringify(S,null,1);const msg=m=>$("#bk-msg").textContent=m;
   if(window.claude?.use){claude.use("downloads").then(dl=>{if(!dl)throw 0;return dl.save({filename:fn,data})}).then(()=>msg("파일을 저장했습니다."),()=>msg("파일 저장이 취소되었거나 막혔습니다. '백업 내용 복사'를 쓰세요."));return}
@@ -441,11 +679,12 @@ document.addEventListener("change",e=>{const x=e.target;
  if(x.dataset.uk){put(x.dataset.uk,get(x.dataset.uk,[]).map(i=>i.id===x.dataset.id?{...i,done:x.checked}:i));return}
  if(x.id==="bk-in"&&x.files[0])x.files[0].text().then(restore)});
 document.addEventListener("input",e=>{const t=e.target;
+ if(t.dataset.ak){put("a:"+t.dataset.ak,t.value,true);const c=document.getElementById("cnt-"+t.dataset.ak);if(c)c.textContent=cnt(t.value)+" · 저장됨";clearTimeout(pinT);pinT=setTimeout(refreshPinPanel,600);return}
  if(t.dataset.mk){put("m:"+t.dataset.mk,t.value,true);const s=document.getElementById("ms-"+t.dataset.mk);if(s)s.textContent="저장됨 "+new Date().toLocaleTimeString("ko-KR",{hour:"2-digit",minute:"2-digit"});return}
- if(t.id==="aq"){A.q=t.value.trim();$("#alist").innerHTML=archList(sch(route().sid))}});
+ if(t.id==="aq"||t.id==="sq"){A.q=t.value.trim();const sc=sch(route().sid);$("#alist").innerHTML=archList(sc);const tc=$("#toc");if(tc)tc.innerHTML=tocHtml(sc);const o=$(t.id==="aq"?"#sq":"#aq");if(o)o.value=t.value}});
 document.addEventListener("focusout",e=>{if(e.target.dataset?.mk&&T.tab==="memo"&&!$("#tools").contains(e.target))setTimeout(()=>{$("#tools").innerHTML=vTools()},0);if(pending)setTimeout(()=>{const a=document.activeElement;if(!a||!a.matches("input,textarea,select"))render()},0)});
 document.addEventListener("submit",e=>{const f=e.target,k=f.dataset.form;if(!k)return;e.preventDefault();const v=Object.fromEntries(new FormData(f));
- if(k==="ul"){if(!v.t.trim())return;put(f.dataset.k,[...get(f.dataset.k,[]),{id:uid(),text:v.t.trim(),done:false}]);return}
+ if(k==="ul"){if(!v.t.trim())return;put(f.dataset.k,[...get(f.dataset.k,[]),{id:uid(),text:v.t.trim(),done:false}]);if(f.dataset.k.endsWith(":q"))setTimeout(()=>{const L=$$(".qa textarea[data-ak]");L[L.length-1]?.focus()},60);return}
  if(k==="item"){if(!v.h.trim())return;put("items:"+f.dataset.sid,[...get("items:"+f.dataset.sid,[]),{id:uid(),c:v.c,t:v.t,h:v.h.trim(),b:v.b.trim(),s:v.s.trim()}],true);A.add=false;render();return}
  if(k==="log"){put("logs",[...get("logs",[]),{id:uid(),school:cur(),date:v.date,work:v.work.trim(),board:v.board,min:v.min.trim(),fb:v.fb.trim()}]);return}
  if(k==="school"){const id=f.dataset.id;const rec={name:v.name.trim(),kind:v.kind,role:v.role,subject:v.subject.trim(),status:v.status,date:v.date,time:v.time,note:v.note};
@@ -454,6 +693,7 @@ document.addEventListener("submit",e=>{const f=e.target,k=f.dataset.form;if(!k)r
   else{if(!rec.name)return;const nid="s"+uid().replace(/[^a-z0-9]/g,"").slice(0,8);put("schools",[...get("schools",[]),{id:nid,short:"",...rec}],true);showAdd=false;put("cur",nid,true);go(nid+"-overview")}}});
 
 render();
+if(SAMPLE==="wait")claude.use("sample").then(f=>{SAMPLE=typeof f==="function"?f:null;refreshSlots()},()=>{SAMPLE=null;refreshSlots()});
 
 /* ================= 계정 동기화 (claude.ai에서 열 때) ================= */
 (async()=>{try{if(!window.claude?.use)return;const d=await claude.use("db");const u=await claude.use("user");if(!d||!u)return;const id=await u.id();if(!id)return;col=d.collection("data/users/"+id);
