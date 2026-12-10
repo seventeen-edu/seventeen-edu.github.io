@@ -519,7 +519,8 @@ try{S=JSON.parse(localStorage.getItem(LK)||"{}")||{}}catch(e){S={}}
 const get=(k,d)=>S[k]?S[k].v:d;
 let col=null,pending=false;const timers={};
 function persist(){try{localStorage.setItem(LK,JSON.stringify(S))}catch(e){}}
-function put(k,v,quiet){S[k]={v,t:Date.now()};persist();G.schedule();if(/^(ml:|items:|rec:|realq$)/.test(k)&&typeof R!=="undefined")R.schedule();
+function put(k,v,quiet){const prev=S[k]&&S[k].v;if(Array.isArray(prev)&&Array.isArray(v)){const now=new Set(v.map(x=>x&&x.id));const gone=prev.filter(x=>x&&x.id&&!now.has(x.id));if(gone.length){const d={...((S._del&&S._del.v)||{})};gone.forEach(x=>d[k+"|"+x.id]=Date.now());S._del={v:d,t:Date.now()}}}
+ S[k]={v,t:Date.now()};persist();G.schedule();if(typeof R!=="undefined")R.sschedule();if(/^(ml:|items:|rec:|realq$)/.test(k)&&typeof R!=="undefined")R.schedule();
   if(col){clearTimeout(timers[k]);timers[k]=setTimeout(()=>{col.doc(k).set({v:JSON.stringify(v),t:S[k].t}).catch(()=>{})},700)}
   if(!quiet)render()}
 if(!S.steps)S.steps={v:{0:2,2:1},t:0};
@@ -915,7 +916,7 @@ function vSources(){return `<p class="crumb"><a href="#hub">학교 허브</a> �
  <details class="c span" id="doc-notice" open><summary>채용 공고 원문 · 양정고 제2026-24호</summary><div class="bd"><p class="src" style="margin-top:0">받은 HWP 파일에서 본문을 옮겼습니다(지원서 양식 부분 제외).</p><p class="doc">${esc(NOTICE)}</p></div></details>
  <details class="c span" id="doc-essay"><summary>제출한 지원서 요약 · 자기소개서 (2026.12.2)</summary><div class="bd"><p class="src" style="margin-top:0">PDF에서 옮겼습니다. 연락처·주소·생년월일은 넣지 않았습니다. 이 페이지를 다른 사람과 공유할 때는 이 부분이 함께 보인다는 점에 유의하세요.</p><p class="doc">${esc(ESSAY)}</p></div></details></div>`}
 function vBackup(){return `<p class="crumb"><a href="#hub">학교 허브</a> › 백업·복원</p><div class="head"><h1 class="ttl">백업과 복원</h1><p class="lead">메모, 체크리스트, 실연 기록, 학교 정보가 모두 한 덩어리(JSON)로 저장됩니다. 다른 기기로 옮기거나 보관할 때 쓰세요.</p></div>
- <div class="g2">${gistCard()}${repoCard()}<div class="card"><h3>내보내기</h3><div class="bar"><button class="btn pri" id="bk-copy">백업 내용 복사</button><button class="btn" id="bk-file">파일로 저장</button></div><p class="src" style="margin:0">파일 저장이 막힌 화면에서는 복사한 내용을 메모 앱이나 메일에 붙여 두세요.</p></div>
+ <div class="g2">${repoCard()}${R.on()?"":gistCard()}<div class="card"><h3>내보내기</h3><div class="bar"><button class="btn pri" id="bk-copy">백업 내용 복사</button><button class="btn" id="bk-file">파일로 저장</button></div><p class="src" style="margin:0">파일 저장이 막힌 화면에서는 복사한 내용을 메모 앱이나 메일에 붙여 두세요.</p></div>
  <div class="card"><h3>불러오기</h3><div class="bar"><button class="btn" id="bk-load">붙여 넣은 내용으로 복원</button><label class="btn" for="bk-in">파일에서 불러오기</label><input type="file" id="bk-in" accept="application/json,.json,.txt" hidden></div><p class="src" style="margin:0">같은 항목은 더 최근에 저장한 쪽이 남습니다.</p></div>
  <div class="card span"><textarea id="bk" style="min-height:160px" placeholder="백업 내용이 여기 표시되거나, 복원할 내용을 붙여 넣습니다." aria-label="백업 내용"></textarea><p class="src" id="bk-msg" role="status"></p><p class="src" style="margin:0">저장 항목 ${Object.keys(S).length}개 · 저장 위치: ${col?"이 기기 + 내 계정":G.on()?"이 기기 + GitHub Gist":"이 기기(브라우저)"}</p></div></div>`}
 
@@ -930,7 +931,7 @@ function vTools(){const sid=cur(),s=sch(sid),yc=sid==="yc";const logs=get("logs"
   b=`<h4 style="margin:0 0 4px">고정한 예상질문</h4>${qs.length?qs.map(k=>{const q=qText(k);if(!q)return "";const k2=grpRep(k,sid);const a=get("a:"+k2,"").trim(),f=get("fb:"+k2,[]);return `<div class="pinc">${/:uq:/.test(k)?'<span class="b me">내가 등록</span>':'<span class="b ai">AI 예상</span>'}<h5 style="margin-top:4px">${esc(strip(q))}</h5><div class="pa">${a?esc(a.length>160?a.slice(0,160)+"…":a):"아직 답변 없음"}</div><div class="src">${f.length?"피드백 "+f.length+"회 · 최근 "+fmtT(f[0].t):"피드백 전"}</div><div class="row"><a class="btn sm" href="#${esc(qHref(k))}" data-jump="qa-${esc(k)}">답변하러 가기</a><button type="button" class="btn sm" data-pin="q:${esc(k)}" data-sid="${esc(sid)}">고정 해제</button></div></div>`}).join(""):`<p class="empty">질문 카드의 '오른쪽에 고정'을 누르면 여기 모입니다.</p>`}
   <h4 style="margin:16px 0 4px">고정한 자료</h4>${its.length?its.map(id=>{const x=IT.find(y=>y.id===id);if(!x)return "";return `<div class="pinc">${badge(x.t)}<h5 style="margin-top:4px">${x.h}</h5><div class="pa">${strip(x.b).slice(0,120)}</div><div class="row"><a class="btn sm" href="#${esc(sid)}-archive" data-jump="it-${esc(id)}" data-reset>자료로 가기</a><button type="button" class="btn sm" data-pin="i:${esc(id)}" data-sid="${esc(sid)}">고정 해제</button></div></div>`}).join(""):`<p class="empty">아카이브 자료의 '오른쪽에 고정'을 누르면 여기 모입니다.</p>`}
   <h4 style="margin:16px 0 0">내 메모</h4>${memoBox(yc?"i-1":sid+":ov",s.name+" 메모")}${memoBox("free","빠른 메모(모든 학교 공통)")}`}
- if(T.tab==="todo")b=`${yc?fixedList("todo2",YC_TODO):""}${userList("ul:"+sid+":todo","할 일 추가")}`;
+ if(T.tab==="todo")b=`${yc?fixedList("todo2",YC_TODO):""}${userList("ul:"+sid+":todo","할 일 추가")}<p class="src" id="todo-sync" style="margin-top:10px">${esc(syncLabel())}</p>${R.on()?"":`<p class="src" style="margin:0">다른 기기에서도 보려면 <a href="#backup" data-jump="repo-card">백업·복원 → 기기 간 동기화</a>를 한 번 연결하세요.</p>`}`;
  if(T.tab==="memo"){const M=memoLabels(sid).filter(([k])=>memoTxt(k));const C=COMMON.filter(c=>memoTxt(c.m));
   b=`<h4 style="margin:0 0 6px">${esc(s.name)} 메모 모아보기</h4>${M.length?M.map(([k,l])=>`<div class="log"><b>${esc(l)}</b>${nl(memoTxt(k))}</div>`).join(""):`<p class="empty">아직 없습니다. 각 화면의 '내 메모' 칸에 적으면 여기 모입니다.</p>`}<h4 style="margin:18px 0 6px">공통 트랙 메모</h4>${C.length?C.map(c=>`<div class="log"><b>${esc(c.h)}</b>${nl(memoTxt(c.m))}</div>`).join(""):`<p class="empty">아직 없습니다.</p>`}`}
  if(T.tab==="logs")b=`<form class="f" data-form="log"><input type="date" name="date" value="${today}" aria-label="날짜"><input name="work" placeholder="작품·단원" aria-label="작품·단원"><select name="board" aria-label="판서"><option>판서 있음</option><option>판서 없음</option></select><input name="min" inputmode="numeric" placeholder="시간(분)" aria-label="시간(분)"><textarea class="w" name="fb" placeholder="잘된 점 / 고칠 점 / 촬영 영상 위치" aria-label="피드백"></textarea><button class="btn pri w">기록 추가</button></form>${logs.length?logs.slice().reverse().map(l=>`<div class="log"><b>${esc(l.date)} · ${esc(l.work||"작품 미입력")} · ${esc(l.board)}${l.min?" · "+esc(l.min)+"분":""}</b>${nl(l.fb)}<div><button class="btn sm" data-dellog="${esc(l.id)}" style="margin-top:6px">삭제</button></div></div>`).join(""):`<p class="empty">아직 기록이 없습니다. 실연 후 첫 기록을 남겨 보세요.</p>`}`;
@@ -983,6 +984,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("button,a");if(!t
  if(d.attadd){const inp=document.getElementById("af-"+d.attadd);if(inp)inp.click();return}
  if(t.id==="rp-connect"){R.connect($("#rp-token").value.trim(),($("#rp-repo").value||"").trim());return}
  if(t.id==="rp-push"){R.push(true);return}
+ if(t.id==="rp-sync"){R.syncState();return}
  if(t.id==="rp-off"){R.off();return}
  if(d.timer!==undefined){const n=+d.timer;if(n>0)timerStart(n,d.tl||"");else{clearInterval(TM.id);TM.id=null;timerTick()}return}
  if(d.go){e.preventDefault();go(d.go);return}
@@ -1056,6 +1058,16 @@ document.addEventListener("submit",e=>{const f=e.target,k=f.dataset.form;if(!k)r
 
 /* ================= GitHub Gist 동기화 (GitHub Pages 등에서 열 때) ================= */
 const GK="prep-gist",GFILE="prep-data.json",GDESC="면접·실연 허브 동기화 (prep-sync)",GAPI="https://api.github.com";
+const isIdList=v=>Array.isArray(v)&&v.length>0&&v.every(x=>x&&typeof x==="object"&&"id" in x);
+function mergeState(o){let changed=0,localNewer=0;const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+ const ld=(S._del&&S._del.v)||{},rd=(o._del&&o._del.v)||{},D={...rd};for(const x in ld)D[x]=Math.max(ld[x],D[x]||0);const old=Date.now()-90*864e5;for(const x in D)if(D[x]<old)delete D[x];
+ if(!same(D,ld)){S._del={v:D,t:Date.now()};changed++}if(!same(D,rd))localNewer++;
+ for(const k in o){if(k==="_del")continue;const x=o[k];if(!x||typeof x!=="object"||!("v" in x))continue;const L=S[k];
+  if(L&&Array.isArray(L.v)&&Array.isArray(x.v)&&(isIdList(L.v)||isIdList(x.v))){const rn=(x.t||0)>(L.t||0),nw=rn?x.v:L.v,ol=rn?L.v:x.v;const ids=new Set(nw.map(i=>i&&i.id));
+   const M=[...nw.filter(i=>!(i&&i.id&&D[k+"|"+i.id])),...ol.filter(i=>i&&i.id&&!ids.has(i.id)&&!D[k+"|"+i.id])];const t=Math.max(x.t||0,L.t||0);
+   if(!same(M,L.v)){S[k]={v:M,t};changed++}else if((L.t||0)<t)S[k]={v:L.v,t};if(!same(M,x.v))localNewer++;continue}
+  if(!L||(x.t||0)>(L.t||0)){S[k]={v:x.v,t:x.t||0};changed++}}
+ for(const k in S){if(k==="_del")continue;if(!o[k]||(S[k].t||0)>(o[k].t||0))localNewer++}return {changed,localNewer}}
 const G={cfg:(()=>{try{return JSON.parse(localStorage.getItem(GK)||"null")}catch(e){return null}})(),busy:false,again:false,timer:null,last:0,err:"",
  on(){return !!(this.cfg&&this.cfg.token&&this.cfg.id)&&!col},
  save(){try{this.cfg?localStorage.setItem(GK,JSON.stringify(this.cfg)):localStorage.removeItem(GK)}catch(e){}},
@@ -1066,8 +1078,7 @@ const G={cfg:(()=>{try{return JSON.parse(localStorage.getItem(GK)||"null")}catch
  async readRemote(){const g=await this.api("/gists/"+this.cfg.id);const f=g.files&&g.files[GFILE];if(!f)return {};
   let txt=f.content;if(f.truncated&&f.raw_url){const r=await fetch(f.raw_url);txt=await r.text()}
   try{const o=JSON.parse(txt||"{}");return o&&typeof o==="object"&&!Array.isArray(o)?o:{}}catch(e){return {}}},
- merge(o){let changed=0,localNewer=0;for(const k in o){const x=o[k];if(x&&typeof x==="object"&&"v" in x&&(!S[k]||(x.t||0)>(S[k].t||0))){S[k]={v:x.v,t:x.t||0};changed++}}
-  for(const k in S){if(!o[k]||(S[k].t||0)>(o[k].t||0))localNewer++}return {changed,localNewer}},
+ merge(o){return mergeState(o)},
  async sync(manual){if(!this.on())return;if(this.busy){this.again=true;return}this.busy=true;clearTimeout(this.timer);this.status("동기화 중…");
   try{const remote=await this.readRemote();const {changed,localNewer}=this.merge(remote);
    if(changed){persist();const a=document.activeElement;if(a&&a.matches("input,textarea,select"))pending=true;else render()}
@@ -1154,7 +1165,7 @@ const R={cfg:(()=>{try{return JSON.parse(localStorage.getItem(RK)||"null")}catch
   if(r.status===404){const e=new Error("저장소 또는 파일을 찾을 수 없습니다. 저장소 이름과, 토큰에 이 저장소 권한을 줬는지 확인하세요.");e.code=404;throw e}
   if(r.status===401)throw new Error("토큰이 맞지 않거나 만료되었습니다. 새 토큰으로 다시 연결하세요.");
   if(r.status===403)throw new Error("토큰에 이 저장소의 Contents 읽기·쓰기 권한이 없습니다.");
-  if(!r.ok)throw new Error("GitHub 응답 오류 "+r.status);return raw?r.blob():r.json()},
+  if(!r.ok){const e=new Error("GitHub 응답 오류 "+r.status);e.code=r.status;throw e}return raw?r.blob():r.json()},
  async getFile(p){try{return await this.api("/contents/"+p)}catch(e){if(e.code===404)return null;throw e}},
  async getRaw(p){try{return await this.api("/contents/"+p,{},true)}catch(e){if(e.code===404)return null;throw e}},
  async putFile(p,b64,msg){const cur=await this.getFile(p);return this.api("/contents/"+p,{method:"PUT",body:JSON.stringify({message:msg,content:b64,...(cur&&cur.sha?{sha:cur.sha}:{})})})},
@@ -1173,27 +1184,41 @@ const R={cfg:(()=>{try{return JSON.parse(localStorage.getItem(RK)||"null")}catch
   catch(e){this.err=e.message||"네트워크 오류";this.status()}
   finally{this.busy=false;if(this.again){this.again=false;this.schedule(1500)}}},
  schedule(ms){if(!this.on())return;clearTimeout(this.timer);this.timer=setTimeout(()=>this.push(),ms||6000)},
+ stimer:null,sbusy:false,sagain:false,slast:0,serr:"",
+ async syncState(){if(!this.on())return;if(this.sbusy){this.sagain=true;return}this.sbusy=true;clearTimeout(this.stimer);this.sstatus("동기화 중…");
+  try{for(let i=0;i<3;i++){const f=await this.getFile("sync/state.json");let o={};
+    if(f){let txt="";if(f.content&&f.encoding==="base64")txt=ub64(f.content);else{const b=await this.getRaw("sync/state.json");txt=b?await b.text():""}try{o=JSON.parse(txt||"{}")||{}}catch(e){o={}}}
+    const {changed,localNewer}=mergeState(o);
+    if(changed){persist();const a=document.activeElement;if(a&&a.matches("input,textarea,select"))pending=true;else render()}
+    if(f&&!localNewer)break;
+    try{await this.api("/contents/sync/state.json",{method:"PUT",body:JSON.stringify({message:"기기 동기화",content:b64u(JSON.stringify(S)),...(f&&f.sha?{sha:f.sha}:{})})});break}
+    catch(e){if((e.code===409||e.code===422)&&i<2)continue;throw e}}
+   this.slast=Date.now();this.serr=""}
+  catch(e){this.serr=e.message||"네트워크 오류. 인터넷 연결을 확인하세요."}
+  finally{this.sbusy=false;this.sstatus();if(this.sagain){this.sagain=false;this.sschedule(1500)}}},
+ sschedule(ms){if(!this.on())return;clearTimeout(this.stimer);this.stimer=setTimeout(()=>this.syncState(),ms||4000);this.sstatus("변경 사항 올리는 중…")},
+ sstatus(t){const txt=t||syncLabel();const a=$("#sync");if(a)a.textContent=txt;const b=$("#rp-sync-status");if(b)b.textContent=txt;const c=$("#todo-sync");if(c)c.textContent=txt},
  async connect(token,repo){const msg=m=>{const el=$("#rp-msg");if(el)el.textContent=m};if(!token){msg("토큰을 붙여 넣어 주세요.");return}repo=repo||RDEF;if(!/^[\w.-]+\/[\w.-]+$/.test(repo)){msg("저장소는 '계정/이름' 모양으로 적어 주세요.");return}
-  this.cfg={token,repo};msg("확인 중…");try{const info=await this.api("");if(!info.private){this.cfg=null;msg("공개 저장소입니다. 메모가 공개되므로 비공개 저장소만 연결할 수 있습니다.");return}this.save();await this.push(true);render();const el=$("#rp-msg");if(el)el.textContent=this.err||"연결했습니다. 메모·자료를 바꾸면 몇 초 뒤 자동으로 올라갑니다."}
+  this.cfg={token,repo};msg("확인 중…");try{const info=await this.api("");if(!info.private){this.cfg=null;msg("공개 저장소입니다. 메모가 공개되므로 비공개 저장소만 연결할 수 있습니다.");return}this.save();await this.syncState();await this.push(true);render();const el=$("#rp-msg");if(el)el.textContent=this.serr||this.err||"연결했습니다. 이 기기의 기록을 다른 기기와 맞췄고, 앞으로 바꾸는 내용은 몇 초 뒤 자동으로 올라갑니다."}
   catch(e){this.cfg=null;this.save();msg(e.message||"연결하지 못했습니다.")}},
- off(){clearTimeout(this.timer);this.cfg=null;this.save();this.err="";render()},
+ off(){clearTimeout(this.timer);clearTimeout(this.stimer);this.cfg=null;this.save();this.err="";this.serr="";render()},
  status(t){const b=$("#rp-status");if(b)b.textContent=t||this.label()},
  label(){if(!this.on())return "꺼짐";if(this.err)return "오류: "+this.err;return "켜짐"+(this.last?" · 마지막 전송 "+new Date(this.last).toLocaleTimeString("ko-KR",{hour:"2-digit",minute:"2-digit"}):"")+" · 반영됨 "+Object.keys(this.refl||{}).length+"개"}};
-function repoCard(){const on=R.on();return `<div class="card span" id="repo-card"><h3>Claude에게 메모 전달 · 비공개 저장소 ${on?'<span class="b ok">켜짐</span>':""}</h3>
- ${on?`<p id="rp-status" role="status">${esc(R.label())}</p><p class="src">저장소 ${esc(R.cfg.repo)} · 메모(여러 개), 내가 추가한 자료·첨부파일, <b>답변 녹음</b>이 자동으로 올라갑니다. 채팅에서 <b>"메모 반영"</b>이라고 하면 메모를 사이트 본문에 정리하고, <b>"녹음 전사"</b>라고 하면 녹음을 받아 적어 각 질문의 답변 칸에 넣습니다(답변 칸이 비어 있을 때만 자동으로, 이미 쓴 답이 있으면 '답변 칸에 넣기' 버튼으로).</p><div class="bar"><button class="btn pri" id="rp-push">지금 보내기</button><button class="btn" id="rp-off">이 기기에서 끊기</button></div>`
- :`<p>메모를 Claude가 읽어 사이트에 반영하려면 기기마다 처음 한 번 연결하세요(동기화용 Gist 토큰과는 다른 토큰입니다).</p><ol><li><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub 새 토큰(Fine-grained) 만들기</a>를 엽니다.</li><li>Token name은 <b>prep-memo</b>, Expiration은 원하는 기간.</li><li>Repository access에서 <b>Only select repositories</b> → <b>${RDEF}</b>를 고릅니다.</li><li>Permissions → Repository permissions → <b>Contents</b>를 <b>Read and write</b>로 바꿉니다(다른 권한은 그대로).</li><li>맨 아래 <b>Generate token</b> → 나온 토큰(github_pat_로 시작)을 아래에 붙여 넣고 연결.</li></ol>
+function repoCard(){const on=R.on();return `<div class="card span" id="repo-card"><h3>기기 간 동기화 + Claude 전달 · 비공개 저장소 <span class="b ok">추천</span> ${on?'<span class="b ok">켜짐</span>':""}</h3>
+ ${on?`<p id="rp-sync-status" role="status"><b>${esc(syncLabel())}</b></p><p class="src" style="margin-top:0">답변·메모·<b>할 일</b>·고정·실제 질문·실연 기록 등 <b>이 사이트의 모든 기록</b>을 저장소의 sync/state.json으로 기기끼리 맞춥니다. 바꾸면 4초 뒤 올라가고, 페이지를 열거나 다시 볼 때와 1분마다 다른 기기의 내용을 불러옵니다. 목록(할 일·메모·자료)은 두 기기에서 따로 추가해도 합쳐지고, 지운 항목은 다른 기기에서도 지워집니다. 같은 답변 칸을 두 기기에서 동시에 고치면 나중에 고친 쪽이 남습니다.</p><div class="bar"><button class="btn pri" id="rp-sync">지금 동기화</button></div><p id="rp-status" role="status">Claude 전달: ${esc(R.label())}</p><p class="src">저장소 ${esc(R.cfg.repo)} · 메모(여러 개), 내가 추가한 자료·첨부파일, <b>답변 녹음</b>이 자동으로 올라갑니다. 채팅에서 <b>"메모 반영"</b>이라고 하면 메모를 사이트 본문에 정리하고, <b>"녹음 전사"</b>라고 하면 녹음을 받아 적어 각 질문의 답변 칸에 넣습니다(답변 칸이 비어 있을 때만 자동으로, 이미 쓴 답이 있으면 '답변 칸에 넣기' 버튼으로).</p><div class="bar"><button class="btn pri" id="rp-push">지금 보내기</button><button class="btn" id="rp-off">이 기기에서 끊기</button></div>`
+ :`<p><b>PC·휴대폰에서 같은 기록(할 일·답변·메모)을 보려면</b> 기기마다 처음 한 번 연결하세요. 같은 연결로 메모·녹음이 Claude에게도 전달됩니다. 한 번 만든 토큰을 메모 앱에 적어 두고 다른 기기에서도 붙여 넣으면 됩니다.</p><ol><li><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub 새 토큰(Fine-grained) 만들기</a>를 엽니다.</li><li>Token name은 <b>prep-memo</b>, Expiration은 원하는 기간.</li><li>Repository access에서 <b>Only select repositories</b> → <b>${RDEF}</b>를 고릅니다.</li><li>Permissions → Repository permissions → <b>Contents</b>를 <b>Read and write</b>로 바꿉니다(다른 권한은 그대로).</li><li>맨 아래 <b>Generate token</b> → 나온 토큰(github_pat_로 시작)을 아래에 붙여 넣고 연결.</li></ol>
  <div class="bar"><input id="rp-token" type="password" autocomplete="off" placeholder="github_pat_… 토큰" aria-label="저장소 토큰" style="flex:1;min-width:200px"><input id="rp-repo" value="${RDEF}" aria-label="저장소" style="width:200px"><button class="btn pri" id="rp-connect">연결</button></div>`}
  <p class="src" id="rp-msg" role="status"></p><p class="src" style="margin:0">비공개 저장소라 나와 Claude(이 대화)만 읽습니다. 다만 Claude가 사이트 본문에 반영한 내용은 공개 사이트에 보입니다. 토큰은 이 저장소 하나에만 쓰이고 이 기기에만 저장됩니다.</p></div>`}
-function syncLabel(){if(col)return "저장: 이 기기 + 내 계정(폰·PC 동기화)";if(!G.on())return "저장: 이 기기";if(G.err)return "동기화 오류: "+G.err;
+function syncLabel(){if(typeof R!=="undefined"&&R.on()){if(R.serr)return "동기화 오류: "+R.serr;return "저장: 이 기기 + 비공개 저장소(기기 간 동기화)"+(R.slast?" · 마지막 동기화 "+new Date(R.slast).toLocaleTimeString("ko-KR",{hour:"2-digit",minute:"2-digit"}):"")}if(col)return "저장: 이 기기 + 내 계정(폰·PC 동기화)";if(!G.on())return "저장: 이 기기";if(G.err)return "동기화 오류: "+G.err;
  return "저장: 이 기기 + GitHub"+(G.last?" · 마지막 동기화 "+new Date(G.last).toLocaleTimeString("ko-KR",{hour:"2-digit",minute:"2-digit"}):"")}
 function gistCard(){if(col)return `<div class="card span"><h3>기기 간 동기화</h3><p class="src" style="margin:0">이 화면은 Claude 계정으로 이미 동기화됩니다.</p></div>`;
  if(G.on())return `<div class="card span"><h3>기기 간 동기화 · GitHub Gist <span class="b ok">켜짐</span></h3><p id="gs-status" role="status">${esc(syncLabel())}</p><p class="src">계정 ${esc(G.cfg.user||"")} · 입력하면 몇 초 뒤 자동으로 올라가고, 페이지를 열거나 다시 볼 때 다른 기기의 내용을 불러옵니다. 같은 항목을 두 기기에서 고치면 나중에 고친 쪽이 남습니다.</p><div class="bar"><button class="btn pri" id="gs-now">지금 동기화</button><button class="btn" id="gs-off">이 기기에서 동기화 끄기</button></div><p class="src" style="margin:0">공용 PC에서는 다 쓴 뒤 꼭 '동기화 끄기'를 누르세요. 토큰이 이 브라우저에 저장되어 있습니다.</p></div>`;
- return `<div class="card span"><h3>기기 간 동기화 · GitHub Gist</h3><p>PC·휴대폰 어디서든 같은 답변과 메모를 보려면 기기마다 처음 한 번 연결하세요.</p>
+ return `<div class="card span"><h3>다른 방법: GitHub Gist 동기화</h3><p>위 비공개 저장소 연결을 쓰면 필요 없습니다. 저장소 토큰을 만들기 어려울 때만 쓰세요.</p>
  <ol><li><a href="https://github.com/settings/tokens/new?scopes=gist&amp;description=prep-sync" target="_blank" rel="noopener">GitHub 토큰 만들기</a>를 엽니다(GitHub 로그인 필요). 'gist'만 체크되어 있는지 확인합니다.</li><li>Expiration(만료)은 원하는 기간으로 고르고 맨 아래 <b>Generate token</b>을 누릅니다.</li><li>나온 토큰(ghp_로 시작)을 복사해 아래에 붙여 넣고 <b>연결</b>을 누릅니다. 토큰은 한 번만 보이니 메모 앱에 따로 적어 두면 다른 기기에서도 씁니다.</li></ol>
  <div class="bar"><input id="gs-token" type="password" autocomplete="off" placeholder="ghp_… 토큰 붙여 넣기" aria-label="GitHub 토큰" style="flex:1;min-width:200px"><button class="btn pri" id="gs-connect">연결</button></div>
  <p class="src" id="gs-msg" role="status"></p><p class="src" style="margin:0">데이터는 내 GitHub 계정의 비공개(secret) Gist 하나에 저장됩니다. 검색·목록에는 나오지 않지만 주소를 아는 사람은 볼 수 있습니다. 토큰은 Gist 권한만 있어 저장소에는 손댈 수 없습니다.</p></div>`}
 (function(){let n=0;for(const k of Object.keys(S)){if(!k.startsWith("m:"))continue;const v=S[k].v;if(typeof v==="string"&&v.trim()){const mk=k.slice(2),L=(S["ml:"+mk]&&S["ml:"+mk].v)||[];S["ml:"+mk]={v:[...L,{id:uid(),text:v.trim(),t:S[k].t||Date.now()}],t:Date.now()};S[k]={v:"",t:Date.now()};n++}}if(n)persist()})();
-if(R.on()){R.push();document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")R.pullRefl().catch(()=>{})})}
+if(R.on()){R.syncState().then(()=>R.push());document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){R.syncState();R.pullRefl().catch(()=>{})}else if(R.stimer){clearTimeout(R.stimer);R.syncState()}});setInterval(()=>{if(R.on()&&document.visibilityState==="visible")R.syncState()},60000)}
 G.sync();document.addEventListener("visibilitychange",()=>{if(!G.on())return;if(document.visibilityState==="visible")G.sync();else if(G.timer){clearTimeout(G.timer);G.sync()}});setInterval(()=>{if(G.on()&&document.visibilityState==="visible")G.sync()},60000);
 render();
 if(SAMPLE==="wait")claude.use("sample").then(f=>{SAMPLE=typeof f==="function"?f:null;refreshSlots()},()=>{SAMPLE=null;refreshSlots()});
