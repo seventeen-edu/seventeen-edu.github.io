@@ -158,6 +158,13 @@ th{font-size:13px;color:var(--mute);font-weight:600}
 .fbc .fh{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--red);font-weight:700;margin-bottom:4px;white-space:normal}
 .al{font-size:13px;color:var(--ok);font-weight:700;display:block;margin-bottom:4px}
 .qbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}.qbar .cnt{font-size:13px;color:var(--mute);margin-right:auto}
+.b.ai{background:transparent;border:1px solid var(--mute);color:var(--mute);padding:0 6px}
+.b.me{background:var(--board);color:var(--chalk)}
+.qa.mine{border-left:4px solid var(--board)}.qa.ai{border-left:4px solid var(--line)}
+:root[data-theme=dark] .b.me{background:#3d6d5d}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .b.me{background:#3d6d5d}}
+#qwrap[data-qf=ai] .qa.mine,#qwrap[data-qf=mine] .qa.ai{display:none}
+.qh .row{margin:2px 0 4px}
 .toc{display:flex;flex-direction:column;gap:2px;margin-top:2px}
 .toc .sb{min-height:36px;font-size:14px;padding:6px 10px}
 .sfil{display:flex;flex-wrap:wrap;gap:6px;padding:4px 6px 0}
@@ -450,7 +457,7 @@ const STEP_ACT=[
  {d:"아카이브 읽고 직접 확인 항목 지우기",to:id=>[id+"-archive"]},
  {d:"공통 트랙에서 비고츠키 교직관 정리",to:()=>["common","c-vyg"]},
  {d:"자소서 예상질문에 답하고 피드백 받기",to:id=>[id+"-interview","q-essay"]},
- {d:"맞춤·공통 질문에 답하고 피드백 받기",to:id=>[id+"-interview","q-custom"]},
+ {d:"질문 등록하고 맞춤·공통 질문에 답하기",to:id=>[id+"-interview","q-add"]},
  {d:"수업 운영방식·나만의 툴 정리",to:()=>["common","c-tool"]},
  {d:"수업 공통 가치관 정리",to:()=>["common","c-dv"]},
  {d:"도입·전개·마무리 요소 정리",to:()=>["common","c-flow"]},
@@ -522,7 +529,7 @@ function fbHtml(k){const F=get("fb:"+k,[]);let h="";
  if(F.length){const f=F[0];const ch=f.ans!==get("a:"+k,"");h+=`<div class="fbc"><div class="fh">면접관 피드백 · ${fmtT(f.t)}${ch?' <span class="src">· 이 피드백 뒤에 답변을 고쳤습니다</span>':""}<button class="btn sm" data-fbdel="${esc(k)}" data-id="${esc(f.id)}" style="margin-left:auto">피드백 지우기</button></div>${esc(f.text)}</div>`;
   if(F.length>1)h+=`<details class="hint"><summary>이전 피드백 ${F.length-1}개</summary>${F.slice(1).map(x=>`<div class="fbc"><div class="fh">${fmtT(x.t)} · 그때 답변: ${esc(String(x.ans).slice(0,36))}…</div>${esc(x.text)}</div>`).join("")}</details>`}
  return h}
-function qa(k,q,o){QREG[k]={q:strip(q),...o};const a=get("a:"+k,"");return `<article class="qa" id="qa-${esc(k)}"><div class="qh">${o.tag?`<span class="src">${esc(o.tag)}</span>`:""}<h4>${q}</h4>${o.why||o.hint?`<details class="hint"><summary>평가 의도 · 답변 재료</summary><p class="src" style="margin:0 0 6px">${o.why?"평가 의도: "+esc(o.why)+"<br>":""}${o.hint?"답변 재료: "+esc(o.hint):""}</p></details>`:""}${pinBtn(o.sid||cur(),"q:"+k)}${o.del?`<button type="button" class="btn sm" data-uldel="${esc(o.del)}" data-id="${esc(o.id)}">질문 삭제</button>`:""}</div>
+function qa(k,q,o){QREG[k]={q:strip(q),...o};const a=get("a:"+k,"");return `<article class="qa ${o.mine?"mine":"ai"}" id="qa-${esc(k)}"><div class="qh">${o.mine?'<span class="b me">내가 등록</span>':'<span class="b ai">AI 예상</span>'} ${o.tag?`<span class="src">${esc(o.tag)}</span>`:""}<h4>${q}</h4>${o.why||o.hint?`<details class="hint"><summary>평가 의도 · 답변 재료</summary><p class="src" style="margin:0 0 6px">${o.why?"평가 의도: "+esc(o.why)+"<br>":""}${o.hint?"답변 재료: "+esc(o.hint):""}</p></details>`:""}${pinBtn(o.sid||cur(),"q:"+k)}${o.del?`<button type="button" class="btn sm" data-uqedit="${esc(o.del)}" data-id="${esc(o.id)}">질문 수정</button> <button type="button" class="btn sm" data-uldel="${esc(o.del)}" data-id="${esc(o.id)}">질문 삭제</button>`:""}</div>
  <div class="ans"><div id="fbw-${esc(k)}">${fbHtml(k)}</div><label class="al" for="a-${esc(k)}">나의 답변</label><textarea id="a-${esc(k)}" data-ak="${esc(k)}" placeholder="결론 → 근거·사례 → 다짐 순서로, 1분 분량(약 250~350자)">${esc(a)}</textarea><div class="qbar"><span class="cnt" id="cnt-${esc(k)}">${cnt(a)}</span>${fbBtn(k)}</div></div></article>`}
 function schoolCtx(s){if(s.id==="yc")return "학교법인 양정의숙 자율형사립고 양정고등학교(서울 목동). 1905년 엄주익이 교육구국 정신으로 양정의숙 설립. 창학정신 몽이양정(『주역』 몽괘 '蒙以養正 聖功也': 어리고 깨이지 않았을 때 바름을 기름). 손기정 등 동문, 예절 기반 인성교육. 2026학년도 신입생 모집 미달(0.86:1) 보도. 공고 인재상: 명문 사학 발전에 기여할 수업지도 능력, 학생지도 열정, 책무성. 응시자격 첫 줄: 건학이념을 실현하기에 적합한 자. 채용: 2027학년도 기간제교사 국어(1년 계약), 7배수 2차 수업실연·면접. 지원자: 교육학 주전공·국어교육 복수전공 졸업 예정 신규, 학원 국어 강사 경력 약 2년, 자소서에서 비고츠키 근접발달영역을 교직관으로 제시.";
  return `${s.name}(${s.kind}) ${s.role} ${s.subject||""} 채용. 상태: ${s.status}. 메모: ${s.note||"없음"}`}
@@ -568,15 +575,30 @@ function slotBusy(k,b){const x=document.querySelector(`[data-fb="${CSS.escape(k)
 function refreshSlots(){$$("[data-fbslot]").forEach(el=>{const t=document.createElement("span");t.innerHTML=fbBtn(el.dataset.fbslot);el.replaceWith(t.firstElementChild)})}
 function qStat(keys){const a=keys.filter(k=>get("a:"+k,"").trim()).length,f=keys.filter(k=>get("fb:"+k,[]).length).length;return `답변 ${a}/${keys.length} · 피드백 받은 질문 ${f}`}
 function updStat(){const el=$("#qstat");if(el)el.textContent=qStat(Object.keys(QREG).filter(k=>document.getElementById("qa-"+k)))}
+let QF="all";
+const GRP={essay:"자소서 예상질문",school:"학교 맞춤 질문",common:"공통 질문(모든 학교)"};
+const uqKey=(sid,g)=>g==="common"?"ul:common:q":"ul:"+sid+":q";
+function uqList(sid,g){const k=uqKey(sid,g);return get(k,[]).filter(x=>g==="common"||(x.grp||"school")===g).map(x=>qa((g==="common"?"common":sid)+":uq:"+x.id,esc(x.text),{mine:true,tag:x.src?"근거: "+x.src:"",why:x.why||"",sid,del:k,id:x.id}))}
+function qForm(sid,def){return `<form class="f" data-form="uq" data-sid="${esc(sid)}"><div class="w"><label class="l" for="uq-t">예상 질문</label><textarea id="uq-t" name="t" required style="min-height:64px" placeholder="예: 수업 중 계속 휴대폰을 보는 학생이 있다면 어떻게 하겠습니까?"></textarea></div>
+ <div><label class="l" for="uq-g">넣을 곳</label><select id="uq-g" name="g">${Object.entries(GRP).map(([k,v])=>`<option value="${k}"${k===def?" selected":""}>${v}</option>`).join("")}</select></div>
+ <div><label class="l" for="uq-s">근거(선택)</label><input id="uq-s" name="src" placeholder="자소서 문장, 면접 후기 등"></div>
+ <div class="w"><label class="l" for="uq-w">질문 의도 메모(선택)</label><input id="uq-w" name="why" placeholder="면접관이 이 질문으로 보려는 것"></div>
+ <div class="w row"><button class="btn pri">질문 등록</button><span class="src" style="align-self:center">등록한 질문에는 '내가 등록' 표시가 붙고, 바로 답변·피드백을 받을 수 있습니다.</span></div></form>`}
+const qSec=(id,title,list,empty)=>`<details class="c" id="${id}" open style="margin-top:14px"><summary>${title} <span class="n">${list.length}</span></summary><div class="bd">${list.length?`<div class="qas">${list.join("")}</div>`:`<p class="empty">${empty}</p>`}</div></details>`;
 function vInterview(s){const yc=s.id==="yc";for(const k in QREG)delete QREG[k];
- const essay=yc?YC_Q.map((r,i)=>qa("yc:essay:"+i,esc(r[1]),{tag:r[0],why:r[2],hint:r[3],sid:s.id})):[];
- const custom=(yc?YC_ITEMS.filter(x=>x.c==="qs"):[]).map((x,i)=>qa("yc:qs:"+i,x.h,{tag:"학교 맞춤 질문",hint:strip(x.b),sid:s.id}));
- const uk="ul:"+s.id+":q";const uq=get(uk,[]).map(x=>qa(s.id+":uq:"+x.id,esc(x.text),{tag:"내가 추가한 질문",sid:s.id,del:uk,id:x.id}));
- const keys=Object.keys(QREG);
- return `<div class="note" style="margin-top:0">질문 아래에 <b>나의 답변</b>을 쓰고 <b>면접관 피드백 받기</b>를 누르세요. 답변은 그대로 남고, 피드백은 답변 위에 쌓입니다(이전 피드백도 보관). <span id="qstat">${qStat(keys)}</span></div>
- <details class="c" id="q-essay" open><summary>자소서 예상질문 <span class="n">${essay.length}</span></summary><div class="bd">${yc?`<p class="src" style="margin-top:0">근거: ${srcHtml("제출한 지원서·자기소개서(2026.12.2)")}와 ${srcHtml("공고 원문")}. 질문은 모두 ${badge("inf")} 예상입니다.</p><div class="note"><b>자소서 점검</b><br>① 몽이양정 풀이는 원뜻(어리고 깨이지 않았을 때 바름을 기른다)을 먼저 말하기.<br>② 학원 경력 "약 2년" ↔ 지원서 기간 2024.9~2026.11(약 2년 2개월). 숫자를 물으면 정확히.<br>③ 비고츠키를 직접 언급했으니 이론 꼬리질문(ZPD 정의, 비계 개념의 출처, 피아제와의 차이)은 반드시 대비.</div><div class="qas">${essay.join("")}</div>`:`<p class="empty">이 학교에 낸 자소서를 붙여 넣어 주시면 문장별 예상질문을 뽑아 이곳에 쌓습니다.</p>`}${memoBox(yc?"i-3":s.id+":essay","자소서 메모")}</div></details>
- <details class="c" id="q-custom" open style="margin-top:14px"><summary>학교 맞춤 · 내가 추가한 질문 <span class="n">${custom.length+uq.length}</span></summary><div class="bd"><div class="qas">${custom.join("")}${uq.join("")}</div><form class="row" data-form="ul" data-k="${esc(uk)}" style="margin-top:12px"><input name="t" placeholder="예상 질문 추가" aria-label="예상 질문 추가"><button class="btn">질문 추가</button></form>${memoBox(s.id+":indiv","맞춤 질문 메모")}</div></details>
- <div class="card" style="margin-top:14px"><h3>공통 트랙과 연결</h3><p class="src" style="margin:0">모든 학교에 쓰는 답변은 공통 트랙에 쌓입니다.</p>${commonLinks("면접")}</div>`}
+ const essay=(yc?YC_Q.map((r,i)=>qa("yc:essay:"+i,esc(r[1]),{tag:r[0],why:r[2],hint:r[3],sid:s.id})):[]).concat(uqList(s.id,"essay"));
+ const custom=(yc?YC_ITEMS.filter(x=>x.c==="qs"):[]).map((x,i)=>qa("yc:qs:"+i,x.h,{tag:"학교 맞춤",hint:strip(x.b),sid:s.id})).concat(uqList(s.id,"school"));
+ const com=uqList(s.id,"common");
+ const keys=Object.keys(QREG),mine=keys.filter(k=>QREG[k].mine).length;
+ return `<div class="card" id="q-add"><h3>예상질문 등록</h3>${qForm(s.id,"school")}</div>
+ <div class="note">질문 아래에 <b>나의 답변</b>을 쓰고 <b>면접관 피드백 받기</b>를 누르세요. 답변은 그대로 남고 피드백은 답변 위에 쌓입니다. <span id="qstat">${qStat(keys)}</span></div>
+ <div class="bar" role="group" aria-label="질문 출처로 보기"><span class="src">보기:</span>${[["all","전체",keys.length],["ai","AI 예상",keys.length-mine],["mine","내가 등록",mine]].map(([k,l,n])=>`<button class="btn sm" data-qf="${k}" aria-pressed="${QF===k}">${l} ${n}</button>`).join("")}</div>
+ <div id="qwrap" data-qf="${QF}">
+ <details class="c" id="q-essay" open><summary>자소서 예상질문 <span class="n">${essay.length}</span></summary><div class="bd">${yc?`<p class="src" style="margin-top:0">AI 예상 질문의 근거: ${srcHtml("제출한 지원서·자기소개서(2026.12.2)")}와 ${srcHtml("공고 원문")}. 자료를 바탕으로 한 ${badge("inf")}입니다.</p><div class="note"><b>자소서 점검</b><br>① 몽이양정 풀이는 원뜻(어리고 깨이지 않았을 때 바름을 기른다)을 먼저 말하기.<br>② 학원 경력 "약 2년" ↔ 지원서 기간 2024.9~2026.11(약 2년 2개월). 숫자를 물으면 정확히.<br>③ 비고츠키를 직접 언급했으니 이론 꼬리질문(ZPD 정의, 비계 개념의 출처, 피아제와의 차이)은 반드시 대비.</div>`:""}${essay.length?`<div class="qas">${essay.join("")}</div>`:`<p class="empty">아직 없습니다. 이 학교에 낸 자소서를 주시면 AI 예상질문을 뽑고, 위 등록 칸에서 직접 넣을 수도 있습니다.</p>`}${memoBox(yc?"i-3":s.id+":essay","자소서 메모")}</div></details>
+ ${qSec("q-custom","학교 맞춤 질문",custom,"아직 없습니다. 위 등록 칸에서 '학교 맞춤 질문'으로 넣어 보세요.")}
+ ${qSec("q-common","공통 질문(모든 학교)",com,"아직 없습니다. 여기 넣은 질문은 모든 학교의 면접 탭과 공통 트랙에 함께 나옵니다.")}
+ </div>${memoBox(s.id+":indiv","질문 전체 메모")}
+ <div class="card" style="margin-top:14px"><h3>공통 트랙과 연결</h3>${commonLinks("면접")}</div>`}
 function vDemo(s){const yc=s.id==="yc";const n=get("logs",[]).filter(l=>(l.school||"yc")===s.id).length;return `<div class="g2">
  <div class="card"><h3>이 학교 실연 조건</h3>${yc?`<div class="note">${badge("chk")} 실연 시간, 범위(교과서·수특·지정 작품), 판서 여부, 준비 시간, 학생 역할 여부. 1차 합격 통보문을 확인하고 아래에 적어 주세요.</div>`:""}${memoBox(s.id+":cond","실연 조건 메모")}</div>
  <div class="card"><h3>이 학교용 실연 설계</h3><p class="src" style="margin:0">공통 틀을 이 학교 조건에 맞춘 지도안·발문.</p>${memoBox(s.id+":plan","실연 설계 메모")}</div>
@@ -584,8 +606,8 @@ function vDemo(s){const yc=s.id==="yc";const n=get("logs",[]).filter(l=>(l.schoo
  <div class="card"><h3>공통 트랙과 연결</h3>${commonLinks("실연")}</div></div>`}
 
 /* ================= 화면: 공통·백업 ================= */
-function vCommon(){for(const k in QREG)delete QREG[k];const cq=get("ul:common:q",[]).map(x=>qa("common:uq:"+x.id,esc(x.text),{tag:"공통 질문",sid:cur(),del:"ul:common:q",id:x.id})).join("");return `<p class="crumb"><a href="#hub">학교 허브</a> › 공통 트랙</p><div class="head"><h1 class="ttl">공통 트랙</h1><p class="lead">어느 학교 면접·실연에도 쓰는 교직관, 공통 질문, 수업 설계를 쌓는 곳입니다.</p></div>
- ${["면접","실연"].map(g=>`<h2 style="font-size:18px;margin:20px 0 10px">${g==="면접"?"면접 공통":"수업실연 공통"}</h2><div class="g2">${COMMON.filter(c=>c.g===g).map(c=>`<details class="c" id="c-${c.id}"${get("m:"+c.m,"").trim()||c.id==="vyg"||c.id==="flow"?" open":""}><summary>${c.h}</summary><div class="bd">${c.x}${c.id==="cq"?`<div class="qas">${cq}</div><form class="row" data-form="ul" data-k="ul:common:q" style="margin-top:12px"><input name="t" placeholder="공통 질문 추가 (예: 교사가 된다면 가장 먼저 하고 싶은 일은?)" aria-label="공통 질문 추가"><button class="btn">질문 추가</button></form>`:""}${memoBox(c.m)}</div></details>`).join("")}</div>`).join("")}`}
+function vCommon(){for(const k in QREG)delete QREG[k];const cq=uqList(cur(),"common").join("");return `<p class="crumb"><a href="#hub">학교 허브</a> › 공통 트랙</p><div class="head"><h1 class="ttl">공통 트랙</h1><p class="lead">어느 학교 면접·실연에도 쓰는 교직관, 공통 질문, 수업 설계를 쌓는 곳입니다.</p></div>
+ ${["면접","실연"].map(g=>`<h2 style="font-size:18px;margin:20px 0 10px">${g==="면접"?"면접 공통":"수업실연 공통"}</h2><div class="g2">${COMMON.filter(c=>c.g===g).map(c=>`<details class="c" id="c-${c.id}"${get("m:"+c.m,"").trim()||c.id==="vyg"||c.id==="flow"?" open":""}><summary>${c.h}</summary><div class="bd">${c.x}${c.id==="cq"?`<div class="qas">${cq}</div><div class="card" style="margin-top:12px"><h3>공통 질문 등록</h3>${qForm(cur(),"common")}</div>`:""}${memoBox(c.m)}</div></details>`).join("")}</div>`).join("")}`}
 function vSources(){return `<p class="crumb"><a href="#hub">학교 허브</a> › 원문 자료</p><div class="head"><h1 class="ttl">원문 자료</h1><p class="lead">아카이브의 출처를 누르면 이곳의 원문이나 외부 원문으로 이동합니다.</p></div>
  <div class="g2"><div class="card span"><h3>외부 원문</h3><ul class="src">${YC_SRC.filter(x=>!x[1].startsWith("#")).map(([t,u])=>`<li>${srcLink(t,u)}</li>`).concat([`<li>${srcLink("학교알리미","https://www.schoolinfo.go.kr")} · ${srcLink("서울특별시교육청","https://www.sen.go.kr")} · ${srcLink("양정고 홈페이지 검색",GSEARCH)}</li>`]).join("")}</ul><p class="src" style="margin:0">백과사전·위키백과·인크루트는 조사 환경에서 열리지 않아 검색 요약을 근거로 했습니다. 링크로 원문을 직접 확인하세요.</p></div>
  <details class="c span" id="doc-notice" open><summary>채용 공고 원문 · 양정고 제2026-24호</summary><div class="bd"><p class="src" style="margin-top:0">받은 HWP 파일에서 본문을 옮겼습니다(지원서 양식 부분 제외).</p><p class="doc">${esc(NOTICE)}</p></div></details>
@@ -603,7 +625,7 @@ function vTools(){const sid=cur(),s=sch(sid),yc=sid==="yc";const logs=get("logs"
  const d=new Date(),today=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
  let b="";
  if(T.tab==="pin"){const P=getPins(sid);const qs=P.filter(p=>p.startsWith("q:")).map(p=>p.slice(2)),its=P.filter(p=>p.startsWith("i:")).map(p=>p.slice(2));const IT=allItems(sid);
-  b=`<h4 style="margin:0 0 4px">고정한 예상질문</h4>${qs.length?qs.map(k=>{const q=qText(k);if(!q)return "";const a=get("a:"+k,"").trim(),f=get("fb:"+k,[]);return `<div class="pinc"><h5>${esc(strip(q))}</h5><div class="pa">${a?esc(a.length>160?a.slice(0,160)+"…":a):"아직 답변 없음"}</div><div class="src">${f.length?"피드백 "+f.length+"회 · 최근 "+fmtT(f[0].t):"피드백 전"}</div><div class="row"><a class="btn sm" href="#${esc(qHref(k))}" data-jump="qa-${esc(k)}">답변하러 가기</a><button type="button" class="btn sm" data-pin="q:${esc(k)}" data-sid="${esc(sid)}">고정 해제</button></div></div>`}).join(""):`<p class="empty">질문 카드의 '오른쪽에 고정'을 누르면 여기 모입니다.</p>`}
+  b=`<h4 style="margin:0 0 4px">고정한 예상질문</h4>${qs.length?qs.map(k=>{const q=qText(k);if(!q)return "";const a=get("a:"+k,"").trim(),f=get("fb:"+k,[]);return `<div class="pinc">${/:uq:/.test(k)?'<span class="b me">내가 등록</span>':'<span class="b ai">AI 예상</span>'}<h5 style="margin-top:4px">${esc(strip(q))}</h5><div class="pa">${a?esc(a.length>160?a.slice(0,160)+"…":a):"아직 답변 없음"}</div><div class="src">${f.length?"피드백 "+f.length+"회 · 최근 "+fmtT(f[0].t):"피드백 전"}</div><div class="row"><a class="btn sm" href="#${esc(qHref(k))}" data-jump="qa-${esc(k)}">답변하러 가기</a><button type="button" class="btn sm" data-pin="q:${esc(k)}" data-sid="${esc(sid)}">고정 해제</button></div></div>`}).join(""):`<p class="empty">질문 카드의 '오른쪽에 고정'을 누르면 여기 모입니다.</p>`}
   <h4 style="margin:16px 0 4px">고정한 자료</h4>${its.length?its.map(id=>{const x=IT.find(y=>y.id===id);if(!x)return "";return `<div class="pinc">${badge(x.t)}<h5 style="margin-top:4px">${x.h}</h5><div class="pa">${strip(x.b).slice(0,120)}</div><div class="row"><a class="btn sm" href="#${esc(sid)}-archive" data-jump="it-${esc(id)}" data-reset>자료로 가기</a><button type="button" class="btn sm" data-pin="i:${esc(id)}" data-sid="${esc(sid)}">고정 해제</button></div></div>`}).join(""):`<p class="empty">아카이브 자료의 '오른쪽에 고정'을 누르면 여기 모입니다.</p>`}
   <h4 style="margin:16px 0 0">내 메모</h4>${memoBox(yc?"i-1":sid+":ov",s.name+" 메모")}${memoBox("free","빠른 메모(모든 학교 공통)")}`}
  if(T.tab==="todo")b=`${yc?fixedList("todo2",YC_TODO):""}${userList("ul:"+sid+":todo","할 일 추가")}`;
@@ -619,7 +641,7 @@ const cp=b=>b?' aria-current="page"':"";
 function tocHtml(s){const L=allItems(s.id).filter(matches);return CATS.map(([c,lab])=>{const n=L.filter(x=>x.c===c).length;return `<button class="sb" data-jumpin="cat-${c}"${n?"":' style="opacity:.55"'}>${lab}<small style="color:var(--chalk2)">${n}</small></button>`}).join("")}
 function sideToc(r){if(r.v!=="school")return "";const s=sch(r.sid);
  if(r.tab==="archive"){const L=allItems(s.id);const n=t=>L.filter(x=>t==="all"||x.t===t).length;return `<h2>${esc(s.short||s.name)} 필터</h2><div style="padding:0 6px"><input id="sq" type="search" placeholder="아카이브 검색" value="${esc(A.q)}" aria-label="아카이브 검색"></div><div class="sfil">${[["all","전체"],["ok","근거"],["inf","해석"],["chk","확인 필요"]].map(([t,l])=>`<button data-tag="${t}" aria-pressed="${A.tag===t}">${l} ${n(t)}</button>`).join("")}</div><h2>목차</h2><div class="toc" id="toc">${tocHtml(s)}</div>`}
- if(r.tab==="interview")return `<h2>목차</h2><div class="toc"><button class="sb" data-jumpin="q-essay">자소서 예상질문</button><button class="sb" data-jumpin="q-custom">학교 맞춤 · 추가 질문</button></div>`;
+ if(r.tab==="interview")return `<h2>목차</h2><div class="toc"><button class="sb" data-jumpin="q-add">예상질문 등록</button><button class="sb" data-jumpin="q-essay">자소서 예상질문</button><button class="sb" data-jumpin="q-custom">학교 맞춤 질문</button><button class="sb" data-jumpin="q-common">공통 질문</button></div>`;
  return ""}
 function vSide(r){const c=cur(),s=sch(c);return `<h1>면접·실연 허브</h1><p class="tag">사립고·자사고 국어 · 비고츠키 만능틀</p>
  <button class="sb" data-go="hub"${cp(r.v==="hub")}>${icon("hub")}학교 허브</button>
@@ -647,6 +669,8 @@ document.addEventListener("click",e=>{const t=e.target.closest("button,a");if(!t
  if(d.go){e.preventDefault();go(d.go);return}
  if("addschool" in d){if(location.hash.slice(1)==="hub"||!location.hash){showAdd=!showAdd;render()}else{showAdd=true;go("hub")}setTimeout(()=>$("#addcard")?.scrollIntoView({behavior:"smooth"}),60);return}
  if(d.act!==undefined){const a=STEP_ACT[d.act],to=a.to(d.sid),k=stepKey(d.sid),st={...get(k,{})};if(!st[d.act]){st[d.act]=1;put(k,st,true)}jumpTo=to[1]||null;go(to[0]);if(a.tools)setTimeout(()=>{T.tab=a.tools;$("#tools").innerHTML=vTools();setTools(true)},120);return}
+ if(d.qf){QF=d.qf;const w=$("#qwrap");if(w)w.dataset.qf=QF;$$("[data-qf]").forEach(b=>b.matches("button")&&b.setAttribute("aria-pressed",b.dataset.qf===QF));return}
+ if(d.uqedit){const it=get(d.uqedit,[]).find(x=>x.id===d.id);const h=t.closest(".qa")?.querySelector("h4");if(it&&h)h.innerHTML=`<form class="row" data-form="uqedit" data-k="${esc(d.uqedit)}" data-id="${esc(d.id)}"><input name="t" value="${esc(it.text)}" aria-label="질문 수정"><button class="btn sm pri">저장</button></form>`;h?.querySelector("input")?.focus();return}
  if(d.fb){askFb(d.fb);return}
  if(d.pin){const sid=d.sid||cur(),P=getPins(sid),on=P.includes(d.pin);put(pinKey(sid),on?P.filter(x=>x!==d.pin):[...P,d.pin],true);$$(`[data-pin="${CSS.escape(d.pin)}"].pin`).forEach(b=>{b.setAttribute("aria-pressed",!on);b.textContent=on?"오른쪽에 고정":"고정됨"});$("#tools").innerHTML=vTools();if(!on&&innerWidth<1200){T.tab="pin";$("#tools").innerHTML=vTools()}return}
  if(d.jumpin){const el=document.getElementById(d.jumpin);if(el){if(el.tagName==="DETAILS")el.open=true;el.scrollIntoView({behavior:"smooth",block:"start"})}return}
@@ -685,6 +709,8 @@ document.addEventListener("input",e=>{const t=e.target;
 document.addEventListener("focusout",e=>{if(e.target.dataset?.mk&&T.tab==="memo"&&!$("#tools").contains(e.target))setTimeout(()=>{$("#tools").innerHTML=vTools()},0);if(pending)setTimeout(()=>{const a=document.activeElement;if(!a||!a.matches("input,textarea,select"))render()},0)});
 document.addEventListener("submit",e=>{const f=e.target,k=f.dataset.form;if(!k)return;e.preventDefault();const v=Object.fromEntries(new FormData(f));
  if(k==="ul"){if(!v.t.trim())return;put(f.dataset.k,[...get(f.dataset.k,[]),{id:uid(),text:v.t.trim(),done:false}]);if(f.dataset.k.endsWith(":q"))setTimeout(()=>{const L=$$(".qa textarea[data-ak]");L[L.length-1]?.focus()},60);return}
+ if(k==="uq"){const t=(v.t||"").trim();if(!t)return;const g=v.g||"school",sid=f.dataset.sid||cur(),key=uqKey(sid,g),id=uid();put(key,[...get(key,[]),{id,text:t,done:false,grp:g,src:(v.src||"").trim(),why:(v.why||"").trim(),t:Date.now()}],true);if(QF==="ai")QF="all";const qk=(g==="common"?"common":sid)+":uq:"+id;jumpTo="qa-"+qk;render();setTimeout(()=>document.getElementById("a-"+qk)?.focus({preventScroll:true}),400);return}
+ if(k==="uqedit"){const t=(v.t||"").trim();if(!t)return;put(f.dataset.k,get(f.dataset.k,[]).map(x=>x.id===f.dataset.id?{...x,text:t}:x));return}
  if(k==="item"){if(!v.h.trim())return;put("items:"+f.dataset.sid,[...get("items:"+f.dataset.sid,[]),{id:uid(),c:v.c,t:v.t,h:v.h.trim(),b:v.b.trim(),s:v.s.trim()}],true);A.add=false;render();return}
  if(k==="log"){put("logs",[...get("logs",[]),{id:uid(),school:cur(),date:v.date,work:v.work.trim(),board:v.board,min:v.min.trim(),fb:v.fb.trim()}]);return}
  if(k==="school"){const id=f.dataset.id;const rec={name:v.name.trim(),kind:v.kind,role:v.role,subject:v.subject.trim(),status:v.status,date:v.date,time:v.time,note:v.note};
