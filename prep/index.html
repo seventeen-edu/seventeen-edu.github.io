@@ -518,10 +518,21 @@ const LK="prep-v1";let S={};
 try{S=JSON.parse(localStorage.getItem(LK)||"{}")||{}}catch(e){S={}}
 const get=(k,d)=>S[k]?S[k].v:d;
 let col=null,pending=false;const timers={};
+const IN_CLAUDE=!!(window.claude&&window.claude.use);
+const CQ={q:new Set(),fail:new Set(),busy:false,err:"",last:0,state:IN_CLAUDE?"wait":"none",why:""};
+function colPut(k){if(!col||!S[k])return;CQ.q.add(k);colRun()}
+async function colRun(){if(CQ.busy||!col)return;CQ.busy=true;colLabel();
+ try{while(CQ.q.size&&col){const k=CQ.q.values().next().value;CQ.q.delete(k);const x=S[k];if(!x)continue;let n=0;
+   for(;;){try{await col.doc(k).set({v:JSON.stringify(x.v),t:x.t||Date.now()});CQ.fail.delete(k);CQ.err="";CQ.last=Date.now();break}
+    catch(e){n++;if(n>=4){CQ.fail.add(k);CQ.err=(e&&(e.message||e.code))||"쓰기 실패";break}await new Promise(r=>setTimeout(r,1500*n))}}
+   await new Promise(r=>setTimeout(r,250));colLabel()}}
+ finally{CQ.busy=false;colLabel()}}
+function colLabel(){const a=document.getElementById("sync");if(a)a.textContent=syncLabel();const c=document.getElementById("todo-sync");if(c)c.textContent=syncLabel()}
+setInterval(()=>{if(col&&CQ.fail.size&&document.visibilityState==="visible"){CQ.fail.forEach(k=>CQ.q.add(k));CQ.fail.clear();colRun()}},60000);
 function persist(){try{localStorage.setItem(LK,JSON.stringify(S))}catch(e){}}
 function put(k,v,quiet){const prev=S[k]&&S[k].v;if(Array.isArray(prev)&&Array.isArray(v)){const now=new Set(v.map(x=>x&&x.id));const gone=prev.filter(x=>x&&x.id&&!now.has(x.id));if(gone.length){const d={...((S._del&&S._del.v)||{})};gone.forEach(x=>d[k+"|"+x.id]=Date.now());S._del={v:d,t:Date.now()}}}
  S[k]={v,t:Date.now()};persist();G.schedule();if(typeof R!=="undefined")R.sschedule();if(/^(ml:|items:|rec:|realq$)/.test(k)&&typeof R!=="undefined")R.schedule();
-  if(col){clearTimeout(timers[k]);timers[k]=setTimeout(()=>{col.doc(k).set({v:JSON.stringify(v),t:S[k].t}).catch(()=>{})},700)}
+  if(col){clearTimeout(timers[k]);timers[k]=setTimeout(()=>colPut(k),700)}
   if(!quiet)render()}
 if(!S.steps)S.steps={v:{0:2,2:1},t:0};
 if(!S.dday)S.dday={v:YC.date,t:0};
@@ -931,7 +942,7 @@ function vTools(){const sid=cur(),s=sch(sid),yc=sid==="yc";const logs=get("logs"
   b=`<h4 style="margin:0 0 4px">고정한 예상질문</h4>${qs.length?qs.map(k=>{const q=qText(k);if(!q)return "";const k2=grpRep(k,sid);const a=get("a:"+k2,"").trim(),f=get("fb:"+k2,[]);return `<div class="pinc">${/:uq:/.test(k)?'<span class="b me">내가 등록</span>':'<span class="b ai">AI 예상</span>'}<h5 style="margin-top:4px">${esc(strip(q))}</h5><div class="pa">${a?esc(a.length>160?a.slice(0,160)+"…":a):"아직 답변 없음"}</div><div class="src">${f.length?"피드백 "+f.length+"회 · 최근 "+fmtT(f[0].t):"피드백 전"}</div><div class="row"><a class="btn sm" href="#${esc(qHref(k))}" data-jump="qa-${esc(k)}">답변하러 가기</a><button type="button" class="btn sm" data-pin="q:${esc(k)}" data-sid="${esc(sid)}">고정 해제</button></div></div>`}).join(""):`<p class="empty">질문 카드의 '오른쪽에 고정'을 누르면 여기 모입니다.</p>`}
   <h4 style="margin:16px 0 4px">고정한 자료</h4>${its.length?its.map(id=>{const x=IT.find(y=>y.id===id);if(!x)return "";return `<div class="pinc">${badge(x.t)}<h5 style="margin-top:4px">${x.h}</h5><div class="pa">${strip(x.b).slice(0,120)}</div><div class="row"><a class="btn sm" href="#${esc(sid)}-archive" data-jump="it-${esc(id)}" data-reset>자료로 가기</a><button type="button" class="btn sm" data-pin="i:${esc(id)}" data-sid="${esc(sid)}">고정 해제</button></div></div>`}).join(""):`<p class="empty">아카이브 자료의 '오른쪽에 고정'을 누르면 여기 모입니다.</p>`}
   <h4 style="margin:16px 0 0">내 메모</h4>${memoBox(yc?"i-1":sid+":ov",s.name+" 메모")}${memoBox("free","빠른 메모(모든 학교 공통)")}`}
- if(T.tab==="todo")b=`${yc?fixedList("todo2",YC_TODO):""}${userList("ul:"+sid+":todo","할 일 추가")}<p class="src" id="todo-sync" style="margin-top:10px">${esc(syncLabel())}</p>${R.on()?"":`<p class="src" style="margin:0">다른 기기에서도 보려면 <a href="#backup" data-jump="repo-card">백업·복원 → 기기 간 동기화</a>를 한 번 연결하세요.</p>`}`;
+ if(T.tab==="todo")b=`${yc?fixedList("todo2",YC_TODO):""}${userList("ul:"+sid+":todo","할 일 추가")}<p class="src" id="todo-sync" style="margin-top:10px">${esc(syncLabel())}</p>${IN_CLAUDE?inClaudeNote():R.on()?"":`<p class="src" style="margin:0">다른 기기에서도 보려면 <a href="#backup" data-jump="repo-card">백업·복원 → 기기 간 동기화</a>를 한 번 연결하세요.</p>`}`;
  if(T.tab==="memo"){const M=memoLabels(sid).filter(([k])=>memoTxt(k));const C=COMMON.filter(c=>memoTxt(c.m));
   b=`<h4 style="margin:0 0 6px">${esc(s.name)} 메모 모아보기</h4>${M.length?M.map(([k,l])=>`<div class="log"><b>${esc(l)}</b>${nl(memoTxt(k))}</div>`).join(""):`<p class="empty">아직 없습니다. 각 화면의 '내 메모' 칸에 적으면 여기 모입니다.</p>`}<h4 style="margin:18px 0 6px">공통 트랙 메모</h4>${C.length?C.map(c=>`<div class="log"><b>${esc(c.h)}</b>${nl(memoTxt(c.m))}</div>`).join(""):`<p class="empty">아직 없습니다.</p>`}`}
  if(T.tab==="logs")b=`<form class="f" data-form="log"><input type="date" name="date" value="${today}" aria-label="날짜"><input name="work" placeholder="작품·단원" aria-label="작품·단원"><select name="board" aria-label="판서"><option>판서 있음</option><option>판서 없음</option></select><input name="min" inputmode="numeric" placeholder="시간(분)" aria-label="시간(분)"><textarea class="w" name="fb" placeholder="잘된 점 / 고칠 점 / 촬영 영상 위치" aria-label="피드백"></textarea><button class="btn pri w">기록 추가</button></form>${logs.length?logs.slice().reverse().map(l=>`<div class="log"><b>${esc(l.date)} · ${esc(l.work||"작품 미입력")} · ${esc(l.board)}${l.min?" · "+esc(l.min)+"분":""}</b>${nl(l.fb)}<div><button class="btn sm" data-dellog="${esc(l.id)}" style="margin-top:6px">삭제</button></div></div>`).join(""):`<p class="empty">아직 기록이 없습니다. 실연 후 첫 기록을 남겨 보세요.</p>`}`;
@@ -985,6 +996,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("button,a");if(!t
  if(t.id==="rp-connect"){R.connect($("#rp-token").value.trim(),($("#rp-repo").value||"").trim());return}
  if(t.id==="rp-push"){R.push(true);return}
  if(t.id==="rp-sync"){R.syncState();return}
+ if(t.id==="to-gh"){const x=JSON.stringify(S);const m=$("#to-gh-msg");const done=()=>{if(m)m.innerHTML="복사했습니다. GitHub 사이트에서 <b>백업·복원 → 가져오기 칸에 붙여 넣기 → 복원</b>을 누르면 그쪽 기록과 합쳐집니다.";};try{navigator.clipboard.writeText(x).then(done,()=>{go("backup");setTimeout(()=>{const b=$("#bk");if(b){b.value=x;b.select()}const g=$("#bk-msg");if(g)g.textContent="자동 복사가 막혀 있어요. 위 칸의 내용을 전체 선택해 복사한 뒤 GitHub 사이트의 같은 칸에 붙여 넣으세요."},300)})}catch(er){go("backup")}return}
  if(t.id==="rp-off"){R.off();return}
  if(d.timer!==undefined){const n=+d.timer;if(n>0)timerStart(n,d.tl||"");else{clearInterval(TM.id);TM.id=null;timerTick()}return}
  if(d.go){e.preventDefault();go(d.go);return}
@@ -1021,7 +1033,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("button,a");if(!t
 });
 $("#scrim").addEventListener("click",()=>setTools(false));
 addEventListener("keydown",e=>{if(e.key==="Escape"&&T.open)setTools(false)});
-function restore(txt){const msg=m=>{const el=$("#bk-msg");if(el)el.textContent=m};try{const o=JSON.parse(txt);if(typeof o!=="object"||!o||Array.isArray(o))throw 0;let n=0;for(const k in o){const x=o[k];if(x&&typeof x==="object"&&"v" in x&&(!S[k]||(x.t||0)>=(S[k].t||0))){S[k]={v:x.v,t:x.t||Date.now()};n++;if(col)col.doc(k).set({v:JSON.stringify(x.v),t:S[k].t}).catch(()=>{})}}persist();G.schedule();render();msg(`복원했습니다. ${n}개 항목을 반영했습니다.`)}catch(e){msg("내용을 읽을 수 없습니다. 백업에서 복사한 전체 내용을 넣어 주세요.")}}
+function restore(txt){const msg=m=>{const el=$("#bk-msg");if(el)el.textContent=m};try{const o=JSON.parse(txt);if(typeof o!=="object"||!o||Array.isArray(o))throw 0;const {changed}=mergeState(o);persist();if(col)for(const k in o)if(S[k])CQ.q.add(k);colRun();G.schedule();R.sschedule(800);render();msg(`합쳤습니다. 바뀐 항목 ${changed}개. 목록(할 일·메모·자료)은 양쪽 항목을 모두 남기고, 답변처럼 하나뿐인 칸은 더 최근에 고친 쪽을 남겼습니다.`)}catch(e){msg("내용을 읽을 수 없습니다. 백업에서 복사한 전체 내용을 넣어 주세요.")}}
 document.addEventListener("change",e=>{const x=e.target;
  if(x.dataset.fk){const c={...get(x.dataset.fk,{})};c[x.dataset.i]=x.checked;put(x.dataset.fk,c);return}
  if(x.dataset.uk){put(x.dataset.uk,get(x.dataset.uk,[]).map(i=>i.id===x.dataset.id?{...i,done:x.checked}:i));return}
@@ -1204,12 +1216,13 @@ const R={cfg:(()=>{try{return JSON.parse(localStorage.getItem(RK)||"null")}catch
  off(){clearTimeout(this.timer);clearTimeout(this.stimer);this.cfg=null;this.save();this.err="";this.serr="";render()},
  status(t){const b=$("#rp-status");if(b)b.textContent=t||this.label()},
  label(){if(!this.on())return "꺼짐";if(this.err)return "오류: "+this.err;return "켜짐"+(this.last?" · 마지막 전송 "+new Date(this.last).toLocaleTimeString("ko-KR",{hour:"2-digit",minute:"2-digit"}):"")+" · 반영됨 "+Object.keys(this.refl||{}).length+"개"}};
-function repoCard(){const on=R.on();return `<div class="card span" id="repo-card"><h3>기기 간 동기화 + Claude 전달 · 비공개 저장소 <span class="b ok">추천</span> ${on?'<span class="b ok">켜짐</span>':""}</h3>
+function inClaudeNote(){return `<div class="note" style="margin-top:8px"><b>지금 claude.ai 화면입니다.</b> 여기 기록은 Claude 계정에 저장되어 <b>claude.ai로 연 화면끼리만</b> 맞춰집니다. GitHub 사이트(seventeen-edu.github.io/prep)와는 저장 공간이 따로입니다. 녹음·저장소 동기화·Claude 전달은 GitHub 사이트에서만 됩니다(claude.ai 화면은 보안 정책상 GitHub에 접속할 수 없음).<div class="bar" style="margin-top:6px"><button class="btn sm pri" id="to-gh">GitHub 사이트로 기록 옮기기(복사)</button></div><p class="src" id="to-gh-msg" style="margin:4px 0 0"></p></div>`}
+function repoCard(){if(IN_CLAUDE)return `<div class="card span" id="repo-card"><h3>기기 간 동기화</h3><p id="rp-sync-status" role="status"><b>${esc(syncLabel())}</b></p>${inClaudeNote()}<p class="src" style="margin:8px 0 0">추천: 휴대폰·PC 모두 <b>GitHub 사이트</b>를 홈 화면에 추가해 쓰고, 거기서 '비공개 저장소'를 한 번씩 연결하세요. 그러면 모든 기기에서 같은 기록을 보고 녹음도 됩니다.</p></div>`;const on=R.on();return `<div class="card span" id="repo-card"><h3>기기 간 동기화 + Claude 전달 · 비공개 저장소 <span class="b ok">추천</span> ${on?'<span class="b ok">켜짐</span>':""}</h3>
  ${on?`<p id="rp-sync-status" role="status"><b>${esc(syncLabel())}</b></p><p class="src" style="margin-top:0">답변·메모·<b>할 일</b>·고정·실제 질문·실연 기록 등 <b>이 사이트의 모든 기록</b>을 저장소의 sync/state.json으로 기기끼리 맞춥니다. 바꾸면 4초 뒤 올라가고, 페이지를 열거나 다시 볼 때와 1분마다 다른 기기의 내용을 불러옵니다. 목록(할 일·메모·자료)은 두 기기에서 따로 추가해도 합쳐지고, 지운 항목은 다른 기기에서도 지워집니다. 같은 답변 칸을 두 기기에서 동시에 고치면 나중에 고친 쪽이 남습니다.</p><div class="bar"><button class="btn pri" id="rp-sync">지금 동기화</button></div><p id="rp-status" role="status">Claude 전달: ${esc(R.label())}</p><p class="src">저장소 ${esc(R.cfg.repo)} · 메모(여러 개), 내가 추가한 자료·첨부파일, <b>답변 녹음</b>이 자동으로 올라갑니다. 채팅에서 <b>"메모 반영"</b>이라고 하면 메모를 사이트 본문에 정리하고, <b>"녹음 전사"</b>라고 하면 녹음을 받아 적어 각 질문의 답변 칸에 넣습니다(답변 칸이 비어 있을 때만 자동으로, 이미 쓴 답이 있으면 '답변 칸에 넣기' 버튼으로).</p><div class="bar"><button class="btn pri" id="rp-push">지금 보내기</button><button class="btn" id="rp-off">이 기기에서 끊기</button></div>`
  :`<p><b>PC·휴대폰에서 같은 기록(할 일·답변·메모)을 보려면</b> 기기마다 처음 한 번 연결하세요. 같은 연결로 메모·녹음이 Claude에게도 전달됩니다. 한 번 만든 토큰을 메모 앱에 적어 두고 다른 기기에서도 붙여 넣으면 됩니다.</p><ol><li><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub 새 토큰(Fine-grained) 만들기</a>를 엽니다.</li><li>Token name은 <b>prep-memo</b>, Expiration은 원하는 기간.</li><li>Repository access에서 <b>Only select repositories</b> → <b>${RDEF}</b>를 고릅니다.</li><li>Permissions → Repository permissions → <b>Contents</b>를 <b>Read and write</b>로 바꿉니다(다른 권한은 그대로).</li><li>맨 아래 <b>Generate token</b> → 나온 토큰(github_pat_로 시작)을 아래에 붙여 넣고 연결.</li></ol>
  <div class="bar"><input id="rp-token" type="password" autocomplete="off" placeholder="github_pat_… 토큰" aria-label="저장소 토큰" style="flex:1;min-width:200px"><input id="rp-repo" value="${RDEF}" aria-label="저장소" style="width:200px"><button class="btn pri" id="rp-connect">연결</button></div>`}
  <p class="src" id="rp-msg" role="status"></p><p class="src" style="margin:0">비공개 저장소라 나와 Claude(이 대화)만 읽습니다. 다만 Claude가 사이트 본문에 반영한 내용은 공개 사이트에 보입니다. 토큰은 이 저장소 하나에만 쓰이고 이 기기에만 저장됩니다.</p></div>`}
-function syncLabel(){if(typeof R!=="undefined"&&R.on()){if(R.serr)return "동기화 오류: "+R.serr;return "저장: 이 기기 + 비공개 저장소(기기 간 동기화)"+(R.slast?" · 마지막 동기화 "+new Date(R.slast).toLocaleTimeString("ko-KR",{hour:"2-digit",minute:"2-digit"}):"")}if(col)return "저장: 이 기기 + 내 계정(폰·PC 동기화)";if(!G.on())return "저장: 이 기기";if(G.err)return "동기화 오류: "+G.err;
+function syncLabel(){if(typeof R!=="undefined"&&R.on()){if(R.serr)return "동기화 오류: "+R.serr;return "저장: 이 기기 + 비공개 저장소(기기 간 동기화)"+(R.slast?" · 마지막 동기화 "+new Date(R.slast).toLocaleTimeString("ko-KR",{hour:"2-digit",minute:"2-digit"}):"")}if(col)return "저장: 이 기기 + Claude 계정(claude.ai끼리 동기화)"+(CQ.q.size||CQ.busy?" · 올리는 중 "+CQ.q.size:"")+(CQ.err?" · 계정 저장 오류: "+CQ.err+" (1분 뒤 다시 시도)":CQ.last?" · 마지막 저장 "+new Date(CQ.last).toLocaleTimeString("ko-KR",{hour:"2-digit",minute:"2-digit"}):"");if(CQ.state==="wait")return "저장: 이 기기 · Claude 계정 연결 중…";if(CQ.state==="off")return "저장: 이 기기만 (Claude 계정 저장을 쓸 수 없음"+(CQ.why?": "+CQ.why:"")+")";if(!G.on())return "저장: 이 기기";if(G.err)return "동기화 오류: "+G.err;
  return "저장: 이 기기 + GitHub"+(G.last?" · 마지막 동기화 "+new Date(G.last).toLocaleTimeString("ko-KR",{hour:"2-digit",minute:"2-digit"}):"")}
 function gistCard(){if(col)return `<div class="card span"><h3>기기 간 동기화</h3><p class="src" style="margin:0">이 화면은 Claude 계정으로 이미 동기화됩니다.</p></div>`;
  if(G.on())return `<div class="card span"><h3>기기 간 동기화 · GitHub Gist <span class="b ok">켜짐</span></h3><p id="gs-status" role="status">${esc(syncLabel())}</p><p class="src">계정 ${esc(G.cfg.user||"")} · 입력하면 몇 초 뒤 자동으로 올라가고, 페이지를 열거나 다시 볼 때 다른 기기의 내용을 불러옵니다. 같은 항목을 두 기기에서 고치면 나중에 고친 쪽이 남습니다.</p><div class="bar"><button class="btn pri" id="gs-now">지금 동기화</button><button class="btn" id="gs-off">이 기기에서 동기화 끄기</button></div><p class="src" style="margin:0">공용 PC에서는 다 쓴 뒤 꼭 '동기화 끄기'를 누르세요. 토큰이 이 브라우저에 저장되어 있습니다.</p></div>`;
@@ -1224,10 +1237,14 @@ render();
 if(SAMPLE==="wait")claude.use("sample").then(f=>{SAMPLE=typeof f==="function"?f:null;refreshSlots()},()=>{SAMPLE=null;refreshSlots()});
 
 /* ================= 계정 동기화 (claude.ai에서 열 때) ================= */
-(async()=>{try{if(!window.claude?.use)return;const d=await claude.use("db");const u=await claude.use("user");if(!d||!u)return;const id=await u.id();if(!id)return;col=d.collection("data/users/"+id);
-  col.onSnapshot(snap=>{for(const doc of snap.docs){const x=doc.data();const k=doc.id;if(!S[k]||x.t>S[k].t){try{S[k]={v:JSON.parse(x.v),t:x.t}}catch(e){}}}
-   if(!snap.metadata?.fromCache){const remote=new Set(snap.docs.map(x=>x.id));for(const k in S)if(!remote.has(k)&&S[k].t)col.doc(k).set({v:JSON.stringify(S[k].v),t:S[k].t}).catch(()=>{})}
-   persist();const a=document.activeElement;if(a&&a.matches("input,textarea,select"))pending=true;else render()},()=>{const sy=$("#sync");if(sy)sy.textContent="저장: 이 기기 (계정 동기화 실패)"})}catch(e){}})();
+(async()=>{if(!IN_CLAUDE)return;const off=w=>{CQ.state="off";CQ.why=w;colLabel()};
+ try{const tm=setTimeout(()=>{if(CQ.state==="wait")off("응답 없음")},20000);const d=await claude.use("db");const u=await claude.use("user");if(!d||!u){clearTimeout(tm);off(!d?"이 화면에서 저장 기능이 꺼져 있음":"로그인 정보 없음");return}
+  const id=await u.id();if(!id){clearTimeout(tm);off("로그인 정보 없음");return}col=d.collection("data/users/"+id);
+  col.onSnapshot(snap=>{clearTimeout(tm);CQ.state="on";const o={};for(const doc of snap.docs){const x=doc.data();try{o[doc.id]={v:JSON.parse(x.v),t:x.t||0}}catch(e){}}
+   const {changed}=mergeState(o);if(changed)persist();
+   if(!snap.metadata?.fromCache){const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);for(const k in S){const x=S[k];if(!x||!x.t)continue;if(!o[k]||(!same(x.v,o[k].v)&&(x.t||0)>=(o[k].t||0)))CQ.q.add(k)}colRun()}
+   colLabel();if(changed){const a=document.activeElement;if(a&&a.matches("input,textarea,select"))pending=true;else render()}},e=>{clearTimeout(tm);off((e&&(e.message||e.code))||"불러오기 실패")})}
+ catch(e){off((e&&(e.message||e.code))||"오류")}})();
 }
 </script>
 </body>
