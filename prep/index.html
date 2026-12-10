@@ -1029,7 +1029,7 @@ function rhBody(){const w=RH.st==="idle"?rhW():RH.w,x=rhSet(w),k="demo:"+w;const
   :`<button class="btn pri" data-rhstart>리허설 시작: 준비 10분 → 실연 8분 자동 녹음</button>`;
  const show=RH.st==="prep"?"준비":RH.st==="demo"?"실연 · 녹음 중":RH.st==="done"?"리허설 끝":"대기";
  const steps=RH.st==="demo"?`<p class="src" style="margin:8px 0 4px">단계가 바뀔 때 누르세요(시간 배분 확인용)</p><div class="bar">${rhSteps(w).map((h,i)=>`<button class="btn sm${RH.marks.some(m=>m.i===i)?" on":""}" data-rhmark="${i}">${esc(h)}</button>`).join("")}</div>`:"";
- const txt=x&&x.tb?`<p class="src">작품 원문은 싣지 않습니다(저작권). 교과서를 펴 놓고 준비하세요.</p><p><b>학습목표</b> ${esc(x.tb.g.join(" / "))}</p><p><b>포인트</b></p><ul>${x.tb.p.map(r=>`<li><b>${esc(r[0])}</b> — ${esc(r[1])}</li>`).join("")}</ul><p><b>발문</b></p><ol>${x.tb.q.map(r=>`<li>${esc(r[0])}</li>`).join("")}</ol><p class="src">7분 팁: ${esc(x.tb.tip)}</p>`:x?(x.text||`<p class="src">이 작품은 원문을 공개 사이트에 싣지 않습니다(저작권). 교과서를 펴 놓고 준비하세요.</p>`):`<p class="src">현장에서 받은 주제·지문을 아래 칸에 적거나 교과서를 펴 놓고 준비하세요.</p>`;
+ const txt=x&&x.tb?`<p class="src">작품 원문은 싣지 않습니다(저작권). 교과서를 펴 놓고 준비하세요.</p>${tbBook(x.tb.b,tbPg(x.tb))}<p><b>학습목표</b> ${esc(x.tb.g.join(" / "))}</p><p><b>포인트</b></p><ul>${x.tb.p.map(r=>`<li><b>${esc(r[0])}</b> — ${esc(r[1])}</li>`).join("")}</ul><p><b>발문</b></p><ol>${x.tb.q.map(r=>`<li>${esc(r[0])}</li>`).join("")}</ol><p class="src">7분 팁: ${esc(x.tb.tip)}</p>`:x?(x.text||`<p class="src">이 작품은 원문을 공개 사이트에 싣지 않습니다(저작권). 교과서를 펴 놓고 준비하세요.</p>`):`<p class="src">현장에서 받은 주제·지문을 아래 칸에 적거나 교과서를 펴 놓고 준비하세요.</p>`;
  return `<div class="bar" style="align-items:center"><label for="rh-w" class="src">작품</label><select id="rh-w"${run?" disabled":""}>${opts}</select>${w==="free"?`<input id="rh-topic" placeholder="주제·작품명" value="${esc(get("rh:topic",""))}"${run?" disabled":""} style="min-width:180px">`:""}</div>
  <div class="rhclock"><span class="src" id="rh-ph">${show}</span><b id="rh-show">${RH.st==="idle"?"10:00":RH.st==="done"?"끝":""}</b></div><div class="bar">${ctl}</div>${steps}
  ${RH.st==="done"?`<div class="note" style="margin-top:10px">녹음을 저장했습니다. 이제 <b>①</b> 아래 녹음을 듣고 <b>②</b> ${x?`<a href="#" data-rhgo="${w}" data-rhopen="1">이 작품 지도안</a>과`:""} <a href="#common" data-jump="c-tpl">만능틀 체크</a>로 비교한 뒤 <b>③</b> 고칠 점을 실연 메모에 남기세요. 채팅에서 "실연 전사"라고 하면 Claude가 받아 적고 피드백합니다.</div><div class="bar"><button class="btn" data-rhreset>다시 하기</button></div>`:""}
@@ -1104,8 +1104,11 @@ const TB=[
 const TB_PAT=[["확인·재진술","화자가 한 말을 자기 말로 다시 말해 볼까요?"],["근거 요구","왜 그렇게 생각했나요? 작품의 어느 부분이 근거인가요?"],["비교","A와 B는 무엇이 다른가요? 무엇은 같나요?"],["가정·전이","만약 ~라면 이 인물은 어떻게 했을까요?"],["관점 바꾸기","작가의 의도와 독자의 해석이 다르다면 어떻게 볼 수 있을까요?"],["삶 연결","여러분의 경험에서 이 장면과 닮은 순간은 언제였나요?"],["정리","오늘 배운 것을 한 문장으로 말한다면?"]];
 
 let TBF={q:"",f:"all"};
+const TB_BOOK={1:"https://ibook.vivasam.com/CBS_iBook/4527/contents/index.html?skin=basic01"};
+const tbPg=x=>(x.m.match(/p\.\d+/)||[""])[0];
+const tbBook=(b,pg)=>TB_BOOK[b]?`<a class="btn sm" href="${TB_BOOK[b]}" target="_blank" rel="noopener">공통국어${b} 교사용 교과서 열기${pg?" ("+pg+")":""}</a>`:"";
 function tbCard(x){const U=TB_UNITS.find(u=>u.b===x.b&&u.u===x.u);return `<details class="c tbc" id="dm-tb-${x.id}" data-tbid="${x.id}"><summary>${x.b}권 ${x.n} ${esc(x.t)}${x.a?` <span class="src" style="font-weight:400">· ${esc(x.a)}</span>`:""} <span style="color:#b7791f">${"★".repeat(x.s)}${"☆".repeat(3-x.s)}</span></summary><div class="bd">
- <p class="src" style="margin-top:0">${esc(x.m)}<br>${x.b}권 ${x.u}단원 「${esc(U.h)}」(${esc(U.ar)})</p>
+ <p class="src" style="margin-top:0">${esc(x.m)}<br>${TB_BOOK[x.b]?tbBook(x.b,tbPg(x))+"<br>":""}${x.b}권 ${x.u}단원 「${esc(U.h)}」(${esc(U.ar)})</p>
  <p><b>학습목표</b> <span class="src">${esc(x.c)}</span></p><ul>${x.g.map(g=>`<li>${esc(g)}</li>`).join("")}</ul>
  <p><b>판서용 핵심 포인트</b></p><ul>${x.p.map(r=>`<li><b>${esc(r[0])}</b> — ${esc(r[1])}</li>`).join("")}</ul>
  <p><b>실연 발문과 기대 반응</b></p><ol>${x.q.map(r=>`<li>${esc(r[0])}<br><span class="src">→ ${esc(r[1])}</span></li>`).join("")}</ol>
@@ -1118,6 +1121,7 @@ function tbHtml(){const n3=TB.filter(x=>x.s===3).length;return `<h2 style="font-
  <p class="src" style="margin-top:0">당일 문제지에 제재가 나오면 해당 카드를 펼쳐 <b>학습목표 1문장 + 포인트 2개 + 발문 2개</b>만 골라 3단 구성에 넣으세요. ★★★는 7~8분 실연에 그대로 쓰기 좋은 정도입니다. 「수라」 등 작품 원문은 저작권 때문에 싣지 않았습니다.</p>
  <div class="note">${badge("inf")} 사용자가 올린 정리 자료(교과서 해설 자료 요약·재구성) 기준입니다. 문학 해석은 하나의 관점이며, 1권 5-1(채식의 날)의 쪽수·차시·학습목표 원문, 양정고 1학년 실제 진도, 12/16 출제 범위는 <b>직접 확인 필요</b>합니다.</div>
  <div class="bar" style="margin:8px 0"><input id="tb-q" type="search" placeholder="제재·작가·개념 검색 (예: 반복, 논증, 비음화)" value="${esc(TBF.q)}" style="flex:1;min-width:180px">${[["all","전체 "+TB.length],["s3","★★★ "+n3],["b1","공통국어1"],["b2","공통국어2"]].map(r=>`<button class="btn${TBF.f===r[0]?" pri":""}" data-tbf="${r[0]}">${r[1]}</button>`).join("")}</div>
+ <p class="bar" style="margin:6px 0;align-items:center">${tbBook(1)}<span class="src">비상교육 비바샘 전자책 · 교사 로그인이 필요할 수 있습니다(직접 확인 필요) · 공통국어2 링크는 아직 없음</span></p>
  <div id="tb-list">${tbBody()}</div>
  <details class="c"><summary>자주 쓰는 발문 패턴 7가지</summary><div class="bd"><table class="stack"><tbody>${TB_PAT.map(r=>`<tr><td><b>${r[0]}</b></td><td>“${r[1]}”</td></tr>`).join("")}</tbody></table></div></details>`}
 
