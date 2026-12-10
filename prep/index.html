@@ -445,7 +445,7 @@ try{S=JSON.parse(localStorage.getItem(LK)||"{}")||{}}catch(e){S={}}
 const get=(k,d)=>S[k]?S[k].v:d;
 let col=null,pending=false;const timers={};
 function persist(){try{localStorage.setItem(LK,JSON.stringify(S))}catch(e){}}
-function put(k,v,quiet){S[k]={v,t:Date.now()};persist();
+function put(k,v,quiet){S[k]={v,t:Date.now()};persist();G.schedule();
   if(col){clearTimeout(timers[k]);timers[k]=setTimeout(()=>{col.doc(k).set({v:JSON.stringify(v),t:S[k].t}).catch(()=>{})},700)}
   if(!quiet)render()}
 if(!S.steps)S.steps={v:{0:2,2:1},t:0};
@@ -634,9 +634,9 @@ function vSources(){return `<p class="crumb"><a href="#hub">학교 허브</a> �
  <details class="c span" id="doc-notice" open><summary>채용 공고 원문 · 양정고 제2026-24호</summary><div class="bd"><p class="src" style="margin-top:0">받은 HWP 파일에서 본문을 옮겼습니다(지원서 양식 부분 제외).</p><p class="doc">${esc(NOTICE)}</p></div></details>
  <details class="c span" id="doc-essay"><summary>제출한 지원서 요약 · 자기소개서 (2026.12.2)</summary><div class="bd"><p class="src" style="margin-top:0">PDF에서 옮겼습니다. 연락처·주소·생년월일은 넣지 않았습니다. 이 페이지를 다른 사람과 공유할 때는 이 부분이 함께 보인다는 점에 유의하세요.</p><p class="doc">${esc(ESSAY)}</p></div></details></div>`}
 function vBackup(){return `<p class="crumb"><a href="#hub">학교 허브</a> › 백업·복원</p><div class="head"><h1 class="ttl">백업과 복원</h1><p class="lead">메모, 체크리스트, 실연 기록, 학교 정보가 모두 한 덩어리(JSON)로 저장됩니다. 다른 기기로 옮기거나 보관할 때 쓰세요.</p></div>
- <div class="g2"><div class="card"><h3>내보내기</h3><div class="bar"><button class="btn pri" id="bk-copy">백업 내용 복사</button><button class="btn" id="bk-file">파일로 저장</button></div><p class="src" style="margin:0">파일 저장이 막힌 화면에서는 복사한 내용을 메모 앱이나 메일에 붙여 두세요.</p></div>
+ <div class="g2">${gistCard()}<div class="card"><h3>내보내기</h3><div class="bar"><button class="btn pri" id="bk-copy">백업 내용 복사</button><button class="btn" id="bk-file">파일로 저장</button></div><p class="src" style="margin:0">파일 저장이 막힌 화면에서는 복사한 내용을 메모 앱이나 메일에 붙여 두세요.</p></div>
  <div class="card"><h3>불러오기</h3><div class="bar"><button class="btn" id="bk-load">붙여 넣은 내용으로 복원</button><label class="btn" for="bk-in">파일에서 불러오기</label><input type="file" id="bk-in" accept="application/json,.json,.txt" hidden></div><p class="src" style="margin:0">같은 항목은 더 최근에 저장한 쪽이 남습니다.</p></div>
- <div class="card span"><textarea id="bk" style="min-height:160px" placeholder="백업 내용이 여기 표시되거나, 복원할 내용을 붙여 넣습니다." aria-label="백업 내용"></textarea><p class="src" id="bk-msg" role="status"></p><p class="src" style="margin:0">저장 항목 ${Object.keys(S).length}개 · 저장 위치: ${col?"이 기기 + 내 계정":"이 기기(브라우저)"}</p></div></div>`}
+ <div class="card span"><textarea id="bk" style="min-height:160px" placeholder="백업 내용이 여기 표시되거나, 복원할 내용을 붙여 넣습니다." aria-label="백업 내용"></textarea><p class="src" id="bk-msg" role="status"></p><p class="src" style="margin:0">저장 항목 ${Object.keys(S).length}개 · 저장 위치: ${col?"이 기기 + 내 계정":G.on()?"이 기기 + GitHub Gist":"이 기기(브라우저)"}</p></div></div>`}
 
 /* ================= 도구 패널 ================= */
 let T={open:false,tab:"pin"};
@@ -670,7 +670,7 @@ function vSide(r){const c=cur(),s=sch(c);return `<h1>면접·실연 허브</h1><
  <button class="sb" data-addschool style="color:var(--chalk2)">＋ 학교 추가</button>
  <h2>${esc(s.name)}</h2>${TABS.map(([t,n])=>`<button class="sb" data-go="${esc(c)}-${t}"${cp(r.sid===c&&r.tab===t)}>${icon(t)}${n}</button>`).join("")}${sideToc(r)}
  <h2>모든 학교</h2><button class="sb" data-go="common"${cp(r.v==="common")}>${icon("common")}공통 트랙</button><button class="sb" data-go="sources"${cp(r.v==="sources")}>${icon("archive")}원문 자료</button><button class="sb" data-go="backup"${cp(r.v==="backup")}>${icon("backup")}백업·복원</button>
- <p id="sync">${col?"저장: 이 기기 + 내 계정(폰·PC 동기화)":"저장: 이 기기"}</p>`}
+ <p id="sync">${syncLabel()}</p>`}
 function vBn(r){const c=cur();return [["hub","hub","학교"],["overview",c+"-overview","개요"],["archive",c+"-archive","아카이브"],["interview",c+"-interview","면접"],["demo",c+"-demo","실연"]].map(([k,h,l])=>`<a href="#${esc(h)}"${cp(k==="hub"?r.v==="hub":r.tab===k)}>${icon(k)}${l}</a>`).join("")+`<button data-tools="pin">${icon("tools")}메모·고정</button>`}
 
 /* ================= 렌더 ================= */
@@ -715,10 +715,13 @@ document.addEventListener("click",e=>{const t=e.target.closest("button,a");if(!t
   if(window.claude?.use){claude.use("downloads").then(dl=>{if(!dl)throw 0;return dl.save({filename:fn,data})}).then(()=>msg("파일을 저장했습니다."),()=>msg("파일 저장이 취소되었거나 막혔습니다. '백업 내용 복사'를 쓰세요."));return}
   try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type:"application/json"}));a.download=fn;document.body.append(a);a.click();a.remove();msg("파일 저장을 요청했습니다. 저장되지 않으면 '백업 내용 복사'를 쓰세요.")}catch(er){msg("이 화면에서는 파일 저장이 막혀 있습니다. '백업 내용 복사'를 쓰세요.")}return}
  if(t.id==="bk-load"){restore($("#bk").value);return}
+ if(t.id==="gs-connect"){G.connect(($("#gs-token")?.value||"").trim());return}
+ if(t.id==="gs-now"){G.sync(true);return}
+ if(t.id==="gs-off"){if(confirm("이 기기에서 GitHub 동기화를 끕니다. 이 기기의 데이터와 Gist의 데이터는 그대로 남습니다."))G.off();return}
 });
 $("#scrim").addEventListener("click",()=>setTools(false));
 addEventListener("keydown",e=>{if(e.key==="Escape"&&T.open)setTools(false)});
-function restore(txt){const msg=m=>{const el=$("#bk-msg");if(el)el.textContent=m};try{const o=JSON.parse(txt);if(typeof o!=="object"||!o||Array.isArray(o))throw 0;let n=0;for(const k in o){const x=o[k];if(x&&typeof x==="object"&&"v" in x&&(!S[k]||(x.t||0)>=(S[k].t||0))){S[k]={v:x.v,t:x.t||Date.now()};n++;if(col)col.doc(k).set({v:JSON.stringify(x.v),t:S[k].t}).catch(()=>{})}}persist();render();msg(`복원했습니다. ${n}개 항목을 반영했습니다.`)}catch(e){msg("내용을 읽을 수 없습니다. 백업에서 복사한 전체 내용을 넣어 주세요.")}}
+function restore(txt){const msg=m=>{const el=$("#bk-msg");if(el)el.textContent=m};try{const o=JSON.parse(txt);if(typeof o!=="object"||!o||Array.isArray(o))throw 0;let n=0;for(const k in o){const x=o[k];if(x&&typeof x==="object"&&"v" in x&&(!S[k]||(x.t||0)>=(S[k].t||0))){S[k]={v:x.v,t:x.t||Date.now()};n++;if(col)col.doc(k).set({v:JSON.stringify(x.v),t:S[k].t}).catch(()=>{})}}persist();G.schedule();render();msg(`복원했습니다. ${n}개 항목을 반영했습니다.`)}catch(e){msg("내용을 읽을 수 없습니다. 백업에서 복사한 전체 내용을 넣어 주세요.")}}
 document.addEventListener("change",e=>{const x=e.target;
  if(x.dataset.fk){const c={...get(x.dataset.fk,{})};c[x.dataset.i]=x.checked;put(x.dataset.fk,c);return}
  if(x.dataset.uk){put(x.dataset.uk,get(x.dataset.uk,[]).map(i=>i.id===x.dataset.id?{...i,done:x.checked}:i));return}
@@ -739,6 +742,47 @@ document.addEventListener("submit",e=>{const f=e.target,k=f.dataset.form;if(!k)r
   else if(id){put("schools",get("schools",[]).map(x=>x.id===id?{...x,...rec}:x))}
   else{if(!rec.name)return;const nid="s"+uid().replace(/[^a-z0-9]/g,"").slice(0,8);put("schools",[...get("schools",[]),{id:nid,short:"",...rec}],true);showAdd=false;put("cur",nid,true);go(nid+"-overview")}}});
 
+
+/* ================= GitHub Gist 동기화 (GitHub Pages 등에서 열 때) ================= */
+const GK="prep-gist",GFILE="prep-data.json",GDESC="면접·실연 허브 동기화 (prep-sync)",GAPI="https://api.github.com";
+const G={cfg:(()=>{try{return JSON.parse(localStorage.getItem(GK)||"null")}catch(e){return null}})(),busy:false,again:false,timer:null,last:0,err:"",
+ on(){return !!(this.cfg&&this.cfg.token&&this.cfg.id)&&!col},
+ save(){try{this.cfg?localStorage.setItem(GK,JSON.stringify(this.cfg)):localStorage.removeItem(GK)}catch(e){}},
+ async api(path,opt={}){const r=await fetch(GAPI+path,{...opt,headers:{"Accept":"application/vnd.github+json","Authorization":"Bearer "+this.cfg.token,"X-GitHub-Api-Version":"2022-11-28",...(opt.body?{"Content-Type":"application/json"}:{})}});
+  if(r.status===401)throw new Error("토큰이 맞지 않거나 만료되었습니다. 새 토큰으로 다시 연결하세요.");
+  if(r.status===403||r.status===404)throw new Error("토큰에 Gist 권한이 없거나 Gist를 찾을 수 없습니다. 'gist' 권한으로 만든 토큰인지 확인하세요.");
+  if(!r.ok)throw new Error("GitHub 응답 오류 "+r.status);return r.status===204?null:r.json()},
+ async readRemote(){const g=await this.api("/gists/"+this.cfg.id);const f=g.files&&g.files[GFILE];if(!f)return {};
+  let txt=f.content;if(f.truncated&&f.raw_url){const r=await fetch(f.raw_url);txt=await r.text()}
+  try{const o=JSON.parse(txt||"{}");return o&&typeof o==="object"&&!Array.isArray(o)?o:{}}catch(e){return {}}},
+ merge(o){let changed=0,localNewer=0;for(const k in o){const x=o[k];if(x&&typeof x==="object"&&"v" in x&&(!S[k]||(x.t||0)>(S[k].t||0))){S[k]={v:x.v,t:x.t||0};changed++}}
+  for(const k in S){if(!o[k]||(S[k].t||0)>(o[k].t||0))localNewer++}return {changed,localNewer}},
+ async sync(manual){if(!this.on())return;if(this.busy){this.again=true;return}this.busy=true;clearTimeout(this.timer);this.status("동기화 중…");
+  try{const remote=await this.readRemote();const {changed,localNewer}=this.merge(remote);
+   if(changed){persist();const a=document.activeElement;if(a&&a.matches("input,textarea,select"))pending=true;else render()}
+   if(localNewer){await this.api("/gists/"+this.cfg.id,{method:"PATCH",body:JSON.stringify({files:{[GFILE]:{content:JSON.stringify(S)}}})})}
+   this.last=Date.now();this.err="";this.status()}
+  catch(e){this.err=e.message||"네트워크 오류. 인터넷 연결을 확인하세요.";this.status()}
+  finally{this.busy=false;if(this.again){this.again=false;this.schedule(800)}}},
+ schedule(ms){if(!this.on())return;clearTimeout(this.timer);this.timer=setTimeout(()=>this.sync(),ms||2500);this.status("변경 사항 올리는 중…")},
+ async connect(token){const msg=m=>{const el=$("#gs-msg");if(el)el.textContent=m};if(!token){msg("토큰을 붙여 넣어 주세요.");return}
+  this.cfg={token};msg("확인 중…");
+  try{const u=await this.api("/user");let id=null;
+   for(let page=1;page<=5&&!id;page++){const L=await this.api("/gists?per_page=100&page="+page);if(!L.length)break;const hit=L.find(g=>g.description===GDESC&&g.files&&g.files[GFILE]);if(hit)id=hit.id}
+   if(!id){const g=await this.api("/gists",{method:"POST",body:JSON.stringify({description:GDESC,public:false,files:{[GFILE]:{content:JSON.stringify(S)}}})});id=g.id}
+   this.cfg={token,id,user:u.login};this.save();await this.sync(true);render();const el=$("#gs-msg");if(el)el.textContent=this.err?this.err:"연결했습니다. 이제 이 기기의 변경 내용이 자동으로 올라가고, 다른 기기의 내용도 불러옵니다."}
+  catch(e){this.cfg=null;this.save();msg(e.message||"연결하지 못했습니다. 인터넷 연결과 토큰을 확인하세요.")}},
+ off(){clearTimeout(this.timer);this.cfg=null;this.save();this.err="";render()},
+ status(t){const txt=t||syncLabel();const a=$("#sync");if(a)a.textContent=txt;const b=$("#gs-status");if(b)b.textContent=txt}};
+function syncLabel(){if(col)return "저장: 이 기기 + 내 계정(폰·PC 동기화)";if(!G.on())return "저장: 이 기기";if(G.err)return "동기화 오류: "+G.err;
+ return "저장: 이 기기 + GitHub"+(G.last?" · 마지막 동기화 "+new Date(G.last).toLocaleTimeString("ko-KR",{hour:"2-digit",minute:"2-digit"}):"")}
+function gistCard(){if(col)return `<div class="card span"><h3>기기 간 동기화</h3><p class="src" style="margin:0">이 화면은 Claude 계정으로 이미 동기화됩니다.</p></div>`;
+ if(G.on())return `<div class="card span"><h3>기기 간 동기화 · GitHub Gist <span class="b ok">켜짐</span></h3><p id="gs-status" role="status">${esc(syncLabel())}</p><p class="src">계정 ${esc(G.cfg.user||"")} · 입력하면 몇 초 뒤 자동으로 올라가고, 페이지를 열거나 다시 볼 때 다른 기기의 내용을 불러옵니다. 같은 항목을 두 기기에서 고치면 나중에 고친 쪽이 남습니다.</p><div class="bar"><button class="btn pri" id="gs-now">지금 동기화</button><button class="btn" id="gs-off">이 기기에서 동기화 끄기</button></div><p class="src" style="margin:0">공용 PC에서는 다 쓴 뒤 꼭 '동기화 끄기'를 누르세요. 토큰이 이 브라우저에 저장되어 있습니다.</p></div>`;
+ return `<div class="card span"><h3>기기 간 동기화 · GitHub Gist</h3><p>PC·휴대폰 어디서든 같은 답변과 메모를 보려면 기기마다 처음 한 번 연결하세요.</p>
+ <ol><li><a href="https://github.com/settings/tokens/new?scopes=gist&amp;description=prep-sync" target="_blank" rel="noopener">GitHub 토큰 만들기</a>를 엽니다(GitHub 로그인 필요). 'gist'만 체크되어 있는지 확인합니다.</li><li>Expiration(만료)은 원하는 기간으로 고르고 맨 아래 <b>Generate token</b>을 누릅니다.</li><li>나온 토큰(ghp_로 시작)을 복사해 아래에 붙여 넣고 <b>연결</b>을 누릅니다. 토큰은 한 번만 보이니 메모 앱에 따로 적어 두면 다른 기기에서도 씁니다.</li></ol>
+ <div class="bar"><input id="gs-token" type="password" autocomplete="off" placeholder="ghp_… 토큰 붙여 넣기" aria-label="GitHub 토큰" style="flex:1;min-width:200px"><button class="btn pri" id="gs-connect">연결</button></div>
+ <p class="src" id="gs-msg" role="status"></p><p class="src" style="margin:0">데이터는 내 GitHub 계정의 비공개(secret) Gist 하나에 저장됩니다. 검색·목록에는 나오지 않지만 주소를 아는 사람은 볼 수 있습니다. 토큰은 Gist 권한만 있어 저장소에는 손댈 수 없습니다.</p></div>`}
+G.sync();document.addEventListener("visibilitychange",()=>{if(!G.on())return;if(document.visibilityState==="visible")G.sync();else if(G.timer){clearTimeout(G.timer);G.sync()}});setInterval(()=>{if(G.on()&&document.visibilityState==="visible")G.sync()},60000);
 render();
 if(SAMPLE==="wait")claude.use("sample").then(f=>{SAMPLE=typeof f==="function"?f:null;refreshSlots()},()=>{SAMPLE=null;refreshSlots()});
 
