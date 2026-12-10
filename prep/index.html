@@ -98,6 +98,9 @@ th{font-size:13px;color:var(--mute);font-weight:600}
 mark.fm{background:none;color:inherit;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;cursor:help}mark.fm.fx{text-decoration-color:var(--red);text-decoration-style:wavy}mark.fm.gd{text-decoration-color:#2f8a5b}mark.fm.ft{text-decoration-color:#d19a1a;text-decoration-style:dashed}mark.fm sup{font-size:10px;font-weight:700;color:var(--mute);margin-left:1px}
 .fbl{margin:8px 0;padding-left:20px}.fbl li{margin:6px 0}.fk{font-size:12px;font-weight:700;border-radius:6px;padding:0 6px}.fk.fx{background:light-dark(#fde2dd,#4a221d);color:var(--red)}.fk.gd{background:light-dark(#dcf1e4,#1d3a2a);color:#2f8a5b}.fk.ft{background:var(--yel);color:#3a2a00}
 .fbs{border:1px dashed var(--line);border-radius:10px;padding:10px 12px;margin-top:8px}.fbsd{line-height:1.9;white-space:pre-wrap}.fbsd del{color:var(--red);text-decoration:line-through;opacity:.75}.fbsd ins{text-decoration:none;background:light-dark(#dcf1e4,#1d3a2a);border-radius:3px}
+.cmp{border:1px solid var(--line);border-radius:10px;padding:10px;margin:10px 0}.cmpbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px}.cmpbar select{max-width:100%}
+.cmpg{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:640px){.cmpg{grid-template-columns:1fr}}.cmpc{background:light-dark(#fafaf7,#1d1d1b);border-radius:8px;padding:8px}.cmph{font-weight:700}.cmps{font-size:13px;margin:2px 0 6px}.cmpt{line-height:1.8;white-space:pre-wrap}
+.cup{color:light-dark(#18794e,#5bd08f);font-weight:600}.cdn{color:var(--red);font-weight:600}.cn{color:inherit}.cmpk{margin-top:10px}.cmpk ul{margin:4px 0;padding-left:18px}.cmpk li{margin:3px 0}.cmpd{margin-top:8px}
 .uqe{margin:4px 0}.uqe textarea{width:100%}
 .banner{margin:0 0 14px;display:block}.banner .btn{margin:0 4px}.banner.warn{border-color:var(--red)}
 .qgrp{border-left:3px solid var(--line);padding:6px 0 4px 12px;margin:10px 0}.qgrp ul{margin:6px 0 0;padding-left:18px}.qgrp li{margin:8px 0}.qgrp li b{font-weight:600}
@@ -672,10 +675,40 @@ function fbHtml(k){const F=get("fb:"+k,[]);let h="";const rq=get("fbreq:"+k,null
  if(rq)h+=`<div class="note" style="margin:0 0 8px">피드백을 Claude에게 요청했습니다(${fmtT(rq.t)}). 채팅에서 <b>"피드백"</b>이라고 하면 Claude가 답변에 밑줄과 제안을 달아 이 자리에 넣습니다.</div>`;
  if(F.length){h+=fbCard(k,F[0]);if(F.length>1)h+=`<details class="hint"><summary>이전 피드백 ${F.length-1}개</summary>${F.slice(1).map(x=>fbCard(k,x,true)).join("")}</details>`}
  return h}
+
+const CMP={};
+function cmpNorm(x){return String(x||"").replace(/\s+/g," ").trim()}
+function cmpVers(k){const V=[];const seen=new Set();const add=(o)=>{const n=cmpNorm(o.text);if(!n||seen.has(n))return;seen.add(n);V.push({...o,text:n})};
+ for(const r of get("rec:"+k,[]))add({kind:"rec",t:r.t||0,text:r.ct||r.text||"",dur:r.dur||0,label:"녹음"});
+ for(const f of get("fb:"+k,[]))if(f.ans)add({kind:"fb",t:(f.t||0)-1,text:f.ans,label:"피드백 받은 답"});
+ for(const f of get("fb:"+k,[]))if(f.acc&&f.sugg)add({kind:"sugg",t:f.t||0,text:f.sugg,label:"받아들인 제안"});
+ const a=get("a:"+k,"");if(cmpNorm(a)){const n=cmpNorm(a);const i=V.findIndex(v=>v.text===n);if(i>=0)V[i].cur=true;else V.push({kind:"cur",t:Date.now(),text:n,label:"지금 답변",cur:true})}
+ V.sort((a,b)=>a.t-b.t);V.forEach((v,i)=>{v.n=i+1});return V}
+function cmpBtn(k){const n=cmpVers(k).length;return n>=2?`<button type="button" class="btn sm" data-cmp="${esc(k)}" aria-expanded="${!!CMP[k]}">${CMP[k]?"비교 닫기":"답변 비교 ("+n+"개)"}</button>`:""}
+const HEDGE=/것 같|사실|그런|뭔가|약간|좀|어떻게 보면|그냥/g;
+function cmpStat(v){const c=v.text.replace(/\s/g,"").length;const sec=v.dur||Math.round(c/4.5);const h=(v.text.match(HEDGE)||[]).length;
+ return {c,sec,est:!v.dur,h,rate:sec?Math.round(c/sec*10)/10:0}}
+function cmpHtml(k){const V=cmpVers(k);if(V.length<2)return "";const st=CMP[k]||{};let a=st.a??0,b=st.b??V.length-1;if(a>=V.length)a=0;if(b>=V.length)b=V.length-1;
+ const A=V[a],B=V[b],SA=cmpStat(A),SB=cmpStat(B);
+ const opt=(sel,nm)=>`<select data-cmpsel="${esc(k)}" data-w="${nm}">${V.map((v,i)=>`<option value="${i}"${i===sel?" selected":""}>${v.n}차 · ${esc(v.label)}${v.cur?" (지금)":""} · ${fmtT(v.t)}</option>`).join("")}</select>`;
+ const dl=(x,y,low)=>{if(x===y)return "";const better=low?y<x:y>x;return ` <span class="${better?"cup":"cdn"}">${y>x?"▲":"▼"}${Math.abs(Math.round((y-x)*10)/10)}</span>`};
+ const tsec=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
+ const box=(v,S,o)=>`<div class="cmpc"><div class="cmph">${o}</div><div class="cmps">글자 ${S.c}${o==="B"?dl(SA.c,S.c,false).replace(/cup|cdn/,"cn"):""} · ${S.est?"예상 ":""}${tsec(S.sec)}${o==="B"?dl(SA.sec,S.sec,SA.sec>70):""} · 흐린 말 ${S.h}${o==="B"?dl(SA.h,S.h,true):""}</div><div class="cmpt">${esc(v.text)}</div></div>`;
+ // checklist from latest feedback on A (or the earliest feedback before B)
+ const F=get("fb:"+k,[]);const f=F.find(x=>cmpNorm(x.ans)===A.text)||[...F].filter(x=>(x.t||0)<=B.t).sort((x,y)=>(y.t||0)-(x.t||0))[0];
+ let chk="";if(f&&(f.marks||[]).length){const items=f.marks.map((m,i)=>{const inA=A.text.includes(cmpNorm(m.q)),inB=B.text.includes(cmpNorm(m.q));let r;
+   if(m.kind==="good")r=inB?'<span class="cup">유지</span>':'<span class="cdn">빠짐</span>';else r=inB?'<span class="cdn">그대로</span>':'<span class="cup">고쳐짐</span>';
+   return `<li><span class="fk ${m.kind==="good"?"gd":m.kind==="fact"?"ft":"fx"}">${m.kind==="good"?"좋은 점":m.kind==="fact"?"사실 확인":"고칠 곳"}</span> “${esc(m.q)}” → ${r}${inA?"":' <span class="src">(왼쪽 답에도 없음)</span>'}</li>`}).join("");
+  const fixed=f.marks.filter(m=>m.kind!=="good"&&!B.text.includes(cmpNorm(m.q))).length,tot=f.marks.filter(m=>m.kind!=="good").length;
+  chk=`<div class="cmpk"><b>피드백(${fmtT(f.t)}) 지적이 오른쪽 답에서 고쳐졌나</b> · ${fixed}/${tot}<ul>${items}</ul><p class="src" style="margin:4px 0 0">글자가 그대로 남아 있는지만 봅니다. 뜻이 나아졌는지는 직접 읽어 판단하세요.</p></div>`}
+ return `<div class="cmp"><div class="cmpbar"><label>왼쪽 ${opt(a,"a")}</label><label>오른쪽 ${opt(b,"b")}</label></div>
+ <div class="cmpg">${box(A,SA,"A")}${box(B,SB,"B")}</div>${chk}
+ <details class="cmpd"><summary>바뀐 부분만 보기(왼쪽 → 오른쪽)</summary><div class="fbsd">${wdiff(A.text,B.text)}</div></details>
+ <p class="src" style="margin:6px 0 0">시간: 녹음은 실제 길이, 글로 쓴 답은 1초에 4.5자로 잡은 예상치. 1분 답변 목표는 약 0:50~1:10. 흐린 말: '것 같', '사실', '그런', '뭔가', '약간', '좀', '그냥' 개수.</p></div>`}
 function fbRefresh(k){const el=document.getElementById("fbw-"+k);if(el)el.innerHTML=fbHtml(k);const sl=document.querySelector(`[data-fbslot="${CSS.escape(k)}"]`);if(sl){const t=document.createElement("span");t.innerHTML=fbBtn(k);sl.replaceWith(t.firstElementChild)}}
 function applyFeedback(o){let n=0;for(const k in o){const f=o[k];if(!f||!f.id)continue;const L=get("fb:"+k,[]);if(L.some(x=>x.id===f.id))continue;put("fb:"+k,[{...f,t:f.t||Date.now(),by:f.by||"Claude"},...L].slice(0,10),true);if(get("fbreq:"+k,null))put("fbreq:"+k,null,true);fbRefresh(k);n++}if(n)toast("Claude 피드백 "+n+"건 도착")}
 function qa(k,q,o){QREG[k]={q:strip(q),...o};const a=get("a:"+k,"");return `<article class="qa ${o.mine?"mine":(o.gi!==undefined?o.gi:isGi0(k))?"gi":"ai"}" id="qa-${esc(k)}"><div class="qh">${o.mine?'<span class="b me">내가 등록</span>':o.real?'<span class="b ok">실제 출제</span>':o.rev?'<span class="b ok">후기·기출</span>':'<span class="b ai">AI 예상</span>'} ${o.tag?`<span class="src">${esc(o.tag)}</span>`:""}${o.src?` <span class="src">· ${o.link?`<a href="${esc(o.link)}" target="_blank" rel="noopener">${esc(o.src)}</a>`:esc(o.src)}</span>`:""}${(()=>{const r=o.rank||qRank(k),l=qLevel(r[0]);return `<span class="qp ${l[1]}" title="${esc(r[1])}">${(o.gi!==undefined?o.gi:isGi0(k))?"기출 · ":""}나올 가능성 ${l[0]}</span> <span class="src">근거: ${esc(r[1])}</span>`})()}<h4>${q}</h4>${o.why||o.hint?`<details class="hint"><summary>평가 의도 · 답변 재료</summary><p class="src" style="margin:0 0 6px">${o.why?"평가 의도: "+esc(o.why)+"<br>":""}${o.hint?"답변 재료: "+esc(o.hint):""}</p></details>`:""}${o.grp?grpHtml(k,o.grp):""}${pinBtn(o.sid||cur(),"q:"+k)}${o.del?`<button type="button" class="btn sm" data-uqedit="${esc(o.del)}" data-id="${esc(o.id)}">질문 수정</button> <button type="button" class="btn sm" data-uldel="${esc(o.del)}" data-id="${esc(o.id)}">질문 삭제</button>`:""}</div>
- <div class="ans"><div id="fbw-${esc(k)}">${fbHtml(k)}</div><label class="al" for="a-${esc(k)}">나의 답변</label><textarea id="a-${esc(k)}" data-ak="${esc(k)}" placeholder="결론 → 근거·사례 → 다짐 순서로, 1분 분량(약 250~350자)">${esc(a)}</textarea><div class="qbar"><span class="cnt" id="cnt-${esc(k)}">${cnt(a)}</span><button type="button" class="btn sm" data-rec="${esc(k)}">녹음으로 답하기</button>${fbBtn(k)}</div><div class="rec" id="rec-${esc(k)}">${recHtml(k)}</div></div></article>`}
+ <div class="ans"><div id="fbw-${esc(k)}">${fbHtml(k)}</div><label class="al" for="a-${esc(k)}">나의 답변</label><textarea id="a-${esc(k)}" data-ak="${esc(k)}" placeholder="결론 → 근거·사례 → 다짐 순서로, 1분 분량(약 250~350자)">${esc(a)}</textarea><div class="qbar"><span class="cnt" id="cnt-${esc(k)}">${cnt(a)}</span><button type="button" class="btn sm" data-rec="${esc(k)}">녹음으로 답하기</button>${fbBtn(k)}${cmpBtn(k)}</div><div class="rec" id="rec-${esc(k)}">${recHtml(k)}</div><div id="cmp-${esc(k)}">${CMP[k]?cmpHtml(k):""}</div></div></article>`}
 function schoolCtx(s){if(s.id==="yc")return "학교법인 양정의숙 자율형사립고 양정고등학교(서울 목동). 1905년 엄주익이 교육구국 정신으로 양정의숙 설립. 창학정신 몽이양정(『주역』 몽괘 '蒙以養正 聖功也': 어리고 깨이지 않았을 때 바름을 기름). 손기정 등 동문, 예절 기반 인성교육. 2026학년도 신입생 모집 미달(0.86:1) 보도. 공고 인재상: 명문 사학 발전에 기여할 수업지도 능력, 학생지도 열정, 책무성. 응시자격 첫 줄: 건학이념을 실현하기에 적합한 자. 채용: 2027학년도 기간제교사 국어(1년 계약), 7배수 2차 수업실연·면접. 지원자: 교육학 주전공·국어교육 복수전공 졸업 예정 신규, 학원 국어 강사 경력 약 2년, 자소서에서 비고츠키 근접발달영역을 교직관으로 제시.";
  return `${s.name}(${s.kind}) ${s.role} ${s.subject||""} 채용. 상태: ${s.status}. 메모: ${s.note||"없음"}`}
 async function askFb(k){const o=QREG[k];const w=()=>document.getElementById("fbw-"+k);const ans=get("a:"+k,"").trim();
@@ -1038,6 +1071,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("button,a");if(!t
  if(d.uqedit){const it=get(d.uqedit,[]).find(x=>x.id===d.id);const h=t.closest(".qa")?.querySelector("h4");const g0=d.uqedit==="ul:common:q"?"common":(it&&it.grp)||"school";
   if(it&&h)h.innerHTML=`<form class="f uqe" data-form="uqedit" data-k="${esc(d.uqedit)}" data-id="${esc(d.id)}"><div class="w"><label class="l">질문</label><textarea name="t" style="min-height:56px" aria-label="질문 수정">${esc(it.text)}</textarea></div><div><label class="l">넣을 곳</label><select name="g">${Object.entries(GRP).map(([k2,v2])=>`<option value="${k2}"${k2===g0?" selected":""}>${v2}</option>`).join("")}</select></div><div><label class="l">종류</label><select name="cat"><option value="">자동 분류</option>${QCATS.map(([c,n])=>`<option value="${c}"${c===(it.cat||"")?" selected":""}>${n}</option>`).join("")}</select></div><div><label class="l">근거</label><input name="src" value="${esc(it.src||"")}"></div><div class="w bar"><button class="btn sm pri">저장</button><button type="button" class="btn sm" data-uqcancel>취소</button></div></form>`;h?.querySelector("textarea")?.focus();return}
  if(d.uqcancel!==undefined){render();return}
+ if(d.cmp){const k=d.cmp;if(CMP[k])delete CMP[k];else CMP[k]={};const el=document.getElementById("cmp-"+k);if(el)el.innerHTML=CMP[k]?cmpHtml(k):"";t.outerHTML=cmpBtn(k);return}
  if(d.fb){askFb(d.fb);return}
  if(d.fbreq){const k=d.fbreq,ans=get("a:"+k,"").trim();if(!ans){toast("먼저 답변을 써 주세요(녹음 후 '답변 칸에 넣기'도 됩니다).");return}
   if(!R.on()){toast("피드백 요청은 기기 간 동기화(비공개 저장소)를 연결해야 Claude에게 전달됩니다.");return}
@@ -1074,7 +1108,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("button,a");if(!t
 $("#scrim").addEventListener("click",()=>setTools(false));
 addEventListener("keydown",e=>{if(e.key==="Escape"&&T.open)setTools(false)});
 function restore(txt){const msg=m=>{const el=$("#bk-msg");if(el)el.textContent=m};try{const o=JSON.parse(txt);if(typeof o!=="object"||!o||Array.isArray(o))throw 0;const {changed}=mergeState(o);persist();if(col)for(const k in o)if(S[k])CQ.q.add(k);colRun();G.schedule();R.sschedule(800);render();msg(`합쳤습니다. 바뀐 항목 ${changed}개. 목록(할 일·메모·자료)은 양쪽 항목을 모두 남기고, 답변처럼 하나뿐인 칸은 더 최근에 고친 쪽을 남겼습니다.`)}catch(e){msg("내용을 읽을 수 없습니다. 백업에서 복사한 전체 내용을 넣어 주세요.")}}
-document.addEventListener("change",e=>{const x=e.target;
+document.addEventListener("change",e=>{const x=e.target;if(x.dataset&&x.dataset.cmpsel){const k=x.dataset.cmpsel;CMP[k]={...(CMP[k]||{}),[x.dataset.w]:+x.value};const el=document.getElementById("cmp-"+k);if(el)el.innerHTML=cmpHtml(k);return}
  if(x.dataset.fk){const c={...get(x.dataset.fk,{})};c[x.dataset.i]=x.checked;put(x.dataset.fk,c);return}
  if(x.dataset.uk){put(x.dataset.uk,get(x.dataset.uk,[]).map(i=>i.id===x.dataset.id?{...i,done:x.checked}:i));return}
  if(x.id==="bk-in"&&x.files[0])x.files[0].text().then(restore)});
