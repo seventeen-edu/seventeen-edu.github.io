@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1f3b33">
+<title>교사 면접 및 수업실연 준비</title>
+<meta name="claude:search" content="사립고·자사고 국어 교사 면접과 수업실연 준비를 한곳에 모은 모바일 학습 노트. 준비 로드맵 진행 체크, 학교 분석 카드(근거·직접 확인 필요·해석 표시), 단계별 메모, 실연 기록 일지를 칠판 느낌의 화면에서 다룬다. 교원 임용 면접 준비장, 스터디 노트, 체크리스트 앱에 가깝다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/*
+VOICE: 차분한 교무수첩. 군더더기 없이 근거와 할 일이 먼저.
+IDEA: 교실 칠판 + 교사의 빨간 펜 첨삭 노트.
+PICTURE: 첫 화면의 칠판 위 9단계 준비 로드맵(분필 선), 탭하면 상태가 바뀜.
+COLOUR and TYPE: 칠판 녹색 #1f3b33, 분필 흰색, 첨삭 빨강 #d8443a, 확인 필요 노랑 분필 #f2c14e / Pretendard 4단계.
+LAYOUT: 상단 칠판 밴드 → 본문 카드(접기·펴기) → 하단 고정 탭바(엄지 조작).
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f2ec,#111a17);--card:light-dark(#fff,#18231f);--ink:light-dark(#1a2420,#e8ece9);--mute:light-dark(#5b6762,#9fb0a8);
+--line:light-dark(#dcd8cd,#2a3a34);--board:#1f3b33;--chalk:#eef3ef;--red:light-dark(#c8382f,#ff7a6e);--yel:#f2c14e;--ok:light-dark(#2f6f57,#7fd3ae)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+a{color:var(--ok)}
+.board{background:var(--board);color:var(--chalk);padding:calc(22px + env(safe-area-inset-top)) max(5vw,16px) 26px;background-image:radial-gradient(ellipse at 20% 0%,#2b5246 0,transparent 60%),radial-gradient(ellipse at 90% 100%,#183029 0,transparent 55%)}
+.board h1{font-size:clamp(26px,6vw,40px);line-height:1.1;margin:0;letter-spacing:-.03em;text-wrap:balance;font-weight:800}
+.board .sub{color:#bcd0c6;margin:.5em 0 0;font-size:15px}
+.dd{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px;font-size:15px}
+.dd input{background:#2a4a40;color:var(--chalk);border:1px solid #4d7466;border-radius:8px;padding:8px 10px;font:inherit;font-size:16px;min-height:44px}
+.dd b{font-size:22px;color:var(--yel)}
+.road{margin-top:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.road h2{grid-column:1/-1;font-size:14px;color:#a9c3b7;margin:6px 0 -2px;font-weight:600}
+.st{all:unset;cursor:pointer;display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1.5px dashed #6f9486;border-radius:10px;min-height:44px;font-size:14px;line-height:1.35;color:var(--chalk)}
+.st:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.st i{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid #9fbfb2;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:700}
+.st[data-s="1"]{border-style:solid;border-color:var(--yel)}.st[data-s="1"] i{border-color:var(--yel);color:var(--yel)}
+.st[data-s="2"]{border-style:solid;border-color:#8fd0b0;background:#2a4a40}.st[data-s="2"] i{background:#8fd0b0;border-color:#8fd0b0;color:var(--board)}
+.legend{font-size:13px;color:#a9c3b7;margin-top:10px}
+main{max-width:860px;margin:0 auto;padding:20px max(4vw,14px)}
+section[data-tab]{display:none}section[data-tab].on{display:block}
+.ttl{font-size:26px;line-height:1.15;margin:4px 0 6px;letter-spacing:-.02em;font-weight:800}
+.lead{color:var(--mute);margin:0 0 16px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.btn{font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.btn.pri{background:var(--board);color:var(--chalk);border-color:var(--board)}
+.btn[aria-pressed=true]{background:var(--yel);color:#2a2200;border-color:var(--yel)}
+.btn:focus-visible,summary:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+details.c{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:0 0 12px;overflow:hidden}
+details.c>summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;gap:10px;align-items:center;font-weight:700;font-size:17px;min-height:52px}
+details.c>summary::-webkit-details-marker{display:none}
+details.c>summary::after{content:"";margin-left:auto;flex:none;width:9px;height:9px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);transition:transform .2s}
+details.c[open]>summary::after{transform:rotate(-135deg)}
+.bd{padding:0 16px 16px}
+.bd h4{margin:16px 0 6px;font-size:15px}
+.bd ul{padding-left:1.2em;margin:6px 0}.bd li{margin:4px 0}
+.b{display:inline-block;font-size:12px;font-weight:700;padding:1px 7px;border-radius:6px;vertical-align:1px;white-space:nowrap;margin-right:4px}
+.b.ok{background:light-dark(#e2f1ea,#1f3d31);color:var(--ok)}
+.b.chk{background:#f2c14e;color:#3a2a00}
+.b.inf{background:light-dark(#fde6e4,#43211e);color:var(--red)}
+.src{font-size:13px;color:var(--mute)}
+.only-chk li:not(:has(.b.chk)),.only-chk tbody tr:not(:has(.b.chk)){display:none}
+.only-chk details.c:not(:has(.b.chk)){display:none}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:start;vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600}
+.memo{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
+.memo label{font-size:13px;color:var(--red);font-weight:700}
+textarea,.f input,.f select{width:100%;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:10px;padding:10px;background:light-dark(#fffef9,#121b18);color:var(--ink)}
+textarea{min-height:84px;resize:vertical}
+.saved{font-size:12px;color:var(--mute);margin-left:6px}
+.ck{display:flex;gap:10px;align-items:flex-start;padding:6px 0;min-height:44px}
+.ck input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--board)}
+.ck.done span{text-decoration:line-through;color:var(--mute)}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:8px 0}
+.f .w{grid-column:1/-1}
+.log{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;font-size:15px}
+.log b{display:block}
+.note{background:light-dark(#fff7dc,#2b2510);border-left:4px solid var(--yel);padding:10px 12px;border-radius:0 10px 10px 0;margin:10px 0;font-size:15px}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--board);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -4px 16px #0003}
+nav.tabs a{color:#b6ccc2;text-decoration:none;text-align:center;font-size:13px;padding:10px 2px 9px;min-height:56px;display:flex;flex-direction:column;align-items:center;gap:3px}
+nav.tabs a svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8}
+nav.tabs a[aria-current=page]{color:var(--yel);font-weight:700}
+#sync{font-size:12px;color:#a9c3b7;margin-top:8px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;white-space:normal;color:var(--mute);font-size:13px}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="board">
+  <h1>교사 면접 및 수업실연 준비</h1>
+  <p class="sub">양정고를 포함한 사립고·자사고 국어 교사 · 교직관의 만능틀은 비고츠키</p>
+  <div class="dd"><label for="ddate">면접·실연 날짜</label><input type="date" id="ddate"><span id="dleft"></span></div>
+  <div class="road" id="road"></div>
+  <p class="legend">단계를 누르면 예정 → 진행 중 → 완료로 바뀝니다.</p>
+  <p id="sync">저장: 이 기기</p>
+</header>
+
+<main>
+<!-- ============ 홈 ============ -->
+<section data-tab="home">
+  <h2 class="ttl">지금 할 일</h2>
+  <p class="lead">현재 단계는 <b>면접 1단계 · 양정고등학교 분석</b>입니다. 단계가 끝날 때마다 이 사이트에 내용이 쌓입니다.</p>
+  <div class="note"><b>표시 읽는 법</b><br><span class="b ok">근거 있음</span> 출처로 확인한 사실 · <span class="b chk">직접 확인 필요</span> 최신 공식 자료로 다시 봐야 함 · <span class="b inf">해석</span> 자료를 바탕으로 한 추론</div>
+  <details class="c" open><summary>이번 주 체크리스트</summary><div class="bd" id="todo"></div></details>
+  <details class="c"><summary>업데이트 기록</summary><div class="bd"><ul>
+    <li>1차(2026-12-10): 로드맵, 양정고 분석, 면접·실연 단계별 틀, 메모·실연 일지·백업 기능</li>
+  </ul></div></details>
+</section>
+
+<!-- ============ 양정고 분석 ============ -->
+<section data-tab="school" id="schoolSec">
+  <h2 class="ttl">양정고등학교 분석</h2>
+  <p class="lead">면접 1단계. 학교 공식 홈페이지는 이번 조사 환경에서 열리지 않아, 백과사전·언론 보도·채용 플랫폼 검색 결과를 근거로 정리했습니다.</p>
+  <div class="tools"><button class="btn" id="onlyChk" aria-pressed="false">직접 확인 필요만 보기</button><button class="btn" data-openall>모두 펴기</button><button class="btn" data-closeall>모두 접기</button></div>
+
+  <details class="c" open><summary>한눈에 보기</summary><div class="bd">
+    <table class="stack"><thead><tr><th>항목</th><th>내용</th><th>근거</th></tr></thead><tbody>
+      <tr><td>설립</td><td>1905년 2월 11일, 엄주익이 서울 종로구 도렴동에 '양정의숙'으로 설립. 초대 숙장(塾長)</td><td><span class="b ok">근거 있음</span><span class="src">한국민족문화대백과</span></td></tr>
+      <tr><td>설립 정신</td><td>"올바른 교육이 나라를 융성하게 한다"는 <b>교육구국</b>의 신념</td><td><span class="b ok">근거 있음</span><span class="src">한국민족문화대백과</span></td></tr>
+      <tr><td>재정 기반</td><td>1907년 순헌황귀비(엄비)가 구황실 재산과 내탕금으로 재정 지원</td><td><span class="b ok">근거 있음</span><span class="src">한국민족문화대백과</span></td></tr>
+      <tr><td>교훈</td><td>영문 번역만 확인: 심신을 단련하고, 깨우침으로 민족을 구한다는 취지. <b>한글·한자 원문 미확인</b></td><td><span class="b chk">직접 확인 필요</span><span class="src">영문 위키백과</span></td></tr>
+      <tr><td>소재지</td><td>서울 양천구 목동. 1988년 만리동에서 이전</td><td><span class="b ok">근거 있음</span><span class="src">위키백과·지역내일</span></td></tr>
+      <tr><td>상징 동문</td><td>마라토너 손기정 등 일제강점기 독립운동가·민족 인물 배출</td><td><span class="b ok">근거 있음</span><span class="src">영문 위키백과</span></td></tr>
+      <tr><td>법인</td><td>학교법인 양정의숙 (2027학년도 교사 채용 공고 주체)</td><td><span class="b ok">근거 있음</span><span class="src">채용 공고(인크루트)</span></td></tr>
+      <tr><td>학교 유형</td><td>자율형사립고로 분류·보도. 남학교로 표기된 2차 자료 있음. 지정 연도 미확인</td><td><span class="b chk">직접 확인 필요</span><span class="src">머니투데이 2026.2, 학교정보 사이트</span></td></tr>
+      <tr><td>최근 모집</td><td>2026학년도 신입생 모집 경쟁률 0.86 대 1(미달)로 보도</td><td><span class="b ok">근거 있음</span><span class="src">머니투데이 2026.2.19</span></td></tr>
+      <tr><td>교장·학급 수·교육목표</td><td>이번 조사에서 확인 못 함</td><td><span class="b chk">직접 확인 필요</span><span class="src">학교 홈페이지·학교알리미</span></td></tr>
+    </tbody></table>
+    <div class="note">동명 학교 주의: <b>부산 양정고</b>는 학교법인 무산학원 소속의 다른 학교입니다. 검색 결과에 섞여 나옵니다.</div>
+    <div class="memo" data-memo="s-overview"></div>
+  </div></details>
+
+  <details class="c"><summary>건학이념·교훈 읽기</summary><div class="bd">
+    <h4>사실</h4>
+    <ul>
+      <li><span class="b ok">근거 있음</span>설립 동기는 '교육구국'. 1905년은 을사늑약이 체결된 해로, 국권 위기 속 민족 사학으로 출발했습니다.</li>
+      <li><span class="b ok">근거 있음</span>교훈의 영문 번역은 '심신 단련'과 '깨우침을 통한 민족 구원·해방'의 두 축입니다.</li>
+      <li><span class="b chk">직접 확인 필요</span>교훈의 한글·한자 원문, 현재 홈페이지의 교육목표·인재상 문구, 교장 인사말 키워드.</li>
+    </ul>
+    <h4>면접용 해석</h4>
+    <ul>
+      <li><span class="b inf">해석</span>'교육구국'의 오늘 말: 교육은 개인의 성공을 넘어 공동체에 기여하는 사람을 기른다. 국어 교사의 언어는 "자기 생각을 말과 글로 세우고, 타인과 함께 문제를 푸는 시민"입니다.</li>
+      <li><span class="b inf">해석</span>'심신 단련': 지식뿐 아니라 인성·습관·끈기를 함께 본다는 신호. 손기정의 상징성과 맞물려 '꾸준함과 극복'의 서사가 학교 정체성에 녹아 있을 가능성이 큽니다.</li>
+      <li><span class="b inf">해석</span>'깨우침(계몽)': 읽고 쓰는 힘이 곧 깨어 있는 힘이라는 점에서 국어 교과와 가장 직접 이어집니다.</li>
+    </ul>
+    <div class="memo" data-memo="s-motto"></div>
+  </div></details>
+
+  <details class="c"><summary>법인·조직체계</summary><div class="bd">
+    <ul>
+      <li><span class="b ok">근거 있음</span>학교법인 양정의숙이 교원 채용 주체입니다.</li>
+      <li><span class="b chk">직접 확인 필요</span>법인 산하 학교 구성(양정중학교 포함 여부), 이사장·이사회 구성, 법인 홈페이지 유무.</li>
+      <li><span class="b chk">직접 확인 필요</span>학교 조직: 교무·연구·진로진학·학생안전 등 부서명과 학년부 체제(학교알리미 '교원 현황', 학교 홈페이지 '조직도').</li>
+      <li><span class="b inf">해석</span>사립은 법인과 학교가 한 몸으로 움직이므로, 면접에서 "건학이념을 수업과 담임 업무에 어떻게 녹일 것인가", "장기 근속 의지"를 확인하려 할 가능성이 큽니다.</li>
+    </ul>
+    <div class="memo" data-memo="s-org"></div>
+  </div></details>
+
+  <details class="c"><summary>학교 유형과 지금의 상황</summary><div class="bd">
+    <ul>
+      <li><span class="b ok">근거 있음</span>2026학년도 서울 자사고 4곳 모집 미달, 양정고 0.86 대 1로 보도. 같은 기사는 추가 일반고 전환 가능성을 언급했습니다.</li>
+      <li><span class="b ok">근거 있음</span>자사고·외고·국제고 2025년 일괄 일반고 전환 계획은 백지화되어 현 지위가 유지되는 중이며, 서울 대광고는 자사고에서 일반고로 전환을 마쳤습니다.</li>
+      <li><span class="b chk">직접 확인 필요</span>양정고의 자사고 지정 연도와 다음 운영성과 평가 시기, 일반고 전환 검토 여부(서울시교육청 보도자료).</li>
+      <li><span class="b inf">해석</span>학교가 지금 필요한 교사: ① 학생·학부모가 선택할 만한 수업 경쟁력 ② 고교학점제·내신 5등급제 속 진로 맞춤 선택과목 운영 ③ 학생부 세특을 설득력 있게 쓰는 능력 ④ 학교 브랜드를 함께 만드는 사람. 어느 쪽으로 가든(자사고 유지·일반고 전환) 통하는 답을 준비해야 합니다.</li>
+    </ul>
+    <div class="memo" data-memo="s-type"></div>
+  </div></details>
+
+  <details class="c"><summary>교육 프로그램 단서</summary><div class="bd">
+    <p class="src">출처: 내일신문 지역내일, 2020년 10월 기사(2020학년도 기준). 현재 운영 여부는 다시 확인해야 합니다.</p>
+    <ul>
+      <li><span class="b ok">근거 있음</span>예절교육 기반의 인성교육.</li>
+      <li><span class="b ok">근거 있음</span>자기주도 연구·창의력을 키우는 탐색 활동, '세계 속 리더로서의 양정인' 육성 교육과정.</li>
+      <li><span class="b ok">근거 있음</span>창체 동아리 47개, 자율동아리 68개(234명). 예: 발명 메이커반, <b>사기열전 강독반</b>, 영어독서토론반.</li>
+      <li><span class="b chk">직접 확인 필요</span>2026학년도 교육과정 편성표의 국어 선택과목, 독서·논술 프로그램, 방과후 국어 강좌.</li>
+      <li><span class="b inf">해석</span>고전 강독 동아리가 있다는 점은 국어 교사가 '고전 함께 읽기', '독서 토론' 동아리를 맡을 여지를 보여줍니다. 면접에서 "어떤 동아리를 운영할 수 있나"에 구체적으로 답할 재료입니다.</li>
+    </ul>
+    <div class="memo" data-memo="s-prog"></div>
+  </div></details>
+
+  <details class="c"><summary>내재된 전제와 가치관</summary><div class="bd">
+    <p class="src">모두 <span class="b inf">해석</span> 위 사실에서 끌어낸 가설입니다. 홈페이지·면접 후기로 검증하세요.</p>
+    <table class="stack"><thead><tr><th>단서</th><th>내재된 전제</th><th>교사에게 기대하는 것</th></tr></thead><tbody>
+      <tr><td>교육구국, 민족 사학</td><td>교육은 공동체를 위한 것</td><td>사명감, 학생을 사회적 존재로 기르는 관점</td></tr>
+      <tr><td>120년 역사, 황실 지원, 손기정</td><td>전통과 자부심이 학교의 자산</td><td>학교 역사를 알고 '양정인' 정체성을 이어가는 태도</td></tr>
+      <tr><td>심신 단련, 예절 기반 인성교육</td><td>실력과 인성은 함께 간다</td><td>생활지도·담임 역량, 남학생과의 관계 맺기</td></tr>
+      <tr><td>자사고, 모집 경쟁</td><td>학교는 선택받아야 산다</td><td>수업 경쟁력, 진학지도, 세특 기록, 학교 홍보 기여</td></tr>
+      <tr><td>사립 법인</td><td>오래 함께할 구성원을 뽑는다</td><td>장기 근속, 조직 적응, 업무분장 수용성</td></tr>
+    </tbody></table>
+    <div class="memo" data-memo="s-assume"></div>
+  </div></details>
+
+  <details class="c" open><summary>채용에서 중요하게 볼 요소</summary><div class="bd">
+    <h4>공고에서 확인된 것</h4>
+    <ul>
+      <li><span class="b ok">근거 있음</span>학교법인 양정의숙 2027학년도 정교사(국어·미술·일반사회) 3명 채용 공고.</li>
+      <li><span class="b ok">근거 있음</span>전형 표기: 서류전형 → 면접전형. 접수 2026.10.30 ~ 11.30 (현재 마감).</li>
+      <li><span class="b chk">직접 확인 필요</span>필기·수업실연 단계와 배점, 서울시교육청 1차 위탁 여부, 자기소개서 문항, 우대사항. 공고 원문(첨부 파일)이 필요합니다.</li>
+    </ul>
+    <h4>예상 평가 포인트</h4>
+    <ul>
+      <li><span class="b inf">해석</span>건학이념 이해 → "양정의 설립 정신을 아는가, 국어 수업에서 어떻게 살릴 것인가"</li>
+      <li><span class="b inf">해석</span>수업 전문성 → 문학·독서 수업 실연, 수능 대비와 탐구 수업의 균형</li>
+      <li><span class="b inf">해석</span>학생부 → 세특 작성 능력, 진로 연계 독서·글쓰기 지도</li>
+      <li><span class="b inf">해석</span>남학생 생활지도 → 갈등 상황 대응, 관계 형성 방식</li>
+      <li><span class="b inf">해석</span>학교 기여 → 동아리(고전 강독·독서토론), 교내 대회, 학교 홍보 콘텐츠</li>
+    </ul>
+    <h4>미리 보는 양정 맞춤 질문</h4>
+    <ul>
+      <li>우리 학교의 설립 정신을 알고 있습니까? 오늘날 어떤 의미라고 봅니까?</li>
+      <li>120년 된 학교에서 국어 교사로서 무엇을 이어가고, 무엇을 바꾸겠습니까?</li>
+      <li>자사고 모집이 어려운 상황에서 교사로서 학교에 어떻게 기여하겠습니까?</li>
+      <li>남학생들이 글쓰기를 싫어한다면 어떻게 하겠습니까?</li>
+    </ul>
+    <div class="memo" data-memo="s-hire"></div>
+  </div></details>
+
+  <details class="c"><summary>비고츠키와 이어지는 지점</summary><div class="bd">
+    <ul>
+      <li><span class="b inf">해석</span><b>교육구국 ↔ 사회문화적 발달</b>: 개인의 성장은 사회적 관계 속에서 일어난다. 공동체를 위한 교육과 같은 방향.</li>
+      <li><span class="b inf">해석</span><b>심신 단련 ↔ 근접발달영역</b>: 혼자는 어렵지만 도움을 받으면 가능한 과제에 도전시키는 것이 성장.</li>
+      <li><span class="b inf">해석</span><b>깨우침 ↔ 언어와 사고</b>: 말과 글이 생각을 만든다. 국어 수업이 사고력 수업인 이유.</li>
+      <li><span class="b inf">해석</span><b>예절·협력 ↔ 비계와 협력학습</b>: 교사와 또래가 비계가 되고, 점차 걷어내 자율로 이끈다.</li>
+    </ul>
+    <p class="src">면접 2단계(교직관)에서 원전 근거와 함께 정식으로 다듬습니다.</p>
+    <div class="memo" data-memo="s-vyg"></div>
+  </div></details>
+
+  <details class="c" open><summary>직접 확인 체크리스트</summary><div class="bd" id="verify"></div></details>
+
+  <details class="c"><summary>출처</summary><div class="bd"><ul class="src">
+    <li><a href="https://encykorea.aks.ac.kr/Article/E0035731">한국민족문화대백과사전 「양정고등학교」</a> (검색 요약 기준)</li>
+    <li><a href="https://en.wikipedia.org/wiki/Yangchung_High_School">Wikipedia, Yangchung High School</a></li>
+    <li><a href="https://www.localnaeil.com/News/View/644121">내일신문 지역내일, 양정고 교육과정 기사(2020)</a></li>
+    <li><a href="https://m.incruit.com/jobdb_info/jobpost.asp?job=2610300003649">인크루트, 학교법인 양정의숙 정교사 채용 공고</a></li>
+    <li><a href="https://www.mt.co.kr/policy/2026/02/19/2026021819504588394">머니투데이 2026.2.19, 자사고 이탈 기사</a></li>
+    <li><a href="https://www.metroseoul.co.kr/article/20251205500316">메트로서울 2025.12.5, 서울 고교 체제 기사</a></li>
+  </ul></div></details>
+</section>
+
+<!-- ============ 면접 준비 ============ -->
+<section data-tab="interview">
+  <h2 class="ttl">면접 준비</h2>
+  <p class="lead">1단계가 끝나면 2단계부터 차례로 채워집니다. 미리 떠오르는 생각은 각 메모 칸에 적어 두세요.</p>
+  <details class="c"><summary>1. 학교 분석</summary><div class="bd"><p>양정고 분석은 <a href="#school">학교 분석 탭</a>에 있습니다. 다음 학교를 추가할 때도 같은 형식으로 쌓습니다.</p><div class="memo" data-memo="i-1"></div></div></details>
+  <details class="c"><summary>2. 나만의 교직관 (비고츠키 만능틀)</summary><div class="bd">
+    <p class="src">초안 뼈대. 2단계에서 원전 인용과 내 경험으로 완성합니다.</p>
+    <table class="stack"><thead><tr><th>개념</th><th>뜻</th><th>내 말로</th></tr></thead><tbody>
+      <tr><td>근접발달영역(ZPD)</td><td>혼자 할 수 있는 수준과 도움을 받아 할 수 있는 수준 사이</td><td>학생의 '다음 한 걸음'을 보는 교사</td></tr>
+      <tr><td>비계(Scaffolding)</td><td>도움을 주고 점차 걷어내는 지원 (Wood·Bruner·Ross가 이름 붙임)</td><td>발문·활동지·모델링으로 받치고 손을 뗀다</td></tr>
+      <tr><td>사회적 상호작용</td><td>고등정신기능은 사회적 관계에서 먼저 나타나고 내면화된다</td><td>짝·모둠 대화가 생각의 출발점</td></tr>
+      <tr><td>언어와 사고</td><td>언어는 사고의 도구</td><td>국어는 생각하는 힘을 기르는 교과</td></tr>
+    </tbody></table>
+    <div class="memo" data-memo="i-2"></div></div></details>
+  <details class="c"><summary>3. 자소서 뜯어보기·예상질문</summary><div class="bd"><p>자소서를 붙여 넣으면 문장별로 꼬리질문을 뽑습니다.</p><div class="memo" data-memo="i-3"></div></div></details>
+  <details class="c"><summary>4. 공통·개별 예상질문과 답변</summary><div class="bd"><p>교직관, 수업, 생활지도, 학부모, 업무, 학교 맞춤 질문으로 나눠 정리 예정.</p><div class="memo" data-memo="i-4"></div></div></details>
+  <details class="c"><summary>5. 수업 운영방식·나만의 수업 툴</summary><div class="bd"><div class="memo" data-memo="i-5"></div></div></details>
+</section>
+
+<!-- ============ 수업실연 ============ -->
+<section data-tab="demo">
+  <h2 class="ttl">수업실연 준비</h2>
+  <p class="lead">면접 답변과 같은 가치관이 수업에서 보이도록 묶습니다.</p>
+  <details class="c"><summary>1. 수업 공통 가치관</summary><div class="bd"><div class="memo" data-memo="d-1"></div></div></details>
+  <details class="c"><summary>2. 도입·전개·마무리 필수 요소</summary><div class="bd"><p>참고 자료(유튜브 실연, 교교연·국교연, 대학 강의)를 보며 요소를 정리할 칸입니다.</p><div class="memo" data-memo="d-2"></div></div></details>
+  <details class="c"><summary>3. 수특 문학 작품 분석·발문·활동</summary><div class="bd"><div class="memo" data-memo="d-3"></div></div></details>
+  <details class="c" open><summary>4. 실연 일지 (판서 유/무)</summary><div class="bd">
+    <form class="f" id="logf">
+      <input type="date" id="lg-date" aria-label="날짜">
+      <input id="lg-work" placeholder="작품·단원" aria-label="작품·단원">
+      <select id="lg-board" aria-label="판서"><option>판서 있음</option><option>판서 없음</option></select>
+      <input id="lg-min" inputmode="numeric" placeholder="시간(분)" aria-label="시간(분)">
+      <textarea class="w" id="lg-fb" placeholder="잘된 점 / 고칠 점 / 촬영 영상 위치" aria-label="피드백"></textarea>
+      <button class="btn pri w" type="submit">기록 추가</button>
+    </form>
+    <div id="logs"></div>
+  </div></details>
+</section>
+
+<!-- ============ 메모 ============ -->
+<section data-tab="memo">
+  <h2 class="ttl">메모 모아보기</h2>
+  <p class="lead">각 탭에 적은 메모가 여기 모입니다. 자유 메모도 남길 수 있습니다.</p>
+  <details class="c" open><summary>자유 메모</summary><div class="bd"><div class="memo" data-memo="free"></div></div></details>
+  <details class="c" open><summary>전체 메모</summary><div class="bd" id="allmemo"></div></details>
+  <details class="c"><summary>백업과 복원</summary><div class="bd">
+    <p class="src">다른 기기로 옮기거나 보관할 때 사용합니다. 복사한 내용을 메일·메모 앱에 붙여 두세요.</p>
+    <div class="tools"><button class="btn" id="bk-copy">백업 내용 복사</button><button class="btn" id="bk-load">붙여 넣은 내용으로 복원</button></div>
+    <textarea id="bk" placeholder="백업 내용이 여기 표시되거나, 복원할 내용을 붙여 넣습니다."></textarea>
+    <p class="saved" id="bk-msg" role="status"></p>
+  </div></details>
+</section>
+</main>
+
+<nav class="tabs" aria-label="섹션">
+  <a href="#home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>홈</a>
+  <a href="#school"><svg viewBox="0 0 24 24"><path d="M3 9l9-5 9 5-9 5zM7 11v5c3 2 7 2 10 0v-5"/></svg>양정고</a>
+  <a href="#interview"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 15-5 16 0"/></svg>면접</a>
+  <a href="#demo"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M8 20h8M12 16v4"/></svg>실연</a>
+  <a href="#memo"><svg viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM8 11h8M8 15h6"/></svg>메모</a>
+</nav>
+
+<script>
+{
+const STEPS=[["면접","1. 학교 분석"],["면접","2. 교직관(비고츠키)"],["면접","3. 자소서·예상질문"],["면접","4. 공통·개별 질문 답변"],["면접","5. 수업 운영·툴"],["실연","1. 수업 공통 가치관"],["실연","2. 도입·전개·마무리 요소"],["실연","3. 수특 문학 분석·발문"],["실연","4. 판서 유/무 연습·촬영"]];
+const VERIFY=["학교 홈페이지: 교훈 한글·한자 원문, 교육목표, 인재상","교장 인사말 핵심 키워드 3개","학교알리미: 학급 수, 학생 수, 교원 수, 국어 교사 수","2026학년도 교육과정 편성표: 국어 선택과목","자사고 지정 연도와 다음 운영성과 평가 시기","서울시교육청 보도자료: 일반고 전환 관련 여부","채용 공고 원문: 전형 단계·배점·실연 여부·자소서 문항","법인 산하 학교(양정중 포함 여부)와 이사회","현재 동아리·독서 프로그램 운영 여부(2020 기사 이후)","양정 100년사 또는 역사관 자료: 설립 정신 원문 표현"];
+const TODO=["양정고 '직접 확인' 10개 중 홈페이지로 풀리는 것부터 확인","교훈 원문을 찾으면 메모에 붙여 넣기","채용 공고 원문 파일 확보(지원 학교 전체)","교직관 2단계용: 비고츠키 『생각과 말』 해당 장 표시"];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const LK="prep-v1";let S={};
+try{S=JSON.parse(localStorage.getItem(LK)||"{}")||{}}catch(e){S={}}
+const get=(k,d)=>S[k]?S[k].v:d;
+let db=null,col=null;const timers={};
+function put(k,v,quiet){S[k]={v,t:Date.now()};try{localStorage.setItem(LK,JSON.stringify(S))}catch(e){}
+  if(col){clearTimeout(timers[k]);timers[k]=setTimeout(()=>{col.doc(k).set({v:JSON.stringify(v),t:S[k].t}).catch(()=>{})},700)}
+  if(!quiet)refreshDerived()}
+
+/* 로드맵 */
+function road(){const st=get("steps",{});let h="",g="";STEPS.forEach(([grp,n],i)=>{if(grp!==g){h+=`<h2>${grp==="면접"?"면접 준비":"수업실연 준비"}</h2>`;g=grp}const s=st[i]||0;h+=`<button class="st" data-i="${i}" data-s="${s}" aria-label="${grp} ${n}, ${["예정","진행 중","완료"][s]}"><i>${s===2?"✓":i<5?i+1:i-4}</i><span>${n}</span></button>`});$("#road").innerHTML=h}
+$("#road").addEventListener("click",e=>{const b=e.target.closest(".st");if(!b)return;const st={...get("steps",{})};st[b.dataset.i]=((st[b.dataset.i]||0)+1)%3;put("steps",st)});
+if(!S.steps)S.steps={v:{0:1},t:0};
+
+/* D-day */
+function dday(){const v=get("dday","");$("#ddate").value=v;if(!v){$("#dleft").textContent="";return}const [y,m,d]=v.split("-").map(Number);const t=new Date();t.setHours(0,0,0,0);const n=Math.round((new Date(y,m-1,d)-t)/864e5);$("#dleft").innerHTML=n>0?`<b>D-${n}</b>`:n===0?"<b>D-day</b>":`D+${-n}`}
+$("#ddate").addEventListener("change",e=>put("dday",e.target.value));
+
+/* 체크리스트 */
+function checks(el,key,items){const c=get(key,{});el.innerHTML=items.map((t,i)=>`<label class="ck${c[i]?" done":""}"><input type="checkbox" data-k="${key}" data-i="${i}"${c[i]?" checked":""}><span>${key==="verify"?'<span class="b chk">직접 확인 필요</span>':""}${esc(t)}</span></label>`).join("")+`<p class="src">${Object.values(c).filter(Boolean).length} / ${items.length} 완료</p>`}
+document.addEventListener("change",e=>{const x=e.target;if(x.matches("input[type=checkbox][data-k]")){const c={...get(x.dataset.k,{})};c[x.dataset.i]=x.checked;put(x.dataset.k,c)}});
+
+/* 메모 */
+const LABEL={};
+$$("[data-memo]").forEach(m=>{const k=m.dataset.memo;const t=m.closest("details")?.querySelector("summary")?.textContent||"자유 메모";const tab=m.closest("section").querySelector(".ttl").textContent;LABEL[k]=tab+" · "+t;m.innerHTML=`<label for="m-${k}">내 메모</label><span class="saved" id="ms-${k}"></span><textarea id="m-${k}" data-mk="${k}" placeholder="생각, 확인한 내용, 면접 답변 초안"></textarea>`});
+function memos(){$$("textarea[data-mk]").forEach(t=>{if(document.activeElement!==t)t.value=get("m:"+t.dataset.mk,"")})}
+document.addEventListener("input",e=>{const t=e.target;if(t.dataset.mk){put("m:"+t.dataset.mk,t.value,true);const s=$("#ms-"+t.dataset.mk);if(s)s.textContent="저장됨 "+new Date().toLocaleTimeString("ko-KR",{hour:"2-digit",minute:"2-digit"})}});
+document.addEventListener("focusout",e=>{if(e.target.dataset?.mk)allMemo()});
+function allMemo(){const r=Object.keys(LABEL).filter(k=>get("m:"+k,"").trim());$("#allmemo").innerHTML=r.length?r.map(k=>`<div class="log"><b>${esc(LABEL[k])}</b>${esc(get("m:"+k,"")).replace(/\n/g,"<br>")}</div>`).join(""):'<p class="src">아직 메모가 없습니다. 각 카드 아래 "내 메모"에 적으면 여기 모입니다.</p>'}
+
+/* 실연 일지 */
+function logs(){const L=get("logs",[]);$("#logs").innerHTML=L.length?L.slice().reverse().map(l=>`<div class="log"><b>${esc(l.date)} · ${esc(l.work||"작품 미입력")} · ${esc(l.board)}${l.min?" · "+esc(l.min)+"분":""}</b>${esc(l.fb).replace(/\n/g,"<br>")}<div><button class="btn" data-del="${esc(l.id)}" style="margin-top:6px;min-height:36px;font-size:13px">삭제</button></div></div>`).join(""):'<p class="src">아직 기록이 없습니다. 주말 실연 후 첫 기록을 남겨 보세요.</p>'}
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+$("#lg-date").value=today();
+$("#logf").addEventListener("submit",e=>{e.preventDefault();const l={id:Date.now().toString(36),date:$("#lg-date").value||today(),work:$("#lg-work").value.trim(),board:$("#lg-board").value,min:$("#lg-min").value.trim(),fb:$("#lg-fb").value.trim()};put("logs",[...get("logs",[]),l]);$("#lg-work").value=$("#lg-min").value=$("#lg-fb").value=""});
+$("#logs").addEventListener("click",e=>{const id=e.target.dataset.del;if(id)put("logs",get("logs",[]).filter(l=>l.id!==id))});
+
+/* 필터·펼치기 */
+$("#onlyChk").addEventListener("click",e=>{const on=e.target.getAttribute("aria-pressed")!=="true";e.target.setAttribute("aria-pressed",on);$("#schoolSec").classList.toggle("only-chk",on);if(on)$$("#schoolSec details.c").forEach(d=>d.open=true)});
+document.addEventListener("click",e=>{const s=e.target.closest("section");if(e.target.matches("[data-openall]"))s.querySelectorAll("details.c").forEach(d=>d.open=true);if(e.target.matches("[data-closeall]"))s.querySelectorAll("details.c").forEach(d=>d.open=false)});
+
+/* 백업 */
+$("#bk-copy").addEventListener("click",async()=>{const t=JSON.stringify(S);$("#bk").value=t;try{await navigator.clipboard.writeText(t);$("#bk-msg").textContent="복사했습니다."}catch(e){$("#bk-msg").textContent="자동 복사가 막혀 있어요. 위 칸의 내용을 길게 눌러 복사하세요."}});
+$("#bk-load").addEventListener("click",()=>{try{const o=JSON.parse($("#bk").value);if(typeof o!=="object"||!o)throw 0;for(const k in o)if(o[k]&&"v"in o[k])put(k,o[k].v,true);refreshDerived();memos();$("#bk-msg").textContent="복원했습니다."}catch(e){$("#bk-msg").textContent="내용을 읽을 수 없습니다. 백업에서 복사한 전체 내용을 붙여 넣으세요."}});
+
+function refreshDerived(){road();dday();checks($("#verify"),"verify",VERIFY);checks($("#todo"),"todo",TODO);logs();allMemo()}
+
+/* 탭 라우팅 */
+const TABS=["home","school","interview","demo","memo"];
+function route(){const h=location.hash.slice(1);const t=TABS.includes(h)?h:"home";$$("section[data-tab]").forEach(s=>s.classList.toggle("on",s.dataset.tab===t));$$("nav.tabs a").forEach(a=>{if(a.getAttribute("href")==="#"+t)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});if(TABS.includes(h))window.scrollTo(0,$("main").offsetTop-8)}
+addEventListener("hashchange",route);
+
+refreshDerived();memos();route();
+
+/* claude.ai에서 열면 계정에 동기화 (폰·PC 공유, 본인만 보임) */
+(async()=>{try{if(!window.claude?.use)return;const d=await claude.use("db");const u=await claude.use("user");if(!d||!u)return;const id=await u.id();if(!id)return;db=d;col=db.collection("data/users/"+id);$("#sync").textContent="저장: 이 기기 + 내 계정(동기화 중)";
+  col.onSnapshot(snap=>{let ch=false;for(const doc of snap.docs){const x=doc.data();const k=doc.id;if(!S[k]||x.t>S[k].t){try{S[k]={v:JSON.parse(x.v),t:x.t};ch=true}catch(e){}}}
+    if(ch){try{localStorage.setItem(LK,JSON.stringify(S))}catch(e){}refreshDerived();memos()}
+    if(!snap.metadata?.fromCache){const remote=new Set(snap.docs.map(x=>x.id));for(const k in S)if(!remote.has(k)&&S[k].t)col.doc(k).set({v:JSON.stringify(S[k].v),t:S[k].t}).catch(()=>{})}
+    $("#sync").textContent="저장: 이 기기 + 내 계정(폰·PC 동기화)"},()=>{$("#sync").textContent="저장: 이 기기 (계정 동기화 실패)"})}catch(e){}})();
+}
+</script>
+</body>
+</html>
