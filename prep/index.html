@@ -88,7 +88,8 @@ th{font-size:13px;color:var(--mute);font-weight:600}
 .memo{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
 .memo label{font-size:13px;color:var(--red);font-weight:700}
 .poem{font-family:"Noto Serif KR","Nanum Myeongjo","Batang","AppleMyungjo",serif;line-height:1.9;background:light-dark(#fbf8ef,#222019);border-left:3px solid var(--line);padding:10px 14px;margin:6px 0 10px}.txt{margin-bottom:10px}
-.mle{border:1px solid var(--line);border-radius:8px;padding:6px 8px;margin:8px 0;background:light-dark(#fffdf6,#24221c)}.mle.done{opacity:.7}.mle textarea{min-height:0;border:0;background:transparent;padding:2px 0;width:100%}.mlh{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}.mlh select{font-size:12px;max-width:180px;padding:2px 4px}.qp{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 8px;margin:4px 4px 0 0}.qp.hi{background:light-dark(#fde2dd,#4a221d);color:var(--red)}.qp.mid{background:var(--yel);color:#3a2a00}.qp.lo{background:light-dark(#eceae4,#2b2a26);color:var(--mute)}
+.mle{border:1px solid var(--line);border-radius:8px;padding:6px 8px;margin:8px 0;background:light-dark(#fffdf6,#24221c)}.mle.done{opacity:.7}.mle textarea{min-height:0;border:0;background:transparent;padding:2px 0;width:100%}.mlh{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}.mlh select{font-size:12px;max-width:180px;padding:2px 4px}.rhclock{display:flex;align-items:baseline;gap:12px;margin:10px 0 6px}.rhclock b{font-size:40px;font-variant-numeric:tabular-nums;line-height:1}.rhclock b.warn{color:var(--red)}.rhst{font-size:14px;margin:6px 0;display:grid;gap:3px}#rh .btn.on{outline:2px solid var(--ink)}#rh select,#rh input{font:inherit;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.qp{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 8px;margin:4px 4px 0 0}.qp.hi{background:light-dark(#fde2dd,#4a221d);color:var(--red)}.qp.mid{background:var(--yel);color:#3a2a00}.qp.lo{background:light-dark(#eceae4,#2b2a26);color:var(--mute)}
 .atts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.recit{border:1px dashed var(--line);border-radius:8px;padding:6px 8px;margin-top:8px}.rtx{white-space:pre-wrap;font-size:14px;margin-top:4px;line-height:1.6}.reclive{border:1px solid var(--red);border-radius:8px;padding:8px;margin-top:8px}.reclive .dot{color:var(--red);animation:blink 1s infinite}@keyframes blink{50%{opacity:.2}}
 #toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#1f2a26;color:#fff;padding:8px 14px;border-radius:8px;font-size:14px;z-index:99;opacity:0;transition:opacity .2s;pointer-events:none}#toast.on{opacity:1}
 .saved{font-size:12px;color:var(--mute);margin-left:6px}
@@ -615,7 +616,7 @@ const pinKey=sid=>"pins:"+sid;
 const getPins=sid=>get(pinKey(sid),sid==="yc"?["q:yc:essay:4","q:yc:essay:6","i:f8"]:[]);
 const isPinned=(sid,p)=>getPins(sid).includes(p);
 function pinBtn(sid,p){const on=isPinned(sid,p);return `<button type="button" class="btn sm pin" data-pin="${esc(p)}" data-sid="${esc(sid)}" aria-pressed="${on}">${on?"고정됨":"오른쪽에 고정"}</button>`}
-function qText(k){let m;if(m=k.match(/^common:bq:(\d+)$/))return COMMON_Q[+m[1]]?.[1];if(m=k.match(/^yc:essay:(\d+)$/))return YC_Q[+m[1]]?.[1];if(m=k.match(/^yc:qs:(\d+)$/))return YC_ITEMS.filter(x=>x.c==="qs")[+m[1]]?.h;
+function qText(k){let m;if(m=k.match(/^demo:(.+)$/)){const x=YC_DEMO.find(d=>d.id===m[1]);return "수업실연 리허설: "+(x?strip(x.h):"현장 주제(직접 입력)")}if(m=k.match(/^common:bq:(\d+)$/))return COMMON_Q[+m[1]]?.[1];if(m=k.match(/^yc:essay:(\d+)$/))return YC_Q[+m[1]]?.[1];if(m=k.match(/^yc:qs:(\d+)$/))return YC_ITEMS.filter(x=>x.c==="qs")[+m[1]]?.h;
  if(m=k.match(/^(.+):uq:(.+)$/)){const L=get(m[1]==="common"?"ul:common:q":"ul:"+m[1]+":q",[]);return L.find(x=>x.id===m[2])?.text}return null}
 function qHref(k){if(k.startsWith("common:"))return "common";const sid=k.split(":")[0];return sid+"-interview"}
 /* ---- 질문·답변·면접관 피드백 ---- */
@@ -800,7 +801,51 @@ function demoSet(x,i){const tr=x.flow.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r
  <p><b>비계(비고츠키)</b> ${x.scaf}</p>
  <p><b>흑색 칠판 판서안</b></p><div class="bdgrid">${x.board.map(b=>`<div>${b}</div>`).join("")}</div>
  <p><b>실연 뒤 예상 꼬리질문</b> ${x.tail}</p>
+ <div class="bar" style="margin:10px 0"><button class="btn pri" data-rhgo="${x.id}">이 작품으로 리허설(준비 10분 → 녹음)</button></div>${get("rec:demo:"+x.id,[]).length?`<p class="src" style="margin:0">리허설 녹음 ${get("rec:demo:"+x.id,[]).length}개 · 위 리허설 카드에서 듣기</p>`:""}
  ${memoBox("yc:demo:"+x.id,"이 작품 실연 메모(연습 후 고칠 점)")}</div></details>`}
+/* ---- 수업실연 리허설: 작품 고정 → 준비 10분 → 실연 8분 자동 녹음·받아쓰기 ---- */
+let RH={st:"idle",w:"",end:0,start:0,id:null,marks:[],ac:null,wl:null,b7:false};
+const RH_PREP=600,RH_DEMO=480;
+const rhW=()=>{const w=get("rh:w","cs");return w==="free"||YC_DEMO.some(x=>x.id===w)?w:"cs"};
+const rhSet=w=>YC_DEMO.find(x=>x.id===w);
+const rhSteps=w=>{const x=rhSet(w);return x?x.flow.map(r=>strip(r[0]).replace(/\s+/g," ").trim()):["도입","전개","정리"]};
+function rhBeep(n){try{const ac=RH.ac;if(!ac)return;for(let i=0;i<(n||1);i++){const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;o.connect(g);g.connect(ac.destination);const t=ac.currentTime+i*0.35;g.gain.setValueAtTime(0.25,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.3);o.start(t);o.stop(t+0.3)}}catch(e){}try{navigator.vibrate&&navigator.vibrate(n>1?[300,150,300]:300)}catch(e){}}
+function rhStats(r,tx){const d=r.dur||0;const ch=(tx||"").replace(/\s/g,"").length;const q=((tx||"").match(/(까요|까|나요|가요|ㄹ까|을까|볼까|는지|죠)(?=[\s?.!]|$)/g)||[]).length;
+ const mk=(r.marks||[]).map((m,i,a)=>{const nx=i+1<a.length?a[i+1].s:d;return `${esc(m.h)} ${fmtDur(m.s)}~${fmtDur(nx)} (${fmtDur(Math.max(0,nx-m.s))})`}).join(" · ");
+ return `<div class="rhst">${r.topic?`<div><b>주제</b> ${esc(r.topic)}</div>`:""}<div><b>실연 시간</b> ${fmtDur(d)} ${d<420?'<span class="b chk">7분 미만</span>':d>490?'<span class="b chk">8분 초과</span>':'<span class="b ok">7~8분 안</span>'}${tx?` · <b>말한 글자</b> ${ch}자(분당 약 ${d?Math.round(ch/(d/60)):0}자) · <b>질문형 어미</b> 약 ${q}회 <span class="src">(자동 받아쓰기 기준 추정)</span>`:""}</div>${mk?`<div><b>단계 시간</b> ${mk}</div>`:'<div class="src">단계 버튼을 누르지 않아 단계별 시간은 없습니다.</div>'}${r.plan?`<details><summary class="src">준비 10분 동안 쓴 메모</summary><div class="rtx">${esc(r.plan)}</div></details>`:""}</div>`}
+function rhBody(){const w=RH.st==="idle"?rhW():RH.w,x=rhSet(w),k="demo:"+w;const run=RH.st==="prep"||RH.st==="demo";
+ const opts=YC_DEMO.map(d=>`<option value="${d.id}"${d.id===w?" selected":""}>${esc(strip(d.h))}</option>`).join("")+`<option value="free"${w==="free"?" selected":""}>직접 입력(현장 주제처럼)</option>`;
+ const ctl=RH.st==="prep"?`<button class="btn pri" data-rhnow>준비 끝, 바로 실연 시작</button><button class="btn" data-rhquit>그만두기</button>`
+  :RH.st==="demo"?`<button class="btn pri" data-rhend>실연 끝(녹음 저장)</button><button class="btn" data-rhquit>그만두기(녹음 버림)</button>`
+  :`<button class="btn pri" data-rhstart>리허설 시작: 준비 10분 → 실연 8분 자동 녹음</button>`;
+ const show=RH.st==="prep"?"준비":RH.st==="demo"?"실연 · 녹음 중":RH.st==="done"?"리허설 끝":"대기";
+ const steps=RH.st==="demo"?`<p class="src" style="margin:8px 0 4px">단계가 바뀔 때 누르세요(시간 배분 확인용)</p><div class="bar">${rhSteps(w).map((h,i)=>`<button class="btn sm${RH.marks.some(m=>m.i===i)?" on":""}" data-rhmark="${i}">${esc(h)}</button>`).join("")}</div>`:"";
+ const txt=x?(x.text||`<p class="src">이 작품은 원문을 공개 사이트에 싣지 않습니다(저작권). 교과서를 펴 놓고 준비하세요.</p>`):`<p class="src">현장에서 받은 주제·지문을 아래 칸에 적거나 교과서를 펴 놓고 준비하세요.</p>`;
+ return `<div class="bar" style="align-items:center"><label for="rh-w" class="src">작품</label><select id="rh-w"${run?" disabled":""}>${opts}</select>${w==="free"?`<input id="rh-topic" placeholder="주제·작품명" value="${esc(get("rh:topic",""))}"${run?" disabled":""} style="min-width:180px">`:""}</div>
+ <div class="rhclock"><span class="src" id="rh-ph">${show}</span><b id="rh-show">${RH.st==="idle"?"10:00":RH.st==="done"?"끝":""}</b></div><div class="bar">${ctl}</div>${steps}
+ ${RH.st==="done"?`<div class="note" style="margin-top:10px">녹음을 저장했습니다. 이제 <b>①</b> 아래 녹음을 듣고 <b>②</b> ${x?`<a href="#" data-rhgo="${w}" data-rhopen="1">이 작품 지도안</a>과`:""} <a href="#common" data-jump="c-tpl">만능틀 체크</a>로 비교한 뒤 <b>③</b> 고칠 점을 실연 메모에 남기세요. 채팅에서 "실연 전사"라고 하면 Claude가 받아 적고 피드백합니다.</div><div class="bar"><button class="btn" data-rhreset>다시 하기</button></div>`:""}
+ <div class="g2 rhg" style="margin-top:12px"><details class="c txt"${run?" open":""}><summary>작품 원문(고정)</summary><div class="bd">${txt}</div></details>
+ <div><label class="al" for="rh-plan">준비 메모(발문 3개·판서 3구획·첫 문장)</label><textarea id="rh-plan" data-rhp="${w}" rows="7" placeholder="0~2분 목표 한 문장 / 2~6분 발문(사실→해석→평가)·판서 / 6~9분 첫 문장·정리 문장 / 9~10분 시간 배분">${esc(get("rhp:"+w,""))}</textarea><p class="src" style="margin:4px 0 0">실연이 시작될 때 이 메모가 녹음과 함께 저장됩니다.</p></div></div>
+ <h4 style="margin:14px 0 4px">이 작품의 리허설 녹음</h4><div class="rec" id="rec-${esc(k)}">${recHtml(k)}</div>`}
+function rhDraw(){const el=document.getElementById("rh-in");if(el)el.innerHTML=rhBody();rhTick()}
+function rhTick(){const el=document.getElementById("rh-show");if(!el||!(RH.st==="prep"||RH.st==="demo"))return;
+ const left=Math.max(0,Math.round((RH.end-Date.now())/1000));el.textContent=String(Math.floor(left/60)).padStart(2,"0")+":"+String(left%60).padStart(2,"0");
+ if(RH.st==="demo"){const ph=document.getElementById("rh-ph");const el2=RH_DEMO-left;if(ph)ph.textContent=el2>=420?"실연 · 7분 지남, 정리하세요":"실연 · 녹음 중";el.classList.toggle("warn",el2>=420)}}
+function rhLoop(){clearInterval(RH.id);RH.id=setInterval(()=>{rhTick();if(!(RH.st==="prep"||RH.st==="demo")){clearInterval(RH.id);return}const left=(RH.end-Date.now())/1000;
+ if(RH.st==="demo"&&!RH.b7&&RH_DEMO-left>=420){RH.b7=true;rhBeep(1)}
+ if(left<=0){if(RH.st==="prep")rhDemo();else rhEnd()}},250)}
+async function rhStart(){if(REC){alert("다른 녹음이 진행 중입니다. 먼저 멈춰 주세요.");return}
+ try{RH.ac=RH.ac||new (window.AudioContext||window.webkitAudioContext)();RH.ac.resume&&RH.ac.resume()}catch(e){}
+ try{const st=await navigator.mediaDevices.getUserMedia({audio:true});st.getTracks().forEach(t=>t.stop())}catch(e){alert("마이크 권한이 없으면 실연 녹음을 할 수 없습니다. 브라우저에서 마이크를 허용해 주세요. (claude.ai 화면 안에서는 막혀 있을 수 있어요. GitHub 사이트에서 하세요.)");return}
+ try{RH.wl=await navigator.wakeLock?.request("screen")}catch(e){}
+ RH.w=rhW();RH.st="prep";RH.end=Date.now()+RH_PREP*1000;RH.marks=[];RH.b7=false;rhDraw();rhLoop();toast("준비 10분 시작")}
+function rhDemo(){if(RH.st!=="prep")return;RH.st="demo";RH.start=Date.now();RH.end=RH.start+RH_DEMO*1000;RH.marks=[];RH.b7=false;rhBeep(2);
+ const w=RH.w,ex={plan:get("rhp:"+w,""),marks:RH.marks};if(w==="free")ex.topic=get("rh:topic","")||"직접 입력";
+ rhDraw();rhLoop();recStart("demo:"+w,ex).then(()=>rhDraw())}
+function rhEnd(){if(RH.st!=="demo")return;clearInterval(RH.id);rhBeep(2);if(REC&&REC.k==="demo:"+RH.w)recStop();else{RH.st="done";rhDraw()}try{RH.wl&&RH.wl.release()}catch(e){}}
+function rhQuit(){clearInterval(RH.id);if(RH.st==="demo"&&REC&&REC.k==="demo:"+RH.w){REC.discard=true;recStop()}RH.st="idle";try{RH.wl&&RH.wl.release()}catch(e){}rhDraw()}
+function rhMark(i){if(RH.st!=="demo")return;const h=rhSteps(RH.w)[i];const s0=Math.round((Date.now()-RH.start)/1000);const j=RH.marks.findIndex(m=>m.i===i);if(j>=0)RH.marks.splice(j,1);RH.marks.push({i,h,s:s0});RH.marks.sort((a,b)=>a.s-b.s);rhDraw()}
+const rhCard=()=>`<div class="card" id="rh" style="margin-top:14px"><h3>실연 리허설: 작품 고정 → 준비 10분 → 실연 녹음</h3><p class="src" style="margin-top:0">현장 순서 그대로: 작품을 고르고 시작하면 원문이 열리고 준비 10분이 흐릅니다. 10분이 끝나면 신호음과 함께 <b>자동으로 녹음·실시간 받아쓰기</b>가 시작되고, 7분에 한 번(정리 신호), 8분에 두 번 울리며 저장됩니다. 마이크는 GitHub 사이트(seventeen-edu.github.io/prep)에서 쓰세요.</p><div id="rh-in">${rhBody()}</div></div>`;
 let TM={id:null,end:0,label:""};
 function timerTick(){const el=$("#tm-show");const left=Math.max(0,Math.round((TM.end-Date.now())/1000));if(el)el.textContent=TM.id?`${TM.label} ${String(Math.floor(left/60)).padStart(2,"0")}:${String(left%60).padStart(2,"0")}`:"타이머 대기";if(TM.id&&left===0){clearInterval(TM.id);TM.id=null;if(el)el.textContent=TM.label+" 끝!";try{navigator.vibrate&&navigator.vibrate(400)}catch(e){}}}
 function timerStart(sec,label){clearInterval(TM.id);TM={id:setInterval(timerTick,250),end:Date.now()+sec*1000,label};timerTick()}
@@ -808,7 +853,7 @@ function vDemo(s){const yc=s.id==="yc";const n=get("logs",[]).filter(l=>(l.schoo
  <div class="card"><h3>이 학교 실연 조건</h3>${yc?`<div class="note">${badge("ok")} 1부 17:45 입실 · 준비 10분 → 실연 7~8분 + 면접 7~8분 · 주제 현장 공개(문제지 메모 가능) · <b>흑색 칠판</b>. <a href="#sources" data-jump="doc-notice">안내 원문</a></div>`:""}${memoBox(s.id+":cond","실연 조건 메모")}</div>
  <div class="card"><h3>이 학교용 실연 설계</h3><p class="src" style="margin:0">공통 틀을 이 학교 조건에 맞춘 지도안·발문.</p>${memoBox(s.id+":plan","실연 설계 메모")}</div>
  <div class="card"><h3>실연 기록</h3><p style="margin-top:0">이 학교로 남긴 기록 <b>${n}</b>건. 촬영 후 잘된 점·고칠 점을 남기세요.</p><button class="btn pri" data-tools="logs">실연 기록 열기</button></div>
- <div class="card"><h3>공통 트랙과 연결</h3>${commonLinks("실연")}</div></div>${yc?`<div class="card" style="margin-top:14px"><h3>실전 타이머</h3><p class="src" style="margin-top:0">현장과 똑같이: 준비 10분 → 실연 8분. 끝나면 휴대폰이 진동합니다(지원 기기).</p><p id="tm-show" style="font-size:28px;font-weight:700;margin:6px 0">타이머 대기</p><div class="bar"><button class="btn pri" data-timer="600" data-tl="준비">준비 10분</button><button class="btn pri" data-timer="480" data-tl="실연">실연 8분</button><button class="btn" data-timer="0">멈춤</button></div></div><h2 style="font-size:18px;margin:22px 0 6px">양정고 실연 세트: 고전 문학 4 + 독서 1 + 현대시 1(수라)</h2><p class="note" style="margin:6px 0">세트 공통 진행 틀과 ABCD 목표 고쳐 쓰기: <a href="#common" data-jump="c-tpl">나의 만능틀(질문 사다리 수업)</a></p><p class="src" style="margin-top:0">①~④는 학교가 공시한 2026 2학기 공통국어2 단원(2-1 청산별곡 / 십 년을 경영하여, 2-2 속미인곡 / 진달래꽃, 2-3 춘향전), ⑤는 독서 지문 대비(공통국어1 1-2, 공통국어2 1-1의 주제 통합적 읽기)로 만든 7~8분 실연 세트입니다. 실제 주제는 현장에서 공개되므로 <b>틀(진단 → 모델링 → 함께 → 혼자 → 판단 확인)</b>을 익히는 연습용입니다.</p><div class="note"><b>준비 10분 순서</b> 0~2분 목표 한 문장 · 2~6분 발문 3개(사실→해석→평가)와 판서 3구획 · 6~9분 첫 문장·정리 문장 입으로 · 9~10분 시간 배분 1/6/1 표시</div>${YC_DEMO.map(demoSet).join("")}`:""}`}
+ <div class="card"><h3>공통 트랙과 연결</h3>${commonLinks("실연")}</div></div>${yc?rhCard():""}${yc?`<div class="card" style="margin-top:14px"><h3>실전 타이머(녹음 없이)</h3><p class="src" style="margin-top:0">현장과 똑같이: 준비 10분 → 실연 8분. 끝나면 휴대폰이 진동합니다(지원 기기).</p><p id="tm-show" style="font-size:28px;font-weight:700;margin:6px 0">타이머 대기</p><div class="bar"><button class="btn pri" data-timer="600" data-tl="준비">준비 10분</button><button class="btn pri" data-timer="480" data-tl="실연">실연 8분</button><button class="btn" data-timer="0">멈춤</button></div></div><h2 style="font-size:18px;margin:22px 0 6px">양정고 실연 세트: 고전 문학 4 + 독서 1 + 현대시 1(수라)</h2><p class="note" style="margin:6px 0">세트 공통 진행 틀과 ABCD 목표 고쳐 쓰기: <a href="#common" data-jump="c-tpl">나의 만능틀(질문 사다리 수업)</a></p><p class="src" style="margin-top:0">①~④는 학교가 공시한 2026 2학기 공통국어2 단원(2-1 청산별곡 / 십 년을 경영하여, 2-2 속미인곡 / 진달래꽃, 2-3 춘향전), ⑤는 독서 지문 대비(공통국어1 1-2, 공통국어2 1-1의 주제 통합적 읽기)로 만든 7~8분 실연 세트입니다. 실제 주제는 현장에서 공개되므로 <b>틀(진단 → 모델링 → 함께 → 혼자 → 판단 확인)</b>을 익히는 연습용입니다.</p><div class="note"><b>준비 10분 순서</b> 0~2분 목표 한 문장 · 2~6분 발문 3개(사실→해석→평가)와 판서 3구획 · 6~9분 첫 문장·정리 문장 입으로 · 9~10분 시간 배분 1/6/1 표시</div>${YC_DEMO.map(demoSet).join("")}`:""}`}
 
 /* ================= 화면: 공통·백업 ================= */
 function vCommon(){for(const k in QREG)delete QREG[k];const cq=commonQs(cur()).concat(uqList(cur(),"common")).join("");/* 기출 먼저, 가능성 순 */return `<p class="crumb"><a href="#hub">학교 허브</a> › 공통 트랙</p><div class="head"><h1 class="ttl">공통 트랙</h1><p class="lead">어느 학교 면접·실연에도 쓰는 교직관, 공통 질문, 수업 설계를 쌓는 곳입니다.</p></div>
@@ -873,6 +918,8 @@ addEventListener("hashchange",()=>{const j=jumpTo;T.open=false;render();if(!j)wi
 document.addEventListener("click",e=>{const t=e.target.closest("button,a");if(!t)return;const d=t.dataset;
  if(d.madd){memoAdd(d.madd);return}
  if(d.rec){recStart(d.rec);return}
+ if(d.rhstart!==undefined){rhStart();return}if(d.rhnow!==undefined){rhDemo();return}if(d.rhend!==undefined){rhEnd();return}if(d.rhquit!==undefined){if(RH.st!=="demo"||confirm("녹음을 버리고 그만둘까요?"))rhQuit();return}if(d.rhreset!==undefined){RH.st="idle";rhDraw();return}if(d.rhmark!==undefined){rhMark(+d.rhmark);return}
+ if(d.rhgo){e.preventDefault();if(d.rhopen){const s0=document.getElementById("dm-"+d.rhgo);if(s0){s0.open=true;s0.scrollIntoView({behavior:"smooth"})}return}if(RH.st==="prep"||RH.st==="demo"){toast("리허설이 진행 중입니다.");document.getElementById("rh")?.scrollIntoView({behavior:"smooth"});return}put("rh:w",d.rhgo,true);RH.st="idle";rhDraw();document.getElementById("rh")?.scrollIntoView({behavior:"smooth"});return}
  if(d.recplay){const [k,id]=d.recplay.split("|");recPlay(k,id);return}
  if(d.recuse){const [k,id]=d.recuse.split("|");recUse(k,id);return}
  if(d.recdel){const [k,id]=d.recdel.split("|");if(!confirm("이 녹음을 지울까요?"))return;put("rec:"+k,get("rec:"+k,[]).filter(x=>x.id!==id),true);IDB.del("rec_"+id).catch(()=>{});recRefresh(k);return}
@@ -924,6 +971,7 @@ document.addEventListener("change",e=>{const x=e.target;
  if(x.id==="bk-in"&&x.files[0])x.files[0].text().then(restore)});
 document.addEventListener("input",e=>{const t=e.target;
  if(t.dataset.ak){put("a:"+t.dataset.ak,t.value,true);const c=document.getElementById("cnt-"+t.dataset.ak);if(c)c.textContent=cnt(t.value)+" · 저장됨";clearTimeout(pinT);pinT=setTimeout(refreshPinPanel,600);return}
+ if(t.id==="rh-w"){put("rh:w",t.value,true);rhDraw();return}if(t.id==="rh-topic"){put("rh:topic",t.value,true);return}if(t.dataset.rhp){put("rhp:"+t.dataset.rhp,t.value,true);return}
  if(t.dataset.mnew){put("md:"+t.dataset.mnew,t.value,true);const s=document.getElementById("ms-"+t.dataset.mnew);if(s)s.textContent="임시 저장됨 · 추가를 눌러 쌓기";return}
  if(t.dataset.ml){const [k,id]=t.dataset.ml.split("|");put("ml:"+k,ML(k).map(x=>x.id===id?{...x,text:t.value,e:Date.now()}:x),true);return}
  if(t.dataset.mk){put("m:"+t.dataset.mk,t.value,true);const s=document.getElementById("ms-"+t.dataset.mk);if(s)s.textContent="저장됨 "+new Date().toLocaleTimeString("ko-KR",{hour:"2-digit",minute:"2-digit"});return}
@@ -1002,23 +1050,23 @@ const fmtDur=sec=>Math.floor(sec/60)+":"+String(Math.round(sec%60)).padStart(2,"
 let REC=null;
 function recHtml(k){const L=get("rec:"+k,[]);const live=REC&&REC.k===k;
  return `${live?`<div class="reclive" id="recl-${esc(k)}"><b class="dot">●</b> 녹음 중 <span id="rect-${esc(k)}">0:00</span><div class="src" id="recx-${esc(k)}">${REC.sr?"말하면 실시간으로 받아 적습니다…":"이 브라우저는 실시간 받아쓰기를 지원하지 않아 소리만 녹음합니다(전사는 Claude가 합니다)."}</div></div>`:""}
- ${L.map(r=>{const tx=r.ct||r.text||"";return `<div class="recit" id="ri-${esc(r.id)}"><div class="mlh"><span class="src">녹음 ${fmtT(r.t)} · ${fmtDur(r.dur||0)} ${r.ct?'<span class="b ok">Claude 전사</span>':r.text?'<span class="b inf">자동 받아쓰기</span>':'<span class="b chk">전사 대기</span>'}</span><span class="row"><button type="button" class="btn sm" data-recplay="${esc(k)}|${esc(r.id)}">듣기</button>${tx?`<button type="button" class="btn sm" data-recuse="${esc(k)}|${esc(r.id)}">답변 칸에 넣기</button>`:""}<button type="button" class="btn sm del" data-recdel="${esc(k)}|${esc(r.id)}">삭제</button></span></div><div id="rp-${esc(r.id)}"></div>${tx?`<div class="rtx">${esc(tx)}</div>`:`<p class="src" style="margin:4px 0 0">${R.on()?"채팅에서 \"녹음 전사\"라고 하면 Claude가 받아 적어 넣습니다.":"백업 화면에서 비공개 저장소를 연결해야 Claude가 이 녹음을 받아 적을 수 있습니다."}</p>`}</div>`}).join("")}`}
+ ${L.map(r=>{const tx=r.ct||r.text||"";return `<div class="recit" id="ri-${esc(r.id)}"><div class="mlh"><span class="src">녹음 ${fmtT(r.t)} · ${fmtDur(r.dur||0)} ${r.ct?'<span class="b ok">Claude 전사</span>':r.text?'<span class="b inf">자동 받아쓰기</span>':'<span class="b chk">전사 대기</span>'}</span><span class="row"><button type="button" class="btn sm" data-recplay="${esc(k)}|${esc(r.id)}">듣기</button>${tx&&!k.startsWith("demo:")?`<button type="button" class="btn sm" data-recuse="${esc(k)}|${esc(r.id)}">답변 칸에 넣기</button>`:""}<button type="button" class="btn sm del" data-recdel="${esc(k)}|${esc(r.id)}">삭제</button></span></div><div id="rp-${esc(r.id)}"></div>${k.startsWith("demo:")?rhStats(r,tx):""}${tx?`<div class="rtx">${esc(tx)}</div>`:`<p class="src" style="margin:4px 0 0">${R.on()?"채팅에서 \"녹음 전사\"라고 하면 Claude가 받아 적어 넣습니다.":"백업 화면에서 비공개 저장소를 연결해야 Claude가 이 녹음을 받아 적을 수 있습니다."}</p>`}</div>`}).join("")}`}
 function recRefresh(k){const el=document.getElementById("rec-"+k);if(el)el.innerHTML=recHtml(k);const b=document.querySelector(`[data-rec="${CSS.escape(k)}"]`);if(b)b.textContent=REC&&REC.k===k?"녹음 멈추기":"녹음으로 답하기"}
-async function recStart(k){if(REC){if(REC.k===k){recStop();return}alert("다른 질문을 녹음하고 있습니다. 먼저 멈춰 주세요.");return}
- if(!navigator.mediaDevices?.getUserMedia||typeof MediaRecorder==="undefined"){alert("이 브라우저는 녹음을 지원하지 않습니다. 휴대폰 Safari·Chrome이나 PC Chrome에서 seventeen-edu.github.io/prep 로 열어 주세요.");return}
- let stream;try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){alert("마이크를 쓸 수 없습니다. 브라우저의 마이크 권한을 허용해 주세요. (claude.ai 화면 안에서는 막혀 있을 수 있어요. GitHub 사이트에서 녹음하세요.)");return}
+async function recStart(k,extra){if(REC){if(REC.k===k){recStop();return}alert("다른 질문을 녹음하고 있습니다. 먼저 멈춰 주세요.");return}
+ if(!navigator.mediaDevices?.getUserMedia||typeof MediaRecorder==="undefined"){if(k.startsWith("demo:")&&RH.st==="demo"){RH.st="done";rhDraw()}alert("이 브라우저는 녹음을 지원하지 않습니다. 휴대폰 Safari·Chrome이나 PC Chrome에서 seventeen-edu.github.io/prep 로 열어 주세요.");return}
+ let stream;try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){if(k.startsWith("demo:")&&RH.st==="demo"){RH.st="done";rhDraw()}alert("마이크를 쓸 수 없습니다. 브라우저의 마이크 권한을 허용해 주세요. (claude.ai 화면 안에서는 막혀 있을 수 있어요. GitHub 사이트에서 녹음하세요.)");return}
  const mr=new MediaRecorder(stream);const chunks=[];mr.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let sr=null;
- REC={k,mr,stream,chunks,start:Date.now(),fin:"",tmp:"",sr:null,stopping:false};
+ REC={k,mr,stream,chunks,start:Date.now(),fin:"",tmp:"",sr:null,stopping:false,extra:extra||null};
  if(SR){try{sr=new SR();sr.lang="ko-KR";sr.continuous=true;sr.interimResults=true;
   sr.onresult=e=>{let tmp="";for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal)REC.fin+=(REC.fin?" ":"")+r[0].transcript.trim();else tmp+=r[0].transcript}REC.tmp=tmp;const x=document.getElementById("recx-"+k);if(x)x.textContent=(REC.fin+" "+tmp).trim()||"…"};
   sr.onerror=e=>{if(REC&&/not-allowed|service-not-allowed|network|audio-capture|language-not-supported/.test(e.error||"")){REC.srDead=true;const x=document.getElementById("recx-"+k);if(x&&!REC.fin)x.textContent="실시간 받아쓰기를 쓸 수 없어 소리만 녹음합니다(전사는 Claude가 합니다)."}};sr.onend=()=>{if(REC&&!REC.stopping&&!REC.srDead&&REC.sr===sr&&(REC.rs=(REC.rs||0)+1)<60){try{sr.start()}catch(e){}}};
   sr.start();REC.sr=sr}catch(e){REC.sr=null}}
  mr.onstop=async()=>{const R0=REC;REC=null;stream.getTracks().forEach(t=>t.stop());clearInterval(R0.tick);
   const type=mr.mimeType||"audio/webm",blob=new Blob(R0.chunks,{type}),id=uid(),dur=(Date.now()-R0.start)/1000,text=(R0.fin+" "+(R0.tmp||"")).trim();
-  if(blob.size<500){recRefresh(k);toast("녹음이 너무 짧습니다.");return}
+  if(R0.discard){recRefresh(k);toast("녹음을 버렸습니다.");return}if(blob.size<500){recRefresh(k);toast("녹음이 너무 짧습니다.");return}
   try{await IDB.put("rec_"+id,blob)}catch(e){alert("이 브라우저에서는 녹음 파일을 저장할 수 없습니다.")}
-  put("rec:"+k,[...get("rec:"+k,[]),{id,t:Date.now(),dur,text,type,size:blob.size}],true);recRefresh(k);R.schedule(1500);toast("녹음 저장"+(text?" · 자동 받아쓰기 포함":""))};
+  put("rec:"+k,[...get("rec:"+k,[]),{id,t:Date.now(),dur,text,type,size:blob.size,...(R0.extra||{})}],true);recRefresh(k);if(k.startsWith("demo:")&&RH.st==="demo"){RH.st="done";rhDraw()}R.schedule(1500);toast("녹음 저장"+(text?" · 자동 받아쓰기 포함":""))};
  mr.start(1000);REC.tick=setInterval(()=>{const el=document.getElementById("rect-"+k);if(el)el.textContent=fmtDur((Date.now()-REC.start)/1000)},500);recRefresh(k)}
 function recStop(){if(!REC)return;REC.stopping=true;try{REC.sr&&REC.sr.stop()}catch(e){}setTimeout(()=>{try{REC&&REC.mr.state!=="inactive"&&REC.mr.stop()}catch(e){}},REC.sr?600:0)}
 async function recPlay(k,id){const box=document.getElementById("rp-"+id);if(!box)return;if(box.firstChild){box.innerHTML="";return}
@@ -1030,7 +1078,7 @@ function recUse(k,id){const r=get("rec:"+k,[]).find(x=>x.id===id);const tx=(r&&(
  let v=tx;if(cur0){if(!confirm("이미 쓴 답변이 있습니다. 확인 = 기존 답변 아래에 덧붙이기, 취소 = 그대로 두기"))return;v=cur0+"\n\n"+tx}
  put("a:"+k,v,true);const ta=document.getElementById("a-"+k);if(ta)ta.value=v;const c=document.getElementById("cnt-"+k);if(c)c.innerHTML=cnt(v);toast("답변 칸에 넣었습니다.")}
 function applyTranscripts(o){let ch=0;for(const k in S){if(!k.startsWith("rec:"))continue;const q=k.slice(4);let L=S[k].v||[],mod=false;
-  L=L.map(r=>{const t=o[r.id];if(t&&t.text&&t.text!==r.ct){mod=true;ch++;if(!String(get("a:"+q,"")).trim()){put("a:"+q,t.text,true);const ta=document.getElementById("a-"+q);if(ta&&document.activeElement!==ta)ta.value=t.text}return {...r,ct:t.text}}return r});
+  L=L.map(r=>{const t=o[r.id];if(t&&t.text&&t.text!==r.ct){mod=true;ch++;if(!q.startsWith("demo:")&&!String(get("a:"+q,"")).trim()){put("a:"+q,t.text,true);const ta=document.getElementById("a-"+q);if(ta&&document.activeElement!==ta)ta.value=t.text}return {...r,ct:t.text}}return r});
   if(mod){put(k,L,true);recRefresh(q)}}if(ch)toast("Claude 전사 "+ch+"건 도착")}
 /* ================= Claude 전달용 비공개 저장소 ================= */
 const RK="prep-repo",RDEF="seventeen-edu/prep-memo";
@@ -1054,7 +1102,7 @@ const R={cfg:(()=>{try{return JSON.parse(localStorage.getItem(RK)||"null")}catch
  async putFile(p,b64,msg){const cur=await this.getFile(p);return this.api("/contents/"+p,{method:"PUT",body:JSON.stringify({message:msg,content:b64,...(cur&&cur.sha?{sha:cur.sha}:{})})})},
  payload(){const memos=[],items={},recs=[];for(const k in S){if(k.startsWith("ml:")){const key=k.slice(3);for(const x of (S[k].v||[]))memos.push({key,label:memoLabelOf(key),id:x.id,text:x.text,t:x.t,edited:x.e||null})}
   else if(k.startsWith("items:")&&(S[k].v||[]).length)items[k.slice(6)]=S[k].v
-  else if(k.startsWith("rec:")){const q=k.slice(4);for(const r of (S[k].v||[]))recs.push({q,question:strip(qText(q)||(QREG[q]&&QREG[q].q)||q),answer:String(get("a:"+q,"")||""),id:r.id,t:r.t,dur:Math.round(r.dur||0),file:recPath(r),auto:r.text||"",claude:r.ct||""})}}
+  else if(k.startsWith("rec:")){const q=k.slice(4);for(const r of (S[k].v||[]))recs.push({q,question:strip(qText(q)||(QREG[q]&&QREG[q].q)||q),answer:String(get("a:"+q,"")||""),id:r.id,t:r.t,dur:Math.round(r.dur||0),file:recPath(r),auto:r.text||"",claude:r.ct||"",...(r.topic?{topic:r.topic}:{}),...(r.plan?{plan:r.plan}:{}),...(r.marks?{marks:r.marks}:{})})}}
   memos.sort((a,b)=>a.t-b.t);recs.sort((a,b)=>a.t-b.t);return {note:"면접·실연 허브에서 자동으로 올린 메모·자료·녹음 목록입니다. 첨부파일은 files/, 녹음은 recordings/ 폴더. Claude 전사는 transcripts.json에 {녹음id:{text}}로 쓰면 사이트가 가져갑니다.",updated:new Date().toISOString(),memos,items,recordings:recs}},
  async pullRefl(){const f=await this.getFile("reflected.json");let o={};if(f&&f.content){try{o=JSON.parse(ub64(f.content))||{}}catch(e){}}const ch=JSON.stringify(o)!==JSON.stringify(this.refl);this.refl=o;if(ch)$$(".memo[id^='mb-']").forEach(b=>memoRefresh(b.id.slice(3)));
   const tf=await this.getFile("transcripts.json");if(tf&&tf.content){try{applyTranscripts(JSON.parse(ub64(tf.content))||{})}catch(e){}}},
