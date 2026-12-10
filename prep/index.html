@@ -94,7 +94,12 @@ th{font-size:13px;color:var(--mute);font-weight:600}
 .memo{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
 .memo label{font-size:13px;color:var(--red);font-weight:700}
 .poem{font-family:"Noto Serif KR","Nanum Myeongjo","Batang","AppleMyungjo",serif;line-height:1.9;background:light-dark(#fbf8ef,#222019);border-left:3px solid var(--line);padding:10px 14px;margin:6px 0 10px}.txt{margin-bottom:10px}
-.mle{border:1px solid var(--line);border-radius:8px;padding:6px 8px;margin:8px 0;background:light-dark(#fffdf6,#24221c)}.mle.done{opacity:.7}.mle textarea{min-height:0;border:0;background:transparent;padding:2px 0;width:100%}.mlh{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}.mlh select{font-size:12px;max-width:180px;padding:2px 4px}.banner{margin:0 0 14px;display:block}.banner .btn{margin:0 4px}.banner.warn{border-color:var(--red)}
+.mle{border:1px solid var(--line);border-radius:8px;padding:6px 8px;margin:8px 0;background:light-dark(#fffdf6,#24221c)}.mle.done{opacity:.7}.mle textarea{min-height:0;border:0;background:transparent;padding:2px 0;width:100%}.mlh{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}.mlh select{font-size:12px;max-width:180px;padding:2px 4px}.fbx .fbans{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;line-height:1.9;white-space:pre-wrap}
+mark.fm{background:none;color:inherit;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;cursor:help}mark.fm.fx{text-decoration-color:var(--red);text-decoration-style:wavy}mark.fm.gd{text-decoration-color:#2f8a5b}mark.fm.ft{text-decoration-color:#d19a1a;text-decoration-style:dashed}mark.fm sup{font-size:10px;font-weight:700;color:var(--mute);margin-left:1px}
+.fbl{margin:8px 0;padding-left:20px}.fbl li{margin:6px 0}.fk{font-size:12px;font-weight:700;border-radius:6px;padding:0 6px}.fk.fx{background:light-dark(#fde2dd,#4a221d);color:var(--red)}.fk.gd{background:light-dark(#dcf1e4,#1d3a2a);color:#2f8a5b}.fk.ft{background:var(--yel);color:#3a2a00}
+.fbs{border:1px dashed var(--line);border-radius:10px;padding:10px 12px;margin-top:8px}.fbsd{line-height:1.9;white-space:pre-wrap}.fbsd del{color:var(--red);text-decoration:line-through;opacity:.75}.fbsd ins{text-decoration:none;background:light-dark(#dcf1e4,#1d3a2a);border-radius:3px}
+.uqe{margin:4px 0}.uqe textarea{width:100%}
+.banner{margin:0 0 14px;display:block}.banner .btn{margin:0 4px}.banner.warn{border-color:var(--red)}
 .qgrp{border-left:3px solid var(--line);padding:6px 0 4px 12px;margin:10px 0}.qgrp ul{margin:6px 0 0;padding-left:18px}.qgrp li{margin:8px 0}.qgrp li b{font-weight:600}
 #qwrap[data-qf=gi] .qcat:not(:has(.qa.gi)),#qwrap[data-qf=ai] .qcat:not(:has(.qa.ai)),#qwrap[data-qf=mine] .qcat:not(:has(.qa.mine)){display:none}.qcat{margin-top:12px}
 .rhclock{display:flex;align-items:baseline;gap:12px;margin:10px 0 6px}.rhclock b{font-size:40px;font-variant-numeric:tabular-nums;line-height:1}.rhclock b.warn{color:var(--red)}.rhst{font-size:14px;margin:6px 0;display:grid;gap:3px}#rh .btn.on{outline:2px solid var(--ink)}#rh select,#rh input{font:inherit;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
@@ -538,7 +543,7 @@ function colLabel(){const a=document.getElementById("sync");if(a)a.textContent=s
 setInterval(()=>{if(col&&CQ.fail.size&&document.visibilityState==="visible"){CQ.fail.forEach(k=>CQ.q.add(k));CQ.fail.clear();colRun()}},60000);
 function persist(){try{localStorage.setItem(LK,JSON.stringify(S))}catch(e){}}
 function put(k,v,quiet){const prev=S[k]&&S[k].v;if(Array.isArray(prev)&&Array.isArray(v)){const now=new Set(v.map(x=>x&&x.id));const gone=prev.filter(x=>x&&x.id&&!now.has(x.id));if(gone.length){const d={...((S._del&&S._del.v)||{})};gone.forEach(x=>d[k+"|"+x.id]=Date.now());S._del={v:d,t:Date.now()}}}
- S[k]={v,t:Date.now()};persist();G.schedule();if(typeof R!=="undefined")R.sschedule();if(/^(ml:|items:|rec:|realq$)/.test(k)&&typeof R!=="undefined")R.schedule();
+ S[k]={v,t:Date.now()};persist();G.schedule();if(typeof R!=="undefined")R.sschedule();if(/^(ml:|items:|rec:|realq$|fbreq:)/.test(k)&&typeof R!=="undefined")R.schedule();
   if(col){clearTimeout(timers[k]);timers[k]=setTimeout(()=>colPut(k),700)}
   if(!quiet)render()}
 if(!S.steps)S.steps={v:{0:2,2:1},t:0};
@@ -645,12 +650,30 @@ const QREG={},LIVE={};
 let SAMPLE=window.claude?.use?"wait":null;
 const fmtT=t=>{const d=new Date(t);return `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`};
 const cnt=a=>{const n=String(a||"").replace(/\s/g,"").length;return n?`${n}자 · 말하면 약 ${Math.max(5,Math.round(n/4.5))}초`:"아직 답변 없음"};
-function fbBtn(k){const inner=SAMPLE==="wait"?`<button class="btn sm" disabled>피드백 준비 중</button>`:typeof SAMPLE==="function"?`<button class="btn sm pri" data-fb="${esc(k)}">면접관 피드백 받기</button>`:"";return `<span data-fbslot="${esc(k)}" style="display:inline-flex;gap:6px;flex-wrap:wrap">${inner}<button class="btn sm" data-copyqa="${esc(k)}">질문·답변 복사</button></span>`}
-function fbHtml(k){const F=get("fb:"+k,[]);let h="";
- if(LIVE[k]!==undefined)h+=`<div class="fbc" aria-live="polite"><div class="fh">면접관 피드백 작성 중…</div>${esc(LIVE[k])}</div>`;
- if(F.length){const f=F[0];const ch=f.ans!==get("a:"+k,"");h+=`<div class="fbc"><div class="fh">면접관 피드백 · ${fmtT(f.t)}${ch?' <span class="src">· 이 피드백 뒤에 답변을 고쳤습니다</span>':""}<button class="btn sm" data-fbdel="${esc(k)}" data-id="${esc(f.id)}" style="margin-left:auto">피드백 지우기</button></div>${esc(f.text)}</div>`;
-  if(F.length>1)h+=`<details class="hint"><summary>이전 피드백 ${F.length-1}개</summary>${F.slice(1).map(x=>`<div class="fbc"><div class="fh">${fmtT(x.t)} · 그때 답변: ${esc(String(x.ans).slice(0,36))}…</div>${esc(x.text)}</div>`).join("")}</details>`}
+function fbBtn(k){const req=get("fbreq:"+k,null);const inner=SAMPLE==="wait"?`<button class="btn sm" disabled>피드백 준비 중</button>`:typeof SAMPLE==="function"?`<button class="btn sm pri" data-fb="${esc(k)}">피드백 받기</button>`:`<button class="btn sm pri" data-fbreq="${esc(k)}">${req?"피드백 요청됨 · 다시 요청":"피드백 받기"}</button>`;return `<span data-fbslot="${esc(k)}" style="display:inline-flex;gap:6px;flex-wrap:wrap">${inner}<button class="btn sm" data-copyqa="${esc(k)}">질문·답변 복사</button></span>`}
+const FBK={fix:["고칠 점","fx"],good:["좋은 점","gd"],fact:["사실 확인","ft"]};
+function fbMarkup(ans,marks){const A=String(ans||"");const pos=[];(marks||[]).forEach((m,n)=>{const q=String(m.q||"").trim();if(!q)return;let at=A.indexOf(q);if(at<0){const qq=q.replace(/\s+/g," ");at=A.replace(/\s+/g," ").indexOf(qq)}if(at<0)return;pos.push({s:at,e:at+q.length,n,k:m.kind})});
+ pos.sort((a,b)=>a.s-b.s);let h="",c=0;for(const p of pos){if(p.s<c)continue;h+=esc(A.slice(c,p.s))+`<mark class="fm ${(FBK[p.k]||FBK.fix)[1]}" title="${esc(String(marks[p.n].c||""))}">${esc(A.slice(p.s,p.e))}<sup>${p.n+1}</sup></mark>`;c=p.e}return h+esc(A.slice(c))}
+function wdiff(a,b){const A=String(a||"").split(/(\s+)/).filter(x=>x!==""),B=String(b||"").split(/(\s+)/).filter(x=>x!=="");if(A.length*B.length>250000)return esc(b);
+ const n=A.length,m=B.length,D=Array.from({length:n+1},()=>new Uint16Array(m+1));for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)D[i][j]=A[i]===B[j]?D[i+1][j+1]+1:Math.max(D[i+1][j],D[i][j+1]);
+ let i=0,j=0,h="";while(i<n&&j<m){if(A[i]===B[j]){h+=esc(A[i]);i++;j++}else if(D[i+1][j]>=D[i][j+1]){h+=`<del>${esc(A[i])}</del>`;i++}else{h+=`<ins>${esc(B[j])}</ins>`;j++}}
+ while(i<n)h+=`<del>${esc(A[i++])}</del>`;while(j<m)h+=`<ins>${esc(B[j++])}</ins>`;return h}
+function fbCard(k,f,old){if(!f.marks&&!f.sugg)return `<div class="fbc"><div class="fh">${old?"":"면접관 피드백 · "}${fmtT(f.t)}${old?" · 그때 답변: "+esc(String(f.ans).slice(0,36))+"…":""}${old?"":`<button class="btn sm" data-fbdel="${esc(k)}" data-id="${esc(f.id)}" style="margin-left:auto">피드백 지우기</button>`}</div>${esc(f.text||"")}</div>`;
+ const cur0=get("a:"+k,"");const ch=f.ans!==cur0&&!(f.acc&&f.sugg===cur0);
+ return `<div class="fbc fbx"><div class="fh">피드백 · ${esc(f.by||"Claude")} · ${fmtT(f.t)}${f.score?` · <b>${esc(String(f.score))}/5</b>`:""}${ch?' <span class="src">· 이 피드백 뒤에 답변을 고쳤습니다</span>':""}${old?"":`<button class="btn sm" data-fbdel="${esc(k)}" data-id="${esc(f.id)}" style="margin-left:auto">지우기</button>`}</div>
+ ${f.sum?`<p style="margin:4px 0 8px"><b>총평</b> ${esc(f.sum)}</p>`:""}
+ <div class="fbans">${fbMarkup(f.ans,f.marks)}</div>
+ ${(f.marks||[]).length?`<ol class="fbl">${f.marks.map(m=>{const K=FBK[m.kind]||FBK.fix;return `<li><span class="fk ${K[1]}">${K[0]}</span> <span class="src">"${esc(String(m.q||"").slice(0,40))}${String(m.q||"").length>40?"…":""}"</span><br>${esc(m.c||"")}</li>`}).join("")}</ol>`:""}
+ ${f.sugg?`<div class="fbs"><div class="fh" style="margin:0 0 4px"><b>제안</b><span class="src">· 바뀐 부분: <del>뺀 말</del> <ins>넣은 말</ins></span></div><div class="fbsd" id="fbsd-${esc(f.id)}">${wdiff(f.ans,f.sugg)}</div><details class="hint"><summary>제안 답변만 보기</summary><div class="rtx">${esc(f.sugg)}</div></details>
+  ${old?"":`<div class="bar" style="margin-top:6px">${f.acc&&get("a:"+k,"")===f.sugg?`<span class="b ok">제안을 받아들였습니다</span>${f.prev!==undefined?`<button class="btn sm" data-fbundo="${esc(k)}|${esc(f.id)}">내 답변으로 되돌리기</button>`:""}`:`<button class="btn sm pri" data-fbacc="${esc(k)}|${esc(f.id)}">제안 받아들이기(답변 바꾸기)</button><button class="btn sm" data-fbapp="${esc(k)}|${esc(f.id)}">내 답변 아래에 붙이기</button>`}</div>`}</div>`:""}
+ ${f.tail?`<p class="src" style="margin:8px 0 0"><b>예상 꼬리질문</b> ${esc(f.tail)}</p>`:""}</div>`}
+function fbHtml(k){const F=get("fb:"+k,[]);let h="";const rq=get("fbreq:"+k,null);
+ if(LIVE[k]!==undefined)h+=`<div class="fbc" aria-live="polite"><div class="fh">피드백 작성 중…</div>${esc(String(LIVE[k]).slice(0,400))}</div>`;
+ if(rq)h+=`<div class="note" style="margin:0 0 8px">피드백을 Claude에게 요청했습니다(${fmtT(rq.t)}). 채팅에서 <b>"피드백"</b>이라고 하면 Claude가 답변에 밑줄과 제안을 달아 이 자리에 넣습니다.</div>`;
+ if(F.length){h+=fbCard(k,F[0]);if(F.length>1)h+=`<details class="hint"><summary>이전 피드백 ${F.length-1}개</summary>${F.slice(1).map(x=>fbCard(k,x,true)).join("")}</details>`}
  return h}
+function fbRefresh(k){const el=document.getElementById("fbw-"+k);if(el)el.innerHTML=fbHtml(k);const sl=document.querySelector(`[data-fbslot="${CSS.escape(k)}"]`);if(sl){const t=document.createElement("span");t.innerHTML=fbBtn(k);sl.replaceWith(t.firstElementChild)}}
+function applyFeedback(o){let n=0;for(const k in o){const f=o[k];if(!f||!f.id)continue;const L=get("fb:"+k,[]);if(L.some(x=>x.id===f.id))continue;put("fb:"+k,[{...f,t:f.t||Date.now(),by:f.by||"Claude"},...L].slice(0,10),true);if(get("fbreq:"+k,null))put("fbreq:"+k,null,true);fbRefresh(k);n++}if(n)toast("Claude 피드백 "+n+"건 도착")}
 function qa(k,q,o){QREG[k]={q:strip(q),...o};const a=get("a:"+k,"");return `<article class="qa ${o.mine?"mine":(o.gi!==undefined?o.gi:isGi0(k))?"gi":"ai"}" id="qa-${esc(k)}"><div class="qh">${o.mine?'<span class="b me">내가 등록</span>':o.real?'<span class="b ok">실제 출제</span>':o.rev?'<span class="b ok">후기·기출</span>':'<span class="b ai">AI 예상</span>'} ${o.tag?`<span class="src">${esc(o.tag)}</span>`:""}${o.src?` <span class="src">· ${o.link?`<a href="${esc(o.link)}" target="_blank" rel="noopener">${esc(o.src)}</a>`:esc(o.src)}</span>`:""}${(()=>{const r=o.rank||qRank(k),l=qLevel(r[0]);return `<span class="qp ${l[1]}" title="${esc(r[1])}">${(o.gi!==undefined?o.gi:isGi0(k))?"기출 · ":""}나올 가능성 ${l[0]}</span> <span class="src">근거: ${esc(r[1])}</span>`})()}<h4>${q}</h4>${o.why||o.hint?`<details class="hint"><summary>평가 의도 · 답변 재료</summary><p class="src" style="margin:0 0 6px">${o.why?"평가 의도: "+esc(o.why)+"<br>":""}${o.hint?"답변 재료: "+esc(o.hint):""}</p></details>`:""}${o.grp?grpHtml(k,o.grp):""}${pinBtn(o.sid||cur(),"q:"+k)}${o.del?`<button type="button" class="btn sm" data-uqedit="${esc(o.del)}" data-id="${esc(o.id)}">질문 수정</button> <button type="button" class="btn sm" data-uldel="${esc(o.del)}" data-id="${esc(o.id)}">질문 삭제</button>`:""}</div>
  <div class="ans"><div id="fbw-${esc(k)}">${fbHtml(k)}</div><label class="al" for="a-${esc(k)}">나의 답변</label><textarea id="a-${esc(k)}" data-ak="${esc(k)}" placeholder="결론 → 근거·사례 → 다짐 순서로, 1분 분량(약 250~350자)">${esc(a)}</textarea><div class="qbar"><span class="cnt" id="cnt-${esc(k)}">${cnt(a)}</span><button type="button" class="btn sm" data-rec="${esc(k)}">녹음으로 답하기</button>${fbBtn(k)}</div><div class="rec" id="rec-${esc(k)}">${recHtml(k)}</div></div></article>`}
 function schoolCtx(s){if(s.id==="yc")return "학교법인 양정의숙 자율형사립고 양정고등학교(서울 목동). 1905년 엄주익이 교육구국 정신으로 양정의숙 설립. 창학정신 몽이양정(『주역』 몽괘 '蒙以養正 聖功也': 어리고 깨이지 않았을 때 바름을 기름). 손기정 등 동문, 예절 기반 인성교육. 2026학년도 신입생 모집 미달(0.86:1) 보도. 공고 인재상: 명문 사학 발전에 기여할 수업지도 능력, 학생지도 열정, 책무성. 응시자격 첫 줄: 건학이념을 실현하기에 적합한 자. 채용: 2027학년도 기간제교사 국어(1년 계약), 7배수 2차 수업실연·면접. 지원자: 교육학 주전공·국어교육 복수전공 졸업 예정 신규, 학원 국어 강사 경력 약 2년, 자소서에서 비고츠키 근접발달영역을 교직관으로 제시.";
@@ -677,17 +700,12 @@ ${o.why?`\n[질문 의도(예상)]\n${o.why}\n`:""}${o.hint?`\n[지원자가 준
 [지원자 답변]
 ${ans}
 
-출력 형식(한국어, 마크다운 기호 없이 일반 텍스트, 700자 안팎):
-총평: 한 문장
-점수: 5점 만점에 몇 점
-잘한 점:
-- 1~2개
-고칠 점:
-- 2~3개. 지원자 답변의 표현을 따옴표로 인용해 구체적으로
-예상 꼬리질문: 한 개
-고쳐 쓴 예시: 지원자 답변에 있는 사실과 경험만 써서 1분 분량으로 다듬은 답변. 지원자가 말하지 않은 경험, 수치, 사실은 만들지 말 것.`;
- try{const r=await SAMPLE(prompt,{modelTier:"default",cache:false,onText:({text})=>{LIVE[k]=text;if(w())w().innerHTML=fbHtml(k)}});
-  delete LIVE[k];put("fb:"+k,[{id:uid(),t:Date.now(),text:String(r.text||"").trim(),ans},...get("fb:"+k,[])].slice(0,10),true)}
+출력: JSON 하나만, 다른 글 없이.
+{"sum":"총평 한 문장","score":5점 만점 정수,"marks":[{"q":"지원자 답변에서 그대로 복사한 구절(10~40자, 글자 하나 바꾸지 말 것)","kind":"fix 또는 good 또는 fact","c":"그 구절에 대한 코멘트 한두 문장"}],"sugg":"제안 답변","tail":"예상 꼬리질문 한 개"}
+규칙: marks는 3~6개(fix 2개 이상, good 1개 이상, 사실이 불확실하면 fact). q는 반드시 답변 원문에 있는 문자열이어야 한다. sugg는 지원자 답변에 있는 사실과 경험만 써서 1분(250~350자) 분량으로 다듬고, 결론을 첫 문장에 둔다. 지원자가 말하지 않은 경험·수치·사실은 만들지 말고, 사실을 모르는 부분은 솔직하게 말하는 문장으로 바꾼다.`;
+ try{const r=await SAMPLE(prompt,{modelTier:"default",cache:false,onText:({text})=>{LIVE[k]="답변을 읽고 밑줄을 긋는 중… ("+String(text||"").length+"자)";if(w())w().innerHTML=fbHtml(k)}});
+  delete LIVE[k];const raw=String(r.text||"").trim();let J=null;try{const a0=raw.indexOf("{"),b0=raw.lastIndexOf("}");J=JSON.parse(raw.slice(a0,b0+1))}catch(er){}
+  put("fb:"+k,[J&&(J.marks||J.sugg)?{id:uid(),t:Date.now(),ans,by:"Claude(사이트)",sum:J.sum||"",score:J.score||"",marks:Array.isArray(J.marks)?J.marks:[],sugg:J.sugg||"",tail:J.tail||""}:{id:uid(),t:Date.now(),text:raw,ans},...get("fb:"+k,[])].slice(0,10),true)}
  catch(e){delete LIVE[k];const code=e&&e.code;if(code==="not_granted"){SAMPLE=null;refreshSlots()}
   const m=code==="rate_limited"?"요청이 많아 잠시 뒤에 다시 눌러 주세요.":code==="not_granted"?"피드백 기능이 허용되지 않았습니다. '질문·답변 복사'로 채팅에서 피드백을 받을 수 있습니다.":"피드백을 받지 못했습니다. 잠시 뒤 다시 시도해 주세요.";
   if(w())w().innerHTML=`<p class="note" style="margin-top:0">${m}</p>`+fbHtml(k);slotBusy(k,false);return}
@@ -699,11 +717,12 @@ function qStat(keys){const a=keys.filter(k=>get("a:"+k,"").trim()).length,f=keys
 function updStat(){const el=$("#qstat");if(el)el.textContent=qStat(Object.keys(QREG).filter(k=>document.getElementById("qa-"+k)))}
 let QF="all";
 const GRP={essay:"자소서 예상질문",school:"학교 맞춤 질문",common:"공통 질문(모든 학교)"};
+function autoGrp(t,src){t=String(t||"");src=String(src||"");if(/자소서|자기소개서|지원서/.test(src)||/자소서|자기소개서|지원서|본인의|당신의|쓰셨|적으셨|썼는데|경험|경력|학원|전공|봉사|성장 ?과정|장점|단점/.test(t))return "essay";if(/우리 ?학교|저희|본교|양정|교우지|창학|건학|몽이|교육방침|특색/.test(t)||/학교|공고/.test(src))return "school";return "common"}
 const uqKey=(sid,g)=>g==="common"?"ul:common:q":"ul:"+sid+":q";
 function commonQs(sid,pairs){const L=COMMON_Q.map((r,i)=>{const k="common:bq:"+i;return [k,qa(k,esc(r[1]),{tag:r[0],why:r[2],hint:r[3],sid,rev:isGi0(k),real:!!realIdx()[k],src:r[4],link:r[5]})]});return pairs?L:qSort(L)}
 function uqList(sid,g){const k=uqKey(sid,g);return get(k,[]).filter(x=>g==="common"||(x.grp||"school")===g).map(x=>qa((g==="common"?"common":sid)+":uq:"+x.id,esc(x.text),{mine:true,tag:x.src?"근거: "+x.src:"",why:x.why||"",sid,del:k,id:x.id}))}
 function qForm(sid,def){return `<form class="f" data-form="uq" data-sid="${esc(sid)}"><div class="w"><label class="l" for="uq-t">예상 질문</label><textarea id="uq-t" name="t" required style="min-height:64px" placeholder="예: 수업 중 계속 휴대폰을 보는 학생이 있다면 어떻게 하겠습니까?"></textarea></div>
- <div><label class="l" for="uq-g">넣을 곳</label><select id="uq-g" name="g">${Object.entries(GRP).map(([k,v])=>`<option value="${k}"${k===def?" selected":""}>${v}</option>`).join("")}</select></div>
+ <div><label class="l" for="uq-g">넣을 곳</label><select id="uq-g" name="g"><option value="auto" selected>자동 분류(추천)</option>${Object.entries(GRP).map(([k,v])=>`<option value="${k}">${v}</option>`).join("")}</select></div>
  <div><label class="l" for="uq-c">종류</label><select id="uq-c" name="cat"><option value="">자동 분류</option>${QCATS.map(([c,n])=>`<option value="${c}">${n}</option>`).join("")}</select></div>
  <div><label class="l" for="uq-s">근거(선택)</label><input id="uq-s" name="src" placeholder="자소서 문장, 면접 후기 등"></div>
  <div class="w"><label class="l" for="uq-w">질문 의도 메모(선택)</label><input id="uq-w" name="why" placeholder="면접관이 이 질문으로 보려는 것"></div>
@@ -1016,8 +1035,16 @@ document.addEventListener("click",e=>{const t=e.target.closest("button,a");if(!t
  if("addschool" in d){if(location.hash.slice(1)==="hub"||!location.hash){showAdd=!showAdd;render()}else{showAdd=true;go("hub")}setTimeout(()=>$("#addcard")?.scrollIntoView({behavior:"smooth"}),60);return}
  if(d.act!==undefined){const a=STEP_ACT[d.act],to=a.to(d.sid),k=stepKey(d.sid),st={...get(k,{})};if(!st[d.act]){st[d.act]=1;put(k,st,true)}jumpTo=to[1]||null;go(to[0]);if(a.tools)setTimeout(()=>{T.tab=a.tools;$("#tools").innerHTML=vTools();setTools(true)},120);return}
  if(d.qf){QF=d.qf;const w=$("#qwrap");if(w)w.dataset.qf=QF;$$("[data-qf]").forEach(b=>b.matches("button")&&b.setAttribute("aria-pressed",b.dataset.qf===QF));return}
- if(d.uqedit){const it=get(d.uqedit,[]).find(x=>x.id===d.id);const h=t.closest(".qa")?.querySelector("h4");if(it&&h)h.innerHTML=`<form class="row" data-form="uqedit" data-k="${esc(d.uqedit)}" data-id="${esc(d.id)}"><input name="t" value="${esc(it.text)}" aria-label="질문 수정"><button class="btn sm pri">저장</button></form>`;h?.querySelector("input")?.focus();return}
+ if(d.uqedit){const it=get(d.uqedit,[]).find(x=>x.id===d.id);const h=t.closest(".qa")?.querySelector("h4");const g0=d.uqedit==="ul:common:q"?"common":(it&&it.grp)||"school";
+  if(it&&h)h.innerHTML=`<form class="f uqe" data-form="uqedit" data-k="${esc(d.uqedit)}" data-id="${esc(d.id)}"><div class="w"><label class="l">질문</label><textarea name="t" style="min-height:56px" aria-label="질문 수정">${esc(it.text)}</textarea></div><div><label class="l">넣을 곳</label><select name="g">${Object.entries(GRP).map(([k2,v2])=>`<option value="${k2}"${k2===g0?" selected":""}>${v2}</option>`).join("")}</select></div><div><label class="l">종류</label><select name="cat"><option value="">자동 분류</option>${QCATS.map(([c,n])=>`<option value="${c}"${c===(it.cat||"")?" selected":""}>${n}</option>`).join("")}</select></div><div><label class="l">근거</label><input name="src" value="${esc(it.src||"")}"></div><div class="w bar"><button class="btn sm pri">저장</button><button type="button" class="btn sm" data-uqcancel>취소</button></div></form>`;h?.querySelector("textarea")?.focus();return}
+ if(d.uqcancel!==undefined){render();return}
  if(d.fb){askFb(d.fb);return}
+ if(d.fbreq){const k=d.fbreq,ans=get("a:"+k,"").trim();if(!ans){toast("먼저 답변을 써 주세요(녹음 후 '답변 칸에 넣기'도 됩니다).");return}
+  if(!R.on()){toast("피드백 요청은 기기 간 동기화(비공개 저장소)를 연결해야 Claude에게 전달됩니다.");return}
+  put("fbreq:"+k,{t:Date.now(),ans},true);R.schedule(800);fbRefresh(k);toast("요청했습니다. 채팅에서 \"피드백\"이라고 하세요.");return}
+ if(d.fbacc||d.fbapp||d.fbundo){const [k,id]=(d.fbacc||d.fbapp||d.fbundo).split("|");const L=get("fb:"+k,[]);const f=L.find(x=>x.id===id);if(!f)return;const cur0=get("a:"+k,"");let v;
+  if(d.fbacc){v=f.sugg;put("fb:"+k,L.map(x=>x.id===id?{...x,acc:true,prev:cur0}:x),true)}else if(d.fbapp){v=cur0.trim()?cur0+"\n\n[제안]\n"+f.sugg:f.sugg}else{v=f.prev||"";put("fb:"+k,L.map(x=>x.id===id?{...x,acc:false}:x),true)}
+  put("a:"+k,v,true);const ta=document.getElementById("a-"+k);if(ta)ta.value=v;const c=document.getElementById("cnt-"+k);if(c)c.textContent=cnt(v);fbRefresh(k);toast(d.fbundo?"되돌렸습니다.":"답변 칸에 반영했습니다.");return}
  if(d.pin){const sid=d.sid||cur(),P=getPins(sid),on=P.includes(d.pin);put(pinKey(sid),on?P.filter(x=>x!==d.pin):[...P,d.pin],true);$$(`[data-pin="${CSS.escape(d.pin)}"].pin`).forEach(b=>{b.setAttribute("aria-pressed",!on);b.textContent=on?"오른쪽에 고정":"고정됨"});$("#tools").innerHTML=vTools();if(!on&&innerWidth<1200){T.tab="pin";$("#tools").innerHTML=vTools()}return}
  if(d.jumpin){const el=document.getElementById(d.jumpin);if(el){if(el.tagName==="DETAILS")el.open=true;el.scrollIntoView({behavior:"smooth",block:"start"})}return}
  if(d.fbdel){put("fb:"+d.fbdel,get("fb:"+d.fbdel,[]).filter(x=>x.id!==d.id),true);const el=document.getElementById("fbw-"+d.fbdel);if(el)el.innerHTML=fbHtml(d.fbdel);updStat();return}
@@ -1071,8 +1098,13 @@ document.addEventListener("focusout",e=>{if((e.target.dataset?.ml||e.target.data
 document.addEventListener("submit",e=>{const f=e.target,k=f.dataset.form;if(!k)return;e.preventDefault();const v=Object.fromEntries(new FormData(f));
  if(k==="ul"){if(!v.t.trim())return;put(f.dataset.k,[...get(f.dataset.k,[]),{id:uid(),text:v.t.trim(),done:false}]);if(f.dataset.k.endsWith(":q"))setTimeout(()=>{const L=$$(".qa textarea[data-ak]");L[L.length-1]?.focus()},60);return}
  if(k==="realq"){const sid=f.dataset.sid||cur();const C=qEntries(sch(sid)).filter(e=>!e.o.real).map(e=>[e.k,strip(e.q)]);const add=String(v.t||"").split(/\n+/).map(x=>x.trim()).filter(Boolean).map(t=>{let best=null,sc=0;for(const [k2,q] of C){const x=qSim(t,q);if(x>sc){sc=x;best=k2}}return {id:uid(),sid,date:v.d||"",text:t,k:sc>=0.3?best:null,cat:sc>=0.3?"":autoCat(t),t:Date.now()}});if(!add.length)return;put("realq",[...get("realq",[]),...add]);toast("실제 질문 "+add.length+"개를 기출로 올렸습니다.");return}
- if(k==="uq"){const t=(v.t||"").trim();if(!t)return;const g=v.g||"school",sid=f.dataset.sid||cur(),key=uqKey(sid,g),id=uid();put(key,[...get(key,[]),{id,text:t,done:false,grp:g,src:(v.src||"").trim(),why:(v.why||"").trim(),cat:v.cat||"",t:Date.now()}],true);if(QF==="ai")QF="all";const qk=(g==="common"?"common":sid)+":uq:"+id;jumpTo="qa-"+qk;render();setTimeout(()=>document.getElementById("a-"+qk)?.focus({preventScroll:true}),400);return}
- if(k==="uqedit"){const t=(v.t||"").trim();if(!t)return;put(f.dataset.k,get(f.dataset.k,[]).map(x=>x.id===f.dataset.id?{...x,text:t}:x));return}
+ if(k==="uq"){const t=(v.t||"").trim();if(!t)return;const g=v.g==="auto"||!v.g?autoGrp(t,v.src||""):v.g;toast("넣은 곳: "+GRP[g]+(v.g==="auto"?" (자동) · 틀리면 '질문 수정'에서 바꾸세요":""));const sid=f.dataset.sid||cur(),key=uqKey(sid,g),id=uid();put(key,[...get(key,[]),{id,text:t,done:false,grp:g,src:(v.src||"").trim(),why:(v.why||"").trim(),cat:v.cat||"",t:Date.now()}],true);if(QF==="ai")QF="all";const qk=(g==="common"?"common":sid)+":uq:"+id;jumpTo="qa-"+qk;render();setTimeout(()=>document.getElementById("a-"+qk)?.focus({preventScroll:true}),400);return}
+ if(k==="uqedit"){const t=(v.t||"").trim();if(!t)return;const oldL=f.dataset.k,id=f.dataset.id,it=get(oldL,[]).find(x=>x.id===id);if(!it)return;
+  const sid=oldL==="ul:common:q"?cur():oldL.split(":")[1],g=v.g||"school",nx={...it,text:t,grp:g,cat:v.cat||"",src:(v.src||"").trim()};const newL=uqKey(sid,g);
+  if(newL===oldL){put(oldL,get(oldL,[]).map(x=>x.id===id?nx:x));return}
+  const ok=(oldL==="ul:common:q"?"common":sid)+":uq:"+id,nk=(g==="common"?"common":sid)+":uq:"+id;
+  for(const p of ["a:","fb:","rec:","fbreq:"])if(S[p+ok]){put(p+nk,S[p+ok].v,true);put(p+ok,p==="a:"?"":p==="fbreq:"?null:[],true)}
+  put(newL,[...get(newL,[]),nx],true);put(oldL,get(oldL,[]).filter(x=>x.id!==id));toast("옮겼습니다. 답변·피드백·녹음도 함께 옮겼습니다.");return}
  if(k==="item"){if(!v.h.trim())return;const fi=f.querySelector("#ai-f"),fl=fi?[...fi.files]:[];const sid=f.dataset.sid;(async()=>{const att=fl.length?await saveFiles(fl):[];put("items:"+sid,[...get("items:"+sid,[]),{id:uid(),c:v.c,t:v.t,h:v.h.trim(),b:v.b.trim(),s:v.s.trim(),att}],true);A.add=false;render()})();return}
  if(k==="log"){put("logs",[...get("logs",[]),{id:uid(),school:cur(),date:v.date,work:v.work.trim(),board:v.board,min:v.min.trim(),fb:v.fb.trim()}]);return}
  if(k==="school"){const id=f.dataset.id;const rec={name:v.name.trim(),kind:v.kind,role:v.role,subject:v.subject.trim(),status:v.status,date:v.date,time:v.time,note:v.note};
@@ -1197,8 +1229,9 @@ const R={cfg:(()=>{try{return JSON.parse(localStorage.getItem(RK)||"null")}catch
  payload(){const memos=[],items={},recs=[];for(const k in S){if(k.startsWith("ml:")){const key=k.slice(3);for(const x of (S[k].v||[]))memos.push({key,label:memoLabelOf(key),id:x.id,text:x.text,t:x.t,edited:x.e||null})}
   else if(k.startsWith("items:")&&(S[k].v||[]).length)items[k.slice(6)]=S[k].v
   else if(k.startsWith("rec:")){const q=k.slice(4);for(const r of (S[k].v||[]))recs.push({q,question:strip(qText(q)||(QREG[q]&&QREG[q].q)||q),answer:String(get("a:"+q,"")||""),id:r.id,t:r.t,dur:Math.round(r.dur||0),file:recPath(r),auto:r.text||"",claude:r.ct||"",...(r.topic?{topic:r.topic}:{}),...(r.plan?{plan:r.plan}:{}),...(r.marks?{marks:r.marks}:{})})}}
-  memos.sort((a,b)=>a.t-b.t);recs.sort((a,b)=>a.t-b.t);return {note:"면접·실연 허브에서 자동으로 올린 메모·자료·녹음 목록입니다. 첨부파일은 files/, 녹음은 recordings/ 폴더. Claude 전사는 transcripts.json에 {녹음id:{text}}로 쓰면 사이트가 가져갑니다.",updated:new Date().toISOString(),memos,items,recordings:recs,real_questions:get("realq",[]).map(r=>({...r,linked_question:r.k?strip(qText(r.k)||""):null}))}},
+  memos.sort((a,b)=>a.t-b.t);recs.sort((a,b)=>a.t-b.t);return {note:"면접·실연 허브에서 자동으로 올린 메모·자료·녹음 목록입니다. 첨부파일은 files/, 녹음은 recordings/ 폴더. Claude 전사는 transcripts.json에 {녹음id:{text}}로, 피드백은 feedback.json에 {질문키:{id,ans,sum,score,marks:[{q,kind,c}],sugg,tail}}로 쓰면 사이트가 가져갑니다.",updated:new Date().toISOString(),memos,items,recordings:recs,feedback_requests:Object.keys(S).filter(k=>k.startsWith("fbreq:")&&S[k].v).map(k=>{const q=k.slice(6),o=QREG[q]||{};return {q,question:strip(qText(q)||o.q||q),why:o.why||"",hint:o.hint||"",answer:S[k].v.ans,t:S[k].v.t}}),real_questions:get("realq",[]).map(r=>({...r,linked_question:r.k?strip(qText(r.k)||""):null}))}},
  async pullRefl(){const f=await this.getFile("reflected.json");let o={};if(f&&f.content){try{o=JSON.parse(ub64(f.content))||{}}catch(e){}}const ch=JSON.stringify(o)!==JSON.stringify(this.refl);this.refl=o;if(ch)$$(".memo[id^='mb-']").forEach(b=>memoRefresh(b.id.slice(3)));
+  const ff=await this.getFile("feedback.json");if(ff&&ff.content){try{applyFeedback(JSON.parse(ub64(ff.content))||{})}catch(e){}}
   const tf=await this.getFile("transcripts.json");if(tf&&tf.content){try{applyTranscripts(JSON.parse(ub64(tf.content))||{})}catch(e){}}},
  async push(manual){if(!this.on())return;if(this.busy){this.again=true;return}this.busy=true;clearTimeout(this.timer);this.status("저장소에 올리는 중…");
   try{const p=this.payload();const body=JSON.stringify({...p,updated:undefined});
