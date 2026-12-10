@@ -428,7 +428,9 @@ document.addEventListener("click",e=>{const t=e.target.closest("button,a");if(!t
  if(d.dellog){put("logs",get("logs",[]).filter(l=>l.id!==d.dellog));return}
  if(d.jump){setTimeout(()=>{const el=$("#c-"+d.jump);if(el){el.open=true;el.scrollIntoView({behavior:"smooth"})}},80);return}
  if(t.id==="bk-copy"){const x=JSON.stringify(S);$("#bk").value=x;const msg=m=>$("#bk-msg").textContent=m;try{navigator.clipboard.writeText(x).then(()=>msg("복사했습니다."),()=>msg("자동 복사가 막혀 있어요. 위 칸의 내용을 길게 눌러 복사하세요."))}catch(er){msg("자동 복사가 막혀 있어요. 위 칸의 내용을 길게 눌러 복사하세요.")}return}
- if(t.id==="bk-file"){try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:"application/json"}));const n=new Date();a.download=`면접실연_백업_${n.getFullYear()}${String(n.getMonth()+1).padStart(2,"0")}${String(n.getDate()).padStart(2,"0")}.json`;document.body.append(a);a.click();a.remove();$("#bk-msg").textContent="파일 저장을 요청했습니다. 저장되지 않으면 '백업 내용 복사'를 쓰세요."}catch(er){$("#bk-msg").textContent="이 화면에서는 파일 저장이 막혀 있습니다. '백업 내용 복사'를 쓰세요."}return}
+ if(t.id==="bk-file"){const n=new Date();const fn=`면접실연_백업_${n.getFullYear()}${String(n.getMonth()+1).padStart(2,"0")}${String(n.getDate()).padStart(2,"0")}.json`;const data=JSON.stringify(S,null,1);const msg=m=>$("#bk-msg").textContent=m;
+  if(window.claude?.use){claude.use("downloads").then(dl=>{if(!dl)throw 0;return dl.save({filename:fn,data})}).then(()=>msg("파일을 저장했습니다."),()=>msg("파일 저장이 취소되었거나 막혔습니다. '백업 내용 복사'를 쓰세요."));return}
+  try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type:"application/json"}));a.download=fn;document.body.append(a);a.click();a.remove();msg("파일 저장을 요청했습니다. 저장되지 않으면 '백업 내용 복사'를 쓰세요.")}catch(er){msg("이 화면에서는 파일 저장이 막혀 있습니다. '백업 내용 복사'를 쓰세요.")}return}
  if(t.id==="bk-load"){restore($("#bk").value);return}
 });
 $("#scrim").addEventListener("click",()=>setTools(false));
